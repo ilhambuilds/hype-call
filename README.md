@@ -10,7 +10,7 @@ for the booth.
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3,
 Event Mini Game**.
 
-Play it here: https://ilham270207.github.io/hype-call/
+Play it here: https://ilhambuilds.github.io/hype-call/
 
 ## How to play
 

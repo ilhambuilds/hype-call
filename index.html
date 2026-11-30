@@ -295,7 +295,7 @@ function dscene(d,n,bp,pu,fy){const e=new Path2D,E2=new Path2D,ts=n/1000,c=['#c9
   NW.tumble(E2,(n/10)%(W+120)-60,fy-2*u-Math.abs(Math.sin(n/230))*16*u,9*u,n);
   for(let i=0;i<3;i++)bird(e,W*(.3+.1*i)+Math.cos(ts*.7+i*2)*50*u,fy*(.2+.08*i)+Math.sin(ts*.7+i*2)*10*u,9*u,.6+.7*Math.sin(n/160+i*2))}
  if(d==11){const sw=Math.sin(ts*.9)*W*.04;for(let i=0;i<10;i++){const row=i/5|0,col=i%5;NW.inv(i%2?E2:e,W*(.08+.07*col)+sw+(row?W*.52:0),fy*(.2+.1*(col&1)),11*u,n)}
-  const py=fy*.62,px=(n/9)%(W+260)-130;for(let k=0;k<3;k++)NW.ghost(e,px-(40+k*32)*u,py,11*u,n+k*70);for(let k=0;k<14;k++){const x=px+(k+1)*34*u;if(x<W+10){e.moveTo(x+2.5*u,py);e.arc(x,py,2.5*u,0,7)}}
+  const py=fy*.62,px=(n/9)%(W+260)-130;NW.pac(E2,px,py,13*u,n);for(let k=0;k<3;k++)NW.ghost(e,px-(40+k*32)*u,py,11*u,n+k*70);for(let k=0;k<14;k++){const x=px+(k+1)*34*u;if(x<W+10){e.moveTo(x+2.5*u,py);e.arc(x,py,2.5*u,0,7)}}
   NW.joy(e,W*.07,fy-14*u,10*u);NW.joy(e,W*.93,fy-14*u,10*u);NW.ctrl(E2,W*.5,fy*.38+Math.sin(ts*2)*5*u,18*u);
   for(let i=0;i<6;i++)NW.coin(i&1?e:E2,W*(.2+.12*i)+Math.sin(ts+i)*8*u,fy*(.18+.5*dh(i,1)),(5+dh(i,2)*3)*u,n);
   for(let k=0;k<3;k++)DOO[1](E2,W*.84+k*18*u,fy*.1,6*u*(1+.2*pu))}

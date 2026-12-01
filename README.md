@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v7.8**.
+Current version: **v8.6**.
 
 ## How to play
 
@@ -41,24 +41,36 @@ best combo and peak hype shown on the end screen.
 
 ## Features
 
-- **6 synth tracks** (120 BPM, WebAudio, no audio files), rotating each round
+- **10 synth tracks** (120 BPM, WebAudio, no audio files), rotating each round
   and selectable in the pause menu.
 - **AI coach** with three difficulty levels — EASY (~50%), NORMAL (~70%),
   HARD (~90%) — and it adapts: it learns your favourite call and shifts
   its timing to your weak side. Playing alone? If Player 2 does not join
   within 10 seconds at the name screen, an AI coach jumps in automatically.
+- **Two humans, one phone:** both coaches play on the same screen, each
+  with their own lane and beat button.
+- **FOXY, the coach mascot**, with pixel trophies and medals on the end
+  screen, and a pixel-art crowd that reacts to the match.
+- **Golden notes** (up to 2 per round) worth double hype, **instant
+  rematch**, **career stats** (matches, wins, best combo, best accuracy,
+  total Perfects), and a **theme shuffle every round**.
 - **Crowd mic**: shout to fill the hype meter faster and make the pixel
-  crowd bounce. **Live commentator**: a football-style voice calls the
-  match (round wins, comebacks, sudden death).
+  crowd bounce. **Chiptune commentator**: arcade beeps call the match
+  (round wins, comebacks, sudden death) — no recorded voice.
 - **King of the Hill**: the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor.
 - **Hype Burst**: max out the hype meter and the screen erupts — particle
   burst, jumping crowd, flashing banner. Notes glow, hits spark.
-- **36 situation cards**, a pixel-art crowd that reacts to the match,
-  **18 arena themes** including an official Cloud9 theme.
+- **51 situation cards**, **24 arena themes** including the official
+  Cloud9 theme (the default theme, and the one the booth cycles back to
+  between visitors).
+- **Adaptive performance**: the game watches its own frame rate and drops
+  to a light mode on weak devices, so the beat stays on time even on a
+  low-end phone.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
-  floor. **Board mode** (`?board=1`): live Top 10 on a second monitor.
+  floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
+  lock. **Board mode** (`?board=1`): live Top 10 on a second monitor.
 
 ## Controls
 
@@ -87,16 +99,19 @@ best combo and peak hype shown on the end screen.
 - **JetBrains Junie (AI coding agent)** — used for the v7.4 polish pass
   (first-10-seconds clarity, countdown fix, HARD bot tuning, official
   JetBrains logo), the v7.5 features (crowd mic, adaptive bot, live
-  commentator), and the v7.8 features (King of the Hill, Hype Burst,
-  Cloud9 theme, crowd doodle polish, particles, glowing notes). Run
-  under the hackathon's JetBrains AI Ultimate licence, redeemed
-  1 December 2026.
+  commentator), the v7.8 features (King of the Hill, Hype Burst,
+  Cloud9 theme, crowd doodle polish, particles, glowing notes), the
+  v8.4 FOXY redraw and the v8.5 performance fixes (adaptive LOW
+  detector, backing-store cap, portrait layout fixes). Run under the
+  hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
   design spec (mechanics, 120 BPM synth tracks, situation cards, neon
-  esports look).
+  esports look); and for v8.6 (light esports branding: 15 new situation
+  cards, CLOUD9 as the default theme, booth theme cycling).
 - Every version is verified in a real browser (full match lifecycle,
-  CPU accuracy bands, live audio) before it ships.
+  CPU accuracy bands, live audio) and playtested on a real phone
+  before it ships.
 - Everything else is vanilla: one HTML file, Canvas 2D, and WebAudio.
   No frameworks, no external assets, no copied code.
 

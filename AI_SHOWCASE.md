@@ -1,6 +1,6 @@
 # HYPE CALL — AI Workflow Story (a comic in words)
 
-*How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
+*How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 12 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
 ---
 
@@ -97,12 +97,27 @@
 
 ---
 
+## PANEL 9 — "THE LAG HUNT"
+
+**Scene:** ILHAM's phone, stuttering. The beat phase crawls. The career pill is clipped off the edge of the screen.
+
+**ILHAM:** "Lancar sih, tapi masih nge-lag di desktop mode. Dan tombolnya kepotong."
+**MAX (narrating):** "He said 'lancar' — and then, in the same breath, told us where it still hurt. The probe reproduced it in minutes: the beat phase was the heaviest, the desktop-tall canvas was painting 4.41 megapixels per frame, and the LOW mode detector had a bug — it never switched on when frames ran over 100 milliseconds. The safety net had a hole in it."
+
+**What happened:** Junie rebuilt the LOW detector from scratch, capped the backing store at 1.5 megapixels, strengthened LOW mode, cached the gradients and Path2D shapes, and fixed the career pill and initials logo in portrait. Paired verification against v8.4: desktop-tall ran 4.1–4.5× faster, LOW mode 100% against 0% before. The push was paused by a security notice on the fresh clone — Ilham chose to continue in the same clone, and it went through. Then the finger test: **"lancar" — smooth — and two players on one phone works.** The evidence for the two portrait fixes is in `.junie/screenshots/`.
+
+**Lesson:** The player found the bug. The probe proved it. The fix was measured, not hoped for.
+
+---
+
 ## EPILOGUE — "THE WORKFLOW, IN ONE PANEL"
 
 **ILHAM** (holding his phone, the game live on it): "We built this from a phone. No PC. No team. Just us."
 **MAX:** "And a fox."
 
-**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
+**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Twelve Junie versions in one day — v7.4 to v8.5. Zero errors shipped. One fox, finally looking like himself.
+
+**After this story:** v8.6 (light esports branding — 15 new scenario cards, CLOUD9 as the default theme, booth theme cycling) was built by Claude, not Junie. It is in the README's honest tool history, not in this comic. The full build evidence — every brief, every verification script, the v8.5 screenshots — is in `.junie/`.
 
 **Tools used:** Junie (JetBrains AI Ultimate) for every build since v7.4, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 

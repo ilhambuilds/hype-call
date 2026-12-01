@@ -1,0 +1,2160 @@
+{
+  "file": "/home/hatch/workspace/cloud9-jetbrains/hype-call/index.html",
+  "sha256": "611e9325b5dc303e5f28428727b6a32c1510252b5466414d6bb756c6868718a7",
+  "command": "/usr/bin/node /home/hatch/workspace/cloud9-jetbrains/hype-call/.junie/verify/verify-v89.cjs index.html",
+  "checks": {
+    "node_check_extracted_scripts": [
+      {
+        "index": 0,
+        "status": 0,
+        "error": null
+      }
+    ],
+    "attract_how_first_play": {
+      "first": {
+        "S": "name",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 52.60000000009313,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "labels": [
+        "PICK A CALL",
+        "TAP ON THE YELLOW LINE",
+        "FIRST TO 3 ROUNDS",
+        "P1: A S D + F",
+        "P2: J K L + H",
+        "TOUCH: ON-SCREEN BUTTONS",
+        "ANY KEY RETURNS"
+      ]
+    },
+    "calibration_default_skip": {
+      "S": "name",
+      "round": 0,
+      "wins": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "tot": [
+        0,
+        0
+      ],
+      "cpu": false,
+      "champ": 0,
+      "names": [
+        "PL1",
+        "CPU"
+      ],
+      "th": 17,
+      "elapsed": 64.4000000001397,
+      "off": 0,
+      "calD": [],
+      "WT": 3
+    },
+    "calibration_saved_skip": {
+      "S": "name",
+      "round": 0,
+      "wins": [
+        0,
+        0
+      ],
+      "hit": [
+        0,
+        0
+      ],
+      "tot": [
+        0,
+        0
+      ],
+      "cpu": false,
+      "champ": 0,
+      "names": [
+        "PL1",
+        "CPU"
+      ],
+      "th": 17,
+      "elapsed": 64.69999999995343,
+      "off": 73,
+      "calD": [],
+      "WT": 3
+    },
+    "calibration_four_real_taps": {
+      "tapsMs": [
+        148.84353741496602,
+        168.3900226757372,
+        208.2539682539682,
+        227.80045351473927
+      ],
+      "off": 150,
+      "stored": "150"
+    },
+    "leaderboard_storage_and_record": {
+      "seeded": [
+        {
+          "n": "IAM",
+          "w": 12,
+          "h": 5600,
+          "a": 99
+        },
+        {
+          "n": "ACE",
+          "w": 9,
+          "h": 5100,
+          "a": 96
+        },
+        {
+          "n": "BOB",
+          "w": 8,
+          "h": 4700,
+          "a": 93
+        },
+        {
+          "n": "KAI",
+          "w": 7,
+          "h": 4200,
+          "a": 91
+        },
+        {
+          "n": "ZED",
+          "w": 5,
+          "h": 3700,
+          "a": 88
+        },
+        {
+          "n": "REX",
+          "w": 4,
+          "h": 3200,
+          "a": 85
+        },
+        {
+          "n": "MIA",
+          "w": 3,
+          "h": 2600,
+          "a": 82
+        },
+        {
+          "n": "LEO",
+          "w": 2,
+          "h": 2100,
+          "a": 78
+        }
+      ],
+      "preserved": [
+        "[]",
+        "[{\"n\":\"YOU\",\"w\":13,\"h\":6000,\"a\":100},{\"n\":\"ABC\",\"w\":1,\"h\":2200,\"a\":80}]"
+      ],
+      "recorded": [
+        {
+          "n": "YOU",
+          "w": 14,
+          "h": 6200,
+          "a": 100
+        },
+        {
+          "n": "NEW",
+          "w": 1,
+          "h": 2500,
+          "a": 82
+        },
+        {
+          "n": "ABC",
+          "w": 1,
+          "h": 2200,
+          "a": 80
+        }
+      ]
+    },
+    "board_and_career": {
+      "seed": {
+        "list": [
+          {
+            "n": "IAM",
+            "w": 12,
+            "h": 5600,
+            "a": 99
+          },
+          {
+            "n": "ACE",
+            "w": 9,
+            "h": 5100,
+            "a": 96
+          },
+          {
+            "n": "BOB",
+            "w": 8,
+            "h": 4700,
+            "a": 93
+          },
+          {
+            "n": "KAI",
+            "w": 7,
+            "h": 4200,
+            "a": 91
+          },
+          {
+            "n": "ZED",
+            "w": 5,
+            "h": 3700,
+            "a": 88
+          },
+          {
+            "n": "REX",
+            "w": 4,
+            "h": 3200,
+            "a": 85
+          },
+          {
+            "n": "MIA",
+            "w": 3,
+            "h": 2600,
+            "a": 82
+          },
+          {
+            "n": "LEO",
+            "w": 2,
+            "h": 2100,
+            "a": 78
+          }
+        ],
+        "career": "none"
+      },
+      "table": {
+        "n": 10,
+        "entries": 8,
+        "x": 64,
+        "y": 210.9375,
+        "width": 1152,
+        "rowHeight": 40.90909090909091,
+        "lastRowBottom": 638.4829545454545,
+        "tickerTop": 810
+      },
+      "ranks": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "tenNames": [
+        "AAZ",
+        "ABZ",
+        "ACZ",
+        "ADZ",
+        "AEZ",
+        "AFZ",
+        "AGZ",
+        "AHZ",
+        "AIZ",
+        "AJZ"
+      ]
+    },
+    "career_normal_and_booth": [
+      {
+        "query": "",
+        "display": "block",
+        "text": "CAREER: 0 MATCHES · 0 WINS · BEST COMBO x0 · BEST ACC 0% · 0 PERFECT"
+      },
+      {
+        "query": "?booth=1",
+        "display": "block",
+        "text": "CAREER: 0 MATCHES · 0 WINS · BEST COMBO x0 · BEST ACC 0% · 0 PERFECT"
+      }
+    ],
+    "koth_queue": {
+      "queued": {
+        "enabled": true,
+        "champion": null,
+        "queue": [
+          {
+            "id": "mx54rj19-x69ki667f7e",
+            "name": "ACE"
+          },
+          {
+            "id": "mx54rjdc-d2lpld65thu",
+            "name": "BOB"
+          }
+        ]
+      },
+      "consumed": {
+        "enabled": true,
+        "champion": null,
+        "queue": []
+      },
+      "match": {
+        "S": "call",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "ACE",
+          "BOB"
+        ],
+        "th": 17,
+        "elapsed": 44.200000000186265,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      }
+    },
+    "full_match_realtime_keyboard": {
+      "durationMs": 58079,
+      "calls": [
+        1,
+        2,
+        3
+      ],
+      "resolves": [
+        1,
+        2,
+        3
+      ],
+      "seen": [
+        "call",
+        "reveal",
+        "ready",
+        "beat",
+        "resolve",
+        "end"
+      ],
+      "attempts": {
+        "1": 14,
+        "2": 21,
+        "3": 21
+      },
+      "end": {
+        "S": "end",
+        "round": 3,
+        "wins": [
+          3,
+          0
+        ],
+        "hit": [
+          56,
+          45
+        ],
+        "tot": [
+          57,
+          57
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 19,
+        "elapsed": 1583.7000000001863,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "stored": {
+        "leaderboard": [
+          {
+            "n": "IAM",
+            "w": 12,
+            "h": 5600,
+            "a": 99
+          },
+          {
+            "n": "ACE",
+            "w": 9,
+            "h": 5100,
+            "a": 96
+          },
+          {
+            "n": "BOB",
+            "w": 8,
+            "h": 4700,
+            "a": 93
+          },
+          {
+            "n": "KAI",
+            "w": 7,
+            "h": 4200,
+            "a": 91
+          },
+          {
+            "n": "ZED",
+            "w": 5,
+            "h": 3700,
+            "a": 88
+          },
+          {
+            "n": "REX",
+            "w": 4,
+            "h": 3200,
+            "a": 85
+          },
+          {
+            "n": "MIA",
+            "w": 3,
+            "h": 2600,
+            "a": 82
+          },
+          {
+            "n": "LEO",
+            "w": 2,
+            "h": 2100,
+            "a": 78
+          },
+          {
+            "n": "BAA",
+            "w": 1,
+            "h": 5300,
+            "a": 98
+          }
+        ],
+        "career": {
+          "matches": 1,
+          "wins": 1,
+          "combo": 21,
+          "accuracy": 98,
+          "perfect": 52
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "name": "layout_board-desktop",
+      "error": "logo canvas pixels mostly obscured: {\"before\":1279,\"remaining\":0,\"fraction\":0}"
+    },
+    {
+      "name": "layout_board-portrait",
+      "error": "logo canvas pixels mostly obscured: {\"before\":142,\"remaining\":0,\"fraction\":0}"
+    },
+    {
+      "name": "layout_board-ten-entries-desktop",
+      "error": "logo canvas pixels mostly obscured: {\"before\":1279,\"remaining\":0,\"fraction\":0}"
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "localRequests": [],
+  "screenshots": {
+    "attract-desktop": {
+      "before": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 2777.0999999998603,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 3516.399999999907,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 519.2804565429688,
+        "y": 250.78125,
+        "w": 241.875,
+        "h": 59.0625
+      },
+      "logoPixels": {
+        "before": 3951,
+        "remaining": 3951,
+        "fraction": 1
+      },
+      "titles": [],
+      "heroLetters": [
+        {
+          "text": "H",
+          "box": {
+            "x": 311.1481762079793,
+            "y": 34.196532817516704,
+            "w": 72.9827837756689,
+            "h": 83.55364521626419
+          }
+        },
+        {
+          "text": "Y",
+          "box": {
+            "x": 391.9593192473153,
+            "y": 31.608711552824488,
+            "w": 76.67700126534669,
+            "h": 83.36530550715356
+          }
+        },
+        {
+          "text": "P",
+          "box": {
+            "x": 474.95358127165997,
+            "y": 28.18269258153009,
+            "w": 71.66681890248611,
+            "h": 84.86662844621182
+          }
+        },
+        {
+          "text": "E",
+          "box": {
+            "x": 554.2333047618946,
+            "y": 27.143147327338347,
+            "w": 70.39542476888141,
+            "h": 83.82480387476193
+          }
+        },
+        {
+          "text": "C",
+          "box": {
+            "x": 661.5845481253973,
+            "y": 27.917065259559507,
+            "w": 82.6606370490008,
+            "h": 87.26350802167613
+          }
+        },
+        {
+          "text": "A",
+          "box": {
+            "x": 745.4101491222893,
+            "y": 32.19978235276546,
+            "w": 83.77048877752168,
+            "h": 84.55963069824625
+          }
+        },
+        {
+          "text": "L",
+          "box": {
+            "x": 837.0940048818513,
+            "y": 35.56242259900038,
+            "w": 62.68435450764423,
+            "h": 82.37261501647498
+          }
+        },
+        {
+          "text": "L",
+          "box": {
+            "x": 908.1626767399104,
+            "y": 35.18882589590015,
+            "w": 65.40645553909314,
+            "h": 84.40653062317546
+          }
+        }
+      ],
+      "quick": {
+        "x": 320,
+        "y": 185.625,
+        "w": 640,
+        "h": 52.5
+      },
+      "tables": [],
+      "problems": []
+    },
+    "attract-portrait": {
+      "before": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 3714.6999999999534,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 3869,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 143.4929962158203,
+        "y": 168.52499389648438,
+        "w": 103.20000410079956,
+        "h": 25.200001001358032
+      },
+      "logoPixels": {
+        "before": 588,
+        "remaining": 588,
+        "fraction": 1
+      },
+      "titles": [],
+      "heroLetters": [
+        {
+          "text": "H",
+          "box": {
+            "x": 79.47434116996159,
+            "y": 16.096260624326376,
+            "w": 27.33265795654583,
+            "h": 28.897550565670088
+          }
+        },
+        {
+          "text": "Y",
+          "box": {
+            "x": 107.35682867838194,
+            "y": 16.988543711496455,
+            "w": 28.150844536990334,
+            "h": 28.757234621981198
+          }
+        },
+        {
+          "text": "P",
+          "box": {
+            "x": 137.2280585079557,
+            "y": 18.638757747000867,
+            "w": 25.28413043486964,
+            "h": 27.91568197787352
+          }
+        },
+        {
+          "text": "E",
+          "box": {
+            "x": 164.18112748396652,
+            "y": 19.25217859403696,
+            "w": 25.253406818184658,
+            "h": 28.75405038113328
+          }
+        },
+        {
+          "text": "C",
+          "box": {
+            "x": 202.78369126020468,
+            "y": 19.57722147742991,
+            "w": 28.250023344251673,
+            "h": 27.873197321601694
+          }
+        },
+        {
+          "text": "A",
+          "box": {
+            "x": 232.2273628692546,
+            "y": 18.005084218822766,
+            "w": 29.188432316865544,
+            "h": 28.82485760165877
+          }
+        },
+        {
+          "text": "L",
+          "box": {
+            "x": 263.0032733560185,
+            "y": 16.873647766892176,
+            "w": 23.290812371868924,
+            "h": 28.712116667987132
+          }
+        },
+        {
+          "text": "L",
+          "box": {
+            "x": 288.5865173486281,
+            "y": 16.478973385461384,
+            "w": 22.384608181995645,
+            "h": 27.9989405271492
+          }
+        }
+      ],
+      "quick": {
+        "x": 11.703125,
+        "y": 79.1875,
+        "w": 366.59375,
+        "h": 83.9375
+      },
+      "tables": [],
+      "problems": []
+    },
+    "how-desktop": {
+      "before": {
+        "S": "how",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 158.19999999995343,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "how",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 624.6000000000931,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 1279,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "HOW TO PLAY",
+          "box": {
+            "x": 429.1842041015625,
+            "y": 64.0625,
+            "w": 425.37188720703125,
+            "h": 44
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "how-portrait": {
+      "before": {
+        "S": "how",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 787.1999999999534,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "how",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 939.1999999999534,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 4.800000190734863,
+        "y": 3,
+        "w": 61.920002460479736,
+        "h": 15.12000060081482
+      },
+      "logoPixels": {
+        "before": 142,
+        "remaining": 97,
+        "fraction": 0.6830985915492958
+      },
+      "titles": [
+        {
+          "text": "HOW TO PLAY",
+          "box": {
+            "x": 104.35491180419922,
+            "y": 27.68125,
+            "w": 182.68783569335938,
+            "h": 18
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "name-desktop": {
+      "before": {
+        "S": "name",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 55,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "name",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 903.9000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 1279,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "ENTER YOUR INITIALS",
+          "box": {
+            "x": 380.10546875,
+            "y": 126.84375,
+            "w": 521.908935546875,
+            "h": 34
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "name-portrait": {
+      "before": {
+        "S": "name",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1064.9000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "name",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1238.9000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 4.800000190734863,
+        "y": 3,
+        "w": 61.920002460479736,
+        "h": 15.12000060081482
+      },
+      "logoPixels": {
+        "before": 142,
+        "remaining": 142,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "ENTER YOUR INITIALS",
+          "box": {
+            "x": 83.84652709960938,
+            "y": 54.625,
+            "w": 222.70655822753906,
+            "h": 14
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "calib-desktop": {
+      "before": {
+        "S": "calib",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 108.5,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "calib",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1051.6999999999534,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 1279,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "CALIBRATION",
+          "box": {
+            "x": 450.35723876953125,
+            "y": 134.015625,
+            "w": 377.66357421875,
+            "h": 40
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "board-desktop": {
+      "before": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 447.9000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1167.5,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 0,
+        "fraction": 0
+      },
+      "titles": [
+        {
+          "text": "TOP 10 COACHES",
+          "box": {
+            "x": 505.3962707519531,
+            "y": 144.03125,
+            "w": 268.58282470703125,
+            "h": 22
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [
+        {
+          "n": 10,
+          "entries": 8,
+          "x": 64,
+          "y": 210.9375,
+          "width": 1152,
+          "rowHeight": 40.90909090909091,
+          "lastRowBottom": 638.4829545454545,
+          "tickerTop": 810
+        }
+      ],
+      "problems": [
+        "logo canvas pixels mostly obscured: {\"before\":1279,\"remaining\":0,\"fraction\":0}"
+      ]
+    },
+    "board-portrait": {
+      "before": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1369.2000000001863,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1534.4000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 4.800000190734863,
+        "y": 3,
+        "w": 61.920002460479736,
+        "h": 15.12000060081482
+      },
+      "logoPixels": {
+        "before": 142,
+        "remaining": 0,
+        "fraction": 0
+      },
+      "titles": [
+        {
+          "text": "TOP 10 COACHES",
+          "box": {
+            "x": 137.59456634521484,
+            "y": 61.8328125,
+            "w": 115.01490783691406,
+            "h": 9
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [
+        {
+          "n": 10,
+          "entries": 8,
+          "x": 19.5,
+          "y": 90,
+          "width": 351,
+          "rowHeight": 26.4,
+          "lastRowBottom": 365.2,
+          "tickerTop": 805.6
+        }
+      ],
+      "problems": [
+        "logo canvas pixels mostly obscured: {\"before\":142,\"remaining\":0,\"fraction\":0}"
+      ]
+    },
+    "board-ten-entries-desktop": {
+      "before": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 2327.9000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "attract",
+        "round": 0,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": false,
+        "champ": 0,
+        "names": [
+          "PL1",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 3015.8000000000466,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 0,
+        "fraction": 0
+      },
+      "titles": [
+        {
+          "text": "TOP 10 COACHES",
+          "box": {
+            "x": 505.3962707519531,
+            "y": 144.03125,
+            "w": 268.58282470703125,
+            "h": 22
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [
+        {
+          "n": 10,
+          "entries": 10,
+          "x": 64,
+          "y": 210.9375,
+          "width": 1152,
+          "rowHeight": 40.90909090909091,
+          "lastRowBottom": 638.4829545454545,
+          "tickerTop": 810
+        }
+      ],
+      "problems": [
+        "logo canvas pixels mostly obscured: {\"before\":1279,\"remaining\":0,\"fraction\":0}"
+      ]
+    },
+    "call-desktop": {
+      "before": {
+        "S": "call",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 481.89999999990687,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "call",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1282,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 659.6875,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1314,
+        "remaining": 1314,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "CALL",
+          "box": {
+            "x": 523.029296875,
+            "y": 195.65625,
+            "w": 234.9658203125,
+            "h": 65
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "call-portrait": {
+      "before": {
+        "S": "call",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1446.3000000000466,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "call",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1628.6999999999534,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 4.800000190734863,
+        "y": 645.2000122070312,
+        "w": 61.920002460479736,
+        "h": 15.12000060081482
+      },
+      "logoPixels": {
+        "before": 162,
+        "remaining": 162,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "CALL",
+          "box": {
+            "x": 144.82498168945312,
+            "y": 83.778125,
+            "w": 100.89950561523438,
+            "h": 27
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "reveal-desktop": {
+      "before": {
+        "S": "reveal",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 497.19999999995343,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "reveal",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1196.4000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 659.6875,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1300,
+        "remaining": 1300,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "REVEAL",
+          "box": {
+            "x": 463.47314453125,
+            "y": 196.65625,
+            "w": 357.078125,
+            "h": 63
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "ready-desktop": {
+      "before": {
+        "S": "ready",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 476,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "ready",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          0,
+          0
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1123.5999999998603,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 659.6875,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1298,
+        "remaining": 1298,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "READY?",
+          "box": {
+            "x": 505.24267578125,
+            "y": 234.578125,
+            "w": 270.282958984375,
+            "h": 47
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "beat-desktop": {
+      "before": {
+        "S": "beat",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          15,
+          15
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 370.5,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "beat",
+        "round": 1,
+        "wins": [
+          0,
+          0
+        ],
+        "hit": [
+          0,
+          0
+        ],
+        "tot": [
+          15,
+          15
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 965.2000000001863,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 659.6875,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1299,
+        "remaining": 1299,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "BEAT",
+          "box": {
+            "x": 526.84228515625,
+            "y": 195.65625,
+            "w": 232.33984375,
+            "h": 64
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "resolve-desktop": {
+      "before": {
+        "S": "resolve",
+        "round": 1,
+        "wins": [
+          1,
+          0
+        ],
+        "hit": [
+          14,
+          12
+        ],
+        "tot": [
+          15,
+          15
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 474,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "resolve",
+        "round": 1,
+        "wins": [
+          1,
+          0
+        ],
+        "hit": [
+          14,
+          12
+        ],
+        "tot": [
+          15,
+          15
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1162.3999999999069,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 659.6875,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1300,
+        "remaining": 1300,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "ROUND 1 COMPLETE",
+          "box": {
+            "x": 482.22686767578125,
+            "y": 232.625,
+            "w": 316.921630859375,
+            "h": 22
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [],
+      "problems": []
+    },
+    "end-desktop": {
+      "before": {
+        "S": "end",
+        "round": 3,
+        "wins": [
+          3,
+          0
+        ],
+        "hit": [
+          56,
+          45
+        ],
+        "tot": [
+          57,
+          57
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 19,
+        "elapsed": 395.60000000009313,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "end",
+        "round": 3,
+        "wins": [
+          3,
+          0
+        ],
+        "hit": [
+          56,
+          45
+        ],
+        "tot": [
+          57,
+          57
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1073.2000000001863,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 11.25,
+        "y": 7.03125,
+        "w": 145.125,
+        "h": 35.4375
+      },
+      "logoPixels": {
+        "before": 1279,
+        "remaining": 1279,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "GAME OVER",
+          "box": {
+            "x": 461.5581512451172,
+            "y": 27.71875,
+            "w": 358.241943359375,
+            "h": 43
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [
+        {
+          "n": 5,
+          "entries": 9,
+          "x": 274.375,
+          "y": 393.75,
+          "width": 731.25,
+          "rowHeight": 42.1875,
+          "lastRowBottom": 623.78125,
+          "tickerTop": 810
+        }
+      ],
+      "problems": []
+    },
+    "end-portrait": {
+      "before": {
+        "S": "end",
+        "round": 3,
+        "wins": [
+          3,
+          0
+        ],
+        "hit": [
+          56,
+          45
+        ],
+        "tot": [
+          57,
+          57
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 19,
+        "elapsed": 1263.4000000001397,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "screenshotState": {
+        "S": "end",
+        "round": 3,
+        "wins": [
+          3,
+          0
+        ],
+        "hit": [
+          56,
+          45
+        ],
+        "tot": [
+          57,
+          57
+        ],
+        "cpu": true,
+        "champ": 0,
+        "names": [
+          "BAA",
+          "CPU"
+        ],
+        "th": 17,
+        "elapsed": 1462.8000000000466,
+        "off": 0,
+        "calD": [],
+        "WT": 3
+      },
+      "logo": {
+        "x": 4.800000190734863,
+        "y": 3,
+        "w": 61.920002460479736,
+        "h": 15.12000060081482
+      },
+      "logoPixels": {
+        "before": 142,
+        "remaining": 142,
+        "fraction": 1
+      },
+      "titles": [
+        {
+          "text": "GAME OVER",
+          "box": {
+            "x": 119.02931213378906,
+            "y": 11.7453125,
+            "w": 152.75177001953125,
+            "h": 18
+          }
+        }
+      ],
+      "heroLetters": [],
+      "quick": null,
+      "tables": [
+        {
+          "n": 5,
+          "entries": 9,
+          "x": 39,
+          "y": 168,
+          "width": 312,
+          "rowHeight": 18,
+          "lastRowBottom": 265,
+          "tickerTop": 805.6
+        }
+      ],
+      "problems": []
+    }
+  },
+  "notes": [
+    "Match uses actual time, game state and keyboard input; no game state or clock is advanced or fabricated. Note timing is read to schedule real keyboard presses.",
+    "Cloud9 theme is temporarily selected only while capturing a screenshot; restored immediately afterwards. Portrait captures resize the same real page.",
+    "Logo/title and row checks use measured canvas geometry. Logo occlusion samples unchanged Cloud9-blue pixels before/after canvas painting, not contrast, OCR or DOM overlays; inspect screenshots manually.",
+    "Leaderboard record() is separately exercised directly in an isolated browser context; storage fixtures and KOTH queue are isolated from the real match."
+  ],
+  "browser": "131.0.6778.33",
+  "executablePath": "/home/hatch/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell",
+  "sha256After": "611e9325b5dc303e5f28428727b6a32c1510252b5466414d6bb756c6868718a7"
+}

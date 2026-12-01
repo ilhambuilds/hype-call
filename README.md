@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.8**.
+Current version: **v8.9**.
 
 ## How to play
 
@@ -38,6 +38,7 @@ winner takes the match.
 Before the match, enter 3-letter arcade initials at the name screen — the
 top 10 coaches are saved on the local leaderboard, with per-round accuracy,
 best combo and peak hype shown on the end screen.
+The leaderboard ships with arcade high-score defaults to keep the booth board lively.
 
 ## Features
 
@@ -82,8 +83,7 @@ best combo and peak hype shown on the end screen.
 - Touch: on-screen buttons (calls on top, big beat button below).
 - `Space` / `Enter`: start, skip, continue.
 - `H`: how to play. `T`: change theme.
-- Before the first match, a 4-tap calibration measures your audio latency
-  so the timing windows feel fair on any machine.
+- Optional 4-tap calibration is available in Settings to measure audio latency.
 
 ## Booth setup
 
@@ -102,7 +102,10 @@ best combo and peak hype shown on the end screen.
   commentator), the v7.8 features (King of the Hill, Hype Burst,
   Cloud9 theme, crowd doodle polish, particles, glowing notes), the
   v8.4 FOXY redraw and the v8.5 performance fixes (adaptive LOW
-  detector, backing-store cap, portrait layout fixes). Run under the
+  detector, backing-store cap, portrait layout fixes), and the v8.9
+  bugfixes (Cloud9 logo no longer covers titles, leaderboard ships
+  with arcade high-score defaults, calibration optional, How-to as
+  3 icons). Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's

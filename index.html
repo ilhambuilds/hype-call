@@ -162,7 +162,7 @@ addEventListener('pagehide',()=>{stopMic();audioSleep();try{AC.close()}catch(e){
 addEventListener('blur',()=>{if(!PZ)audioSleep()});addEventListener('focus',()=>audioWake());
 /* ---------- storage ---------- */
 function lb(){try{return JSON.parse(localStorage.getItem('hc_lb'))||[]}catch(e){return[]}}
-function record(n,won,h,a){const l=lb();let e=l.find(x=>x.n==n);if(!e){e={n,w:0,h:0,a:0};l.push(e)}e.w+=won?1:0;e.h=Math.max(e.h,h);e.a=Math.max(e.a,a);l.sort((x,y)=>y.w-x.w||y.h-x.h);try{localStorage.setItem('hc_lb',JSON.stringify(l.slice(0,10)))}catch(e){}}
+function record(n,won,h,a){const l=lb();let e=l.find(x=>x.n==n);if(!e){e={n,w:0,h:0,a:0};l.push(e)}e.w+=won?1:0;e.h=Math.max(Math.round(e.h),Math.round(h));e.a=Math.max(e.a,a);l.sort((x,y)=>y.w-x.w||y.h-x.h);try{localStorage.setItem('hc_lb',JSON.stringify(l.slice(0,10)))}catch(e){}}
 function np(){let t=S=='name'?'NEW CHALLENGERS ENTERING INITIALS':['call','reveal','ready','beat','resolve'].includes(S)?nmS(0)+' VS '+nmS(1)+' - ROUND '+round+' - '+wins[0]+':'+wins[1]:S=='end'?nmS(champ)+' IS COACH OF THE BOOTH':'WAITING FOR CHALLENGERS';try{localStorage.setItem('hc_now',t)}catch(e){}}
 /* Queue identities are separate from initials, so two players may use the same initials. */
 let hill={enabled:false,champion:null,queue:[]},hillMatch=null,hillPending=null,hillNext=false;
@@ -590,7 +590,7 @@ function banner(t,el){const k=ease(Math.min(1,el/350)),x=W/2+(1-k)*W;T(t,x,LT+32
 function tbl(list,cx,y,mw,rh,n,z){const x=cx-mw/2,col=[.02,.14,.58,.80,.98],al=['left','left','right','right','right'];
  ['#','COACH','WINS','BEST HYPE','ACC'].forEach((h,i)=>T(h,x+col[i]*mw,y,z*.7,'#8fa3ff',al[i]));
  for(let i=0;i<n;i++){const e=list[i],yy=y+rh*(i+1),c=i==0?Y:'#fff';g.fillStyle=i%2?'#0d1436':'#121b45';rr(x,yy-rh/2+2,mw,rh-4,8*u);g.fill();T(''+(i+1),x+col[0]*mw,yy,z,c,'left');
-  if(e){T(e.n,x+col[1]*mw,yy,z,c,'left');T(''+e.w,x+col[2]*mw,yy,z,c,'right');T(''+e.h,x+col[3]*mw,yy,z,c,'right');T(e.a+'%',x+col[4]*mw,yy,z,c,'right')}else T('---',x+col[1]*mw,yy,z,'#44507f','left')}}
+  if(e){T(e.n,x+col[1]*mw,yy,z,c,'left');T(''+e.w,x+col[2]*mw,yy,z,c,'right');T(''+Math.round(e.h),x+col[3]*mw,yy,z,c,'right');T(e.a+'%',x+col[4]*mw,yy,z,c,'right')}else T('---',x+col[1]*mw,yy,z,'#44507f','left')}}
 /* ---------- screens ---------- */
 const CAP=['TWO COACHES. ONE BOOTH. FIRST TO '+WT+' ROUNDS WINS.','CALL: RUSH BEATS FAKE, FAKE BEATS HOLD, HOLD BEATS RUSH.','WIN THE CALL: +200 HYPE AND A WIDER TIMING WINDOW.','TAP ON THE YELLOW LINE. PERFECT = 100, GOOD = 50.'];
 /* CINEMATIC DOODLE MENU: curtain open, spotlight beams, letter-by-letter title drop, ribbon, speech bubble, film dust */
@@ -641,7 +641,7 @@ function dName(el){if(hillPending){T('KING OF THE HILL',W/2,105*u,34,Y,'center',
    T(e.d?'READY!':p?'J/L CHANGE - K LOCKS':'A/D CHANGE - S LOCKS',cx,415*u,15,e.d?c:'#9fb2ff')}}}
 function dEnd(el){
  const c=COL[champ],mw=Math.min(W*.9,520*u);T('GAME OVER',W/2,38*u,42,Y,'center',14);T('COACH OF THE BOOTH',W/2,78*u,22,'#fff');T(nmS(champ),W/2,150*u-Math.abs(Math.sin(el/220))*10*u,100,c,'center',30);
- T('ROUNDS '+wins[0]+'-'+wins[1]+'   ACCURACY '+Math.round(100*hit[champ]/Math.max(1,tot[champ]))+'%',W/2,225*u,20,'#fff');T('TOP 5',W/2,252*u,22,'#9fb2ff');tbl(endList,W/2,280*u,mw,30*u,5,20);T('MATCH STATS',W/2,472*u,16,'#9fb2ff');for(let p=0;p<2;p++)T(nmS(p)+'  ROUND ACC: '+ra[p].map(v=>v+'%').join(' ')+'   BEST COMBO x'+bc[p]+'   PEAK HYPE '+bh[p],W/2,496*u+p*22*u,15,COL[p]);
+ T('ROUNDS '+wins[0]+'-'+wins[1]+'   ACCURACY '+Math.round(100*hit[champ]/Math.max(1,tot[champ]))+'%',W/2,225*u,20,'#fff');T('TOP 5',W/2,252*u,22,'#9fb2ff');tbl(endList,W/2,280*u,mw,30*u,5,20);T('MATCH STATS',W/2,472*u,16,'#9fb2ff');for(let p=0;p<2;p++)T(nmS(p)+'  ROUND ACC: '+ra[p].map(v=>v+'%').join(' ')+'   BEST COMBO x'+bc[p]+'   PEAK HYPE '+Math.round(bh[p]),W/2,496*u+p*22*u,15,COL[p]);
  g.fillStyle='rgba(5,10,32,.8)';rr(W/2-125*u,H-(hillNext?98:67)*u,250*u,(hillNext?62:32)*u,10*u);g.fill();if(hillNext&&hill.champion)T('CHAMPION x'+hill.champion.streak,W/2,H-78*u-Math.abs(Math.sin(el/220))*5*u,28,Y,'center',10);T('CONTINUE? '+Math.max(0,Math.ceil((hillNext?3:9)-el/1000)),W/2,H-52*u,20,Y,'center',8)}
 function dGame(n,el,bp,pu){const dc=wins[0]==WT-1&&wins[1]==WT-1,mid=LT+150*u;
  let tf=S=='call'?el/ce:S=='reveal'?el/2000:S=='ready'?el/1500:S=='beat'?(AT()-T0)/BD:el/2000;tf=Math.max(0,Math.min(1,tf));

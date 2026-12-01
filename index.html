@@ -127,7 +127,7 @@ async function toggleMic(){if(micOn||micPending){stopMic();pzR();return}if(micFa
 function sampleMic(){if(!micOn||!micAnalyser){micLevel=0;return}try{micAnalyser.getFloatTimeDomainData(micData);let sum=0;for(const x of micData)sum+=x*x;micLevel=Math.max(0,Math.min(1,(Math.sqrt(sum/micData.length)-.015)/.185))}catch(e){stopMic()}}
 let commentary=true;try{commentary=localStorage.getItem('hc_commentator')!=='0'}catch(e){}
 function stopVoice(){try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}}
-function say(text){if(!commentary||document.hidden)return;try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const v=new SpeechSynthesisUtterance(text);v.lang='en-US';window.speechSynthesis.cancel();window.speechSynthesis.speak(v)}catch(e){}}
+let _vs=[];try{if(window.speechSynthesis){_vs=window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=()=>{try{_vs=window.speechSynthesis.getVoices()}catch(e){}}}}catch(e){}function pickVoice(){const en=(_vs||[]).filter(v=>(v.lang||'').toLowerCase().indexOf('en')==0);if(!en.length)return null;const m=en.filter(v=>/male|david|daniel|guy|james|fred|alex|george|aaron|google us english|google uk english male/i.test(v.name||''));return m[0]||en[0]}function say(text){if(!commentary||document.hidden)return;try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const v=new SpeechSynthesisUtterance(text);v.lang='en-US';v.pitch=0.7;v.rate=1.05;const vc=pickVoice();if(vc)v.voice=vc;window.speechSynthesis.cancel();window.speechSynthesis.speak(v)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopVoice();audioSleep();if(PZ)pzR()}else audioWake()});
 addEventListener('pagehide',()=>{stopMic();stopVoice();audioSleep();try{AC.close()}catch(e){}AC=null;MMG=null});
 addEventListener('blur',()=>{if(!PZ)audioSleep()});addEventListener('focus',()=>audioWake());
@@ -153,7 +153,7 @@ function endCal(){if(calD.length){off=Math.max(-150,Math.min(150,calD.reduce((a,
 function toName(){nm=[0,1].map(()=>({j:0,l:[0,0,0],i:0,d:0}));go('name')}
 function endName(){cpu=!nm[1].j;loadAdapt();wins=[0,0];round=0;tot=[0,0];hit=[0,0];bh=[0,0];bc=[0,0];ra=[[],[]];used=[];startRound()}
 let perfectCombo=[0,0];
-function startRound(){round++;sn=sg?sg-1:(round-1)%6;hp=[0,0];pk=[-1,-1];cb=[0,0];perfectCombo=[0,0];roundTiming=[0,0,0];rp=[0,0];rh=[0,0];cw=-1;ce=5000;let i;do i=Math.random()*CARDS.length|0;while(used.includes(i));used.push(i);card=CARDS[i];cpuAt=now()+1500+Math.random()*2000;go('call');if(wins[0]==WT-1&&wins[1]==WT-1)say('Sudden death. One round decides it all.')}
+function startRound(){round++;sn=sg?sg-1:(round-1)%6;hp=[0,0];pk=[-1,-1];cb=[0,0];perfectCombo=[0,0];roundTiming=[0,0,0];rp=[0,0];rh=[0,0];cw=-1;ce=5000;let i;do i=Math.random()*CARDS.length|0;while(used.includes(i));used.push(i);card=CARDS[i];cpuAt=now()+1500+Math.random()*2000;go('call');if(wins[0]==WT-1&&wins[1]==WT-1)say('Sudden death! One round decides it all!')}
 function gainHype(p,n){hp[p]+=n*(1+.5*micLevel)}
 function endCall(){const a=pk[0],b=pk[1];cw=-1;why='Same call - nobody gets an edge.';
  if(cpu&&a>=0)learnCall(a);
@@ -169,11 +169,11 @@ function brk(p){if(cb[p]>=2){hp[p]=Math.max(0,hp[p]-40);sil[p]=now()+900}cb[p]=0
 function press(p,t){const adv=cw==p,pw=adv?60:45,gw=adv?120:90;let best=null,bd=1e9;
  for(const n of notes[p])if(!n.r){const d=Math.abs(t-T0-n.t);if(d<bd){bd=d;best=n}}
  if(cpu&&p==0&&best&&bd<=260&&!best.learned){const d=t-T0-best.t;roundTiming[d< -30?0:d>30?2:1]++;best.learned=true}
- if(best&&bd<=gw){const pf=bd<=pw;best.r=pf?'P':'G';best.at=now();cb[p]++;bc[p]=Math.max(bc[p],cb[p]);hit[p]++;rh[p]++;gainHype(p,(pf?100:50)*mu(p));if(pf){rp[p]++;perfectCombo[p]++;if(perfectCombo[p]>=5&&perfectCombo[p]%5==0)say(nmS(p)+' lands '+perfectCombo[p]+' perfect beats in a row.')}else perfectCombo[p]=0;pop(p,pf?'PERFECT':'GOOD',pf?Y:'#fff');sfx(4,p,pf);bpop(p,pf)}
+ if(best&&bd<=gw){const pf=bd<=pw;best.r=pf?'P':'G';best.at=now();cb[p]++;bc[p]=Math.max(bc[p],cb[p]);hit[p]++;rh[p]++;gainHype(p,(pf?100:50)*mu(p));if(pf){rp[p]++;perfectCombo[p]++;if(perfectCombo[p]>=5&&perfectCombo[p]%5==0)say(nmS(p)+' is on fire! '+perfectCombo[p]+' perfect beats in a row! Unbelievable!')}else perfectCombo[p]=0;pop(p,pf?'PERFECT':'GOOD',pf?Y:'#fff');sfx(4,p,pf);bpop(p,pf)}
  else if(best&&bd<=260){brk(p);pop(p,'MISS','#ff5566')}}
-function endBeat(){if(cpu)learnTiming();for(let p=0;p<2;p++){bh[p]=Math.max(bh[p],hp[p]);ra[p].push(Math.round(100*rh[p]/Math.max(1,rt[p])))}winR=hp[0]!=hp[1]?(hp[0]>hp[1]?0:1):rp[0]!=rp[1]?(rp[0]>rp[1]?0:1):0;const comeback=wins[winR]==0&&wins[1-winR]==2;wins[winR]++;(winR==1&&cpu)?sfx(7):chime3();go('resolve');say(comeback?nmS(winR)+' fights back from two rounds down.':nmS(winR)+' takes the round.')}
+function endBeat(){if(cpu)learnTiming();for(let p=0;p<2;p++){bh[p]=Math.max(bh[p],hp[p]);ra[p].push(Math.round(100*rh[p]/Math.max(1,rt[p])))}winR=hp[0]!=hp[1]?(hp[0]>hp[1]?0:1):rp[0]!=rp[1]?(rp[0]>rp[1]?0:1):0;const comeback=wins[winR]==0&&wins[1-winR]==2;wins[winR]++;(winR==1&&cpu)?sfx(7):chime3();go('resolve');say(comeback?nmS(winR)+' fights back from two rounds down! What a comeback!':nmS(winR)+' takes the round!')}
 function endMatch(){champ=wins[0]>=WT?0:1;for(let p=0;p<2;p++)if(nm[p].j)record(nmS(p),p==champ,bh[p],Math.round(100*hit[p]/Math.max(1,tot[p])));endList=lb();
- conf=Array.from({length:150},()=>({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:4+Math.random()*5,c:[C1,C2,Y,'#fff'][Math.random()*4|0],a:Math.random()*6}));sfx(cpu&&champ==1?7:8);whistle();go('end');say(nmS(champ)+' wins the match and owns the booth.')}
+ conf=Array.from({length:150},()=>({x:Math.random()*W,y:-Math.random()*H,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:4+Math.random()*5,c:[C1,C2,Y,'#fff'][Math.random()*4|0],a:Math.random()*6}));sfx(cpu&&champ==1?7:8);whistle();go('end');say(nmS(champ)+' wins the match! The booth goes wild!')}
 function upd(){if(PZ)return;const n=now(),el=n-st;
  if(S=='calib'&&el>8000)endCal();
  else if(S=='name'&&(el>=10000||(nm[0].d&&nm[1].d)))endName();

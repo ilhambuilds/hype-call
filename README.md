@@ -12,6 +12,8 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
+Current version: **v7.8**.
+
 ## How to play
 
 Each round has two phases:
@@ -42,11 +44,19 @@ best combo and peak hype shown on the end screen.
 - **6 synth tracks** (120 BPM, WebAudio, no audio files), rotating each round
   and selectable in the pause menu.
 - **AI coach** with three difficulty levels — EASY (~50%), NORMAL (~70%),
-  HARD (~90%). Playing alone? If Player 2 does not join within 10 seconds
-  at the name screen, an AI coach jumps in automatically.
-- **Crowd sound** that rises with the hype meter and erupts on Perfect
-  streaks, plus a soft menu backsound.
-- **36 situation cards** across 5 themes, pixel-art crowd, 10 arena themes.
+  HARD (~90%) — and it adapts: it learns your favourite call and shifts
+  its timing to your weak side. Playing alone? If Player 2 does not join
+  within 10 seconds at the name screen, an AI coach jumps in automatically.
+- **Crowd mic**: shout to fill the hype meter faster and make the pixel
+  crowd bounce. **Live commentator**: a football-style voice calls the
+  match (round wins, comebacks, sudden death).
+- **King of the Hill**: the winner stays as champion, the loser is replaced
+  by the next challenger in the queue — built for the event floor.
+- **Hype Burst**: max out the hype meter and the screen erupts — particle
+  burst, jumping crowd, flashing banner. Notes glow, hits spark.
+- **36 situation cards**, a pixel-art crowd that reacts to the match,
+  **18 arena themes** including an official Cloud9 theme.
+- Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor. **Board mode** (`?board=1`): live Top 10 on a second monitor.
 
@@ -74,13 +84,19 @@ best combo and peak hype shown on the end screen.
 
 ## Tools used
 
-- **Claude (Anthropic)** — AI pair-programmer. The game code was written
-  with Claude from the author's design spec (mechanics, 120 BPM synth
-  track, situation cards, neon esports look).
-- **JetBrains Junie CLI** — installed on the build machine, but not used
-  for this code yet: the account has no active AI subscription, and the
-  hackathon trial codes arrive around 5 Dec 2026. Real Junie iteration
-  is planned for the January build.
+- **JetBrains Junie (AI coding agent)** — used for the v7.4 polish pass
+  (first-10-seconds clarity, countdown fix, HARD bot tuning, official
+  JetBrains logo), the v7.5 features (crowd mic, adaptive bot, live
+  commentator), and the v7.8 features (King of the Hill, Hype Burst,
+  Cloud9 theme, crowd doodle polish, particles, glowing notes). Run
+  under the hackathon's JetBrains AI Ultimate licence, redeemed
+  1 December 2026.
+- **Claude (Anthropic)** — AI pair-programmer for the early builds
+  (v1–v7.3): the game code was written with Claude from the author's
+  design spec (mechanics, 120 BPM synth tracks, situation cards, neon
+  esports look).
+- Every version is verified in a real browser (full match lifecycle,
+  CPU accuracy bands, live audio) before it ships.
 - Everything else is vanilla: one HTML file, Canvas 2D, and WebAudio.
   No frameworks, no external assets, no copied code.
 

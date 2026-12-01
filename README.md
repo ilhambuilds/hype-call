@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.6**.
+Current version: **v8.8**.
 
 ## How to play
 
@@ -108,7 +108,9 @@ best combo and peak hype shown on the end screen.
   (v1–v7.3): the game code was written with Claude from the author's
   design spec (mechanics, 120 BPM synth tracks, situation cards, neon
   esports look); and for v8.6 (light esports branding: 15 new situation
-  cards, CLOUD9 as the default theme, booth theme cycling).
+  cards, CLOUD9 as the default theme, booth theme cycling); for v8.7
+  (booth theme lock per match, SOLO VS CPU button); and for v8.8
+  (attract screen returns to the default theme after a match).
 - Every version is verified in a real browser (full match lifecycle,
   CPU accuracy bands, live audio) and playtested on a real phone
   before it ships.

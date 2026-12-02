@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.3**.
+Current version: **v8.9.4**.
 
 ## How to play
 
@@ -57,7 +57,7 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   total Perfects), and a **theme shuffle every round**.
 - **Crowd mic**: shout to fill the hype meter faster and make the pixel
   crowd bounce. **Chiptune commentator**: arcade beeps call the match
-  (round wins, comebacks, sudden death) — no recorded voice.
+  (round wins, comebacks, sudden death).
 - **King of the Hill**: the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor.
 - **Hype Burst**: max out the hype meter and the screen erupts — particle
@@ -71,6 +71,7 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.1**: LOW automatically lightens audio on weak devices to prevent crackling.
 - **v8.9.2**: Bee-Swarm-style hit pop (`bpop`, fired on every hit) removed — it stacked during combos and crackled on weak phones; hit feedback stays via the hit tone, `sfx(4)` and the PERFECT/GOOD pops.
 - **v8.9.3**: FOXY maskot resmi sebagai cutout transparan (sumber frame video trailer; webp resmi menyusul), bisa disentuh + bubble acak, animasi idle/cheer/sad; tetap satu file HTML offline.
+- **v8.9.4**: Cutout FOXY dari frame video trailer (v8.9.3, cutout yang sama dengan preview yang disukai ilham); tiga kalimat suara pb1_cartoon_08 (badut, hangat, playful) di awal match, menang ronde, dan akhir match dengan lip-sync keyframe JSON precomputed + bubble, tidak pernah saat beat. Animasi 12 fps mencakup pop-in overshoot, napas idle, bounce beat, miring pada emphasis, dan pendekatan follow-through lewat rotasi sprite; follow-through lengan/megafon terpisah dilewati karena cutout datar, dan kedip dilewati karena mata referensi sudah berupa busur tertutup ^^. Doodle tema tetap tampil di LOW sebagai snapshot statis yang di-cache per tema.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
@@ -122,6 +123,11 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   before it ships.
 - Everything else is vanilla: one HTML file, Canvas 2D, and WebAudio.
   No frameworks, no external assets, no copied code.
+
+## Fonts
+
+Patrick Hand and Archivo Black (splash wordmark, embedded as "HCSArchive"),
+both under the SIL Open Font License 1.1 — see the note in `index.html`.
 
 ## License
 

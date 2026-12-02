@@ -69,6 +69,7 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   to a light mode on weak devices, so the beat stays on time even on a
   low-end phone.
 - **v8.9.1**: LOW automatically lightens audio on weak devices to prevent crackling.
+- **v8.9.2**: Bee-Swarm-style hit pop (`bpop`, fired on every hit) removed — it stacked during combos and crackled on weak phones; hit feedback stays via the hit tone, `sfx(4)` and the PERFECT/GOOD pops.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake

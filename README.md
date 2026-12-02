@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.4**.
+Current version: **v8.9.5**.
 
 ## How to play
 
@@ -72,6 +72,7 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.2**: Bee-Swarm-style hit pop (`bpop`, fired on every hit) removed — it stacked during combos and crackled on weak phones; hit feedback stays via the hit tone, `sfx(4)` and the PERFECT/GOOD pops.
 - **v8.9.3**: FOXY maskot resmi sebagai cutout transparan (sumber frame video trailer; webp resmi menyusul), bisa disentuh + bubble acak, animasi idle/cheer/sad; tetap satu file HTML offline.
 - **v8.9.4**: Cutout FOXY dari frame video trailer (v8.9.3, cutout yang sama dengan preview yang disukai ilham); tiga kalimat suara pb1_cartoon_08 (badut, hangat, playful) di awal match, menang ronde, dan akhir match dengan lip-sync keyframe JSON precomputed + bubble, tidak pernah saat beat. Animasi 12 fps mencakup pop-in overshoot, napas idle, bounce beat, miring pada emphasis, dan pendekatan follow-through lewat rotasi sprite; follow-through lengan/megafon terpisah dilewati karena cutout datar, dan kedip dilewati karena mata referensi sudah berupa busur tertutup ^^. Doodle tema tetap tampil di LOW sebagai snapshot statis yang di-cache per tema.
+- **v8.9.5**: Tiga kalimat FOXY diganti ke Set A (pb1_cartoon_08, speed 105, satu sesi) — opening di awal round 1, host di akhir ronde, closing di akhir match; mulut akhir match digambar ulang sebagai pixel-art (tanpa elips hitam tempelan; closed = piksel sprite asli); timer entry inisial 10→15 dtk; doodle permanen di splash pembuka; kartu coach QR di layar akhir (basic untuk semua pemenang, champion + mahkota + streak hanya KOTH; LEGENDARY untuk champion HARD) + halaman card.html.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake

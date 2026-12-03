@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.9**.
+Current version: **v8.9.10**.
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
@@ -94,6 +94,7 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.6**: Dubbing tiap kalimat dibuat 3 varian pitch (normal, +1 semitone, -1 semitone, rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut). Doodle splash kini tetap tampil walau sistem mengaktifkan prefers-reduced-motion (sebelumnya disembunyikan aturan display:none — itu penyebab doodle tidak muncul di PC warnet). Mulut FOXY dipisah jalurnya — mulut di semua momen bicara/idle kembali ke perilaku v8.9.4 (cover bulu + senyum tipis saat tertutup; mulut v8.9.5 yang 'closed = tidak digambar' bikin mulut tawa sprite selalu terbuka saat FOXY bicara di opening); mulut pixel-art v8.9.5 hanya dipakai di layar akhir match. Dubbing game kembali ke tiga kalimat asli v8.9.4 ('First to three rounds. Beat me if you can.' / 'The crowd is on fire. Your move, coach.' / 'Play it now — if you dare.', suara + lip-sync keyframes asli); Set A dipakai untuk narasi trailer.
 - **v8.9.7**: Mulut FOXY di layar akhir diperbaiki (closed shape kini digambar, fur-cover menutupi tawa sprite; lip-sync kini buka-tutup); dubbing kembali ke tiga kalimat asli v8.9.4 dengan 3 varian pitch per kalimat; doodle splash tetap tampil walau prefers-reduced-motion aktif.
 - **v8.9.5**: Tiga kalimat FOXY diganti ke Set A (pb1_cartoon_08, speed 105, satu sesi) — opening di awal round 1, host di akhir ronde, closing di akhir match; mulut akhir match digambar ulang sebagai pixel-art (tanpa elips hitam tempelan; closed = piksel sprite asli); timer entry inisial 10→15 dtk; doodle permanen di splash pembuka; kartu coach QR di layar akhir (basic untuk semua pemenang, champion + mahkota + streak hanya KOTH; LEGENDARY untuk champion HARD) + halaman card.html.
+- **v8.9.10**: Empat kalimat FOXY baru (pb1_cartoon_08, pola sama seperti tiga kalimat lama: 3 varian pitch per kalimat — normal, +1 semitone, -1 semitone via rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut; lip-sync keyframes 12 fps). Menang ronde → "Nice call, coach. The crowd loved that."; kalah ronde → "Ouch. The crowd felt that one." (keduanya menggantikan kalimat lama "The crowd is on fire. Your move, coach." di layar resolve — audio kalimat lama tetap tersimpan di file, hanya tidak lagi dipanggil; round seri diam). Skor 2-2 → "Tied at two. Now it gets fun." sekali sebelum round sudden death. Jadi champion hill (KOTH) → "Champion! The hill is yours." lalu kalimat penutup lama. Kalimat pembuka round 1 dan penutup akhir match tidak berubah.
 - **v8.9.9**: Penanda versi disatukan (file game, metadata, dan README semua membaca v8.9.9); timer layar inisial didokumentasikan 15 detik; skor bawaan arcade di leaderboard kini bertag DEMO (layar akhir dan board mode); round seri kini DRAW — tidak ada poin, round diulang (sebelumnya Pemain 1 selalu menang seri). QR kartu digedein + modul integer (perbaikan v8.9.8 dilipat ke rilis ini, v8.9.8 tidak pernah rilis sendiri). Docs batch: `TESTING.md` + 41 logic tests, `docs/DESIGN_DECISIONS.md`, README gameplay GIF + screenshots, coach-card explanation, "10 tracks" clarified to 10 synth arrangements at one 120 BPM tempo.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
@@ -155,6 +156,18 @@ above). Numbers below are measured, not claimed:
 - **Full match, headless (v8.9.9):** match won 3-0, 57 PERFECT, best combo
   x21, 0 page errors — in normal mode and in LOW mode (`?low=1`).
   (v8.9.7 verification: two full headless matches, same result.)
+- **Dubbing, 4 kalimat baru (v8.9.10):** menang ronde → "Nice call, coach.
+  The crowd loved that.", kalah ronde → "Ouch. The crowd felt that one.",
+  skor 2-2 → "Tied at two. Now it gets fun." sekali, jadi champion hill →
+  "Champion! The hill is yours." lalu kalimat penutup lama. Headless
+  (semua 0 page errors): match normal 3-0 (57 PERFECT) dan LOW 3-0;
+  match sudden death 3-2 (kalimat sudden death bunyi tepat 1x); match KOTH
+  3-0, champion AAA streak 1 (kalimat champion bunyi 1x, lalu kalimat
+  penutup). Kalimat lama 2 tidak pernah bunyi di resolve (audionya tetap
+  tersimpan, masih bisa dipanggil langsung). Tiap kalimat baru punya 3
+  varian pitch (normal / +1 / −1 semitone, rubberband tanpa ubah tempo);
+  picker teruji 40x per kalimat: tidak ada ulang berurutan, semua varian
+  muncul. Detail + log audio: `VERIFY.md` di work dir v8.9.10.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).
@@ -172,6 +185,10 @@ above). Numbers below are measured, not claimed:
   against the real game (RPS, timing windows, hype, sudden death, KOTH,
   first-to-3) — all passing, run in a real browser. Design decisions:
   [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md).
+- **Real-phone playtest (v8.9.9):** solo, vs CPU NORMAL, recorded 3 Dec 2026
+  on Infinix Hot 20i — lost 2-3, full match menu to game over, no cuts.
+  Video: https://youtu.be/Eiw78zOkWJE — record:
+  [`docs/playtest/PLAYTEST.md`](docs/playtest/PLAYTEST.md).
 
 ## Fonts
 

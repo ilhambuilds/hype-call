@@ -719,14 +719,16 @@ const fxSeen={};
 // its shape-0 'draw nothing' left the sprite's open laugh showing at every
 // closed lip-sync frame, so the opening fox grinned wide-open while talking.)
 const FXMOUTH={
+ 0:["....................","....................","....................",".....DDDDDDDDDD.....","....................","....................","....................","...................."],
  1:["....................","....................","....................",".....DDDDDDDDDD.....",".....DDDDDDDDDD.....","....................","....................","...................."],
  3:["....................",".......DDDDDD.......","......DDDDDDDD......","......DDDDDDDD......","......DDDDDDDD......",".......DDDDDD.......","....................","...................."],
  2:["....................","..WWWWWWWWWWWWWWWW..","..DDDDDDDDDDDDDDDD..","..DDDDDDDDDDDDDDDD..","..DDDDDDDDDDDDDDDD..","...TTTTTTTTTTTTTT...","....TTTTTTTTTTTT....","...................."]};
 let fxMouthCv=null,fxMouthPx=false;
 function foxMouth(shape,sad){const w=FXI.naturalWidth,h=FXI.naturalHeight;
- if(fxMouthPx){if(shape==0||!FXMOUTH[shape])return;
+ if(fxMouthPx){const map=FXMOUTH[shape];if(!map)return;
+  g.fillStyle=sad?fxSadFur:fxFur;g.beginPath();g.moveTo(w*.44,h*.27);g.lineTo(w*.60,h*.27);g.lineTo(w*.60,h*.30);g.lineTo(w*.585,h*.30);g.lineTo(w*.575,h*.325);g.lineTo(w*.55,h*.35);g.lineTo(w*.47,h*.35);g.lineTo(w*.46,h*.325);g.lineTo(w*.44,h*.30);g.closePath();g.fill();
   if(!fxMouthCv){fxMouthCv=document.createElement('canvas');fxMouthCv.width=20;fxMouthCv.height=8}
-  const c=fxMouthCv.getContext('2d');c.clearRect(0,0,20,8);const map=FXMOUTH[shape];
+  const c=fxMouthCv.getContext('2d');c.clearRect(0,0,20,8);
   for(let y=0;y<8;y++)for(let x=0;x<20;x++){const ch=map[y][x];if(ch=='.')continue;c.fillStyle=ch=='W'?'#ffffff':ch=='T'?'#a91a49':'#280b28';c.fillRect(x,y,1,1)}
   const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(fxMouthCv,w*.485,h*.29,w*.155,h*.06);g.imageSmoothingEnabled=sm;return}
  const cx=w*.518,cy=h*.31;

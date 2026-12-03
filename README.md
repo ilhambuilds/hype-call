@@ -12,7 +12,23 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.6**.
+Current version: **v8.9.9**.
+
+![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
+
+**Play in 60 seconds, no install:** https://ilhambuilds.github.io/hype-call/
+
+| ![Attract screen, CLOUD9 theme](docs/screenshots/01-menu.png) | ![CALL and BEAT phases](docs/screenshots/02-call-beat.png) | ![End screen and leaderboard](docs/screenshots/03-result.png) |
+|---|---|---|
+| Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
+
+## Play in 60 Seconds
+
+1. Open the link above and press PLAY.
+2. Enter your 3-letter arcade initials.
+3. Pick a CALL — RUSH, FAKE or HOLD.
+4. Tap the beat button exactly on the yellow line.
+5. Win 3 rounds to become Coach of the Booth.
 
 ## How to play
 
@@ -23,7 +39,7 @@ Each round has two phases:
    - **RUSH** beats **FAKE**
    - **FAKE** beats **HOLD**
    - **HOLD** beats **RUSH**
-   - Winning the call gives **+200 hype** and a **30% wider timing window**
+   - Winning the call gives **+200 hype** and a **33% wider timing window**
      for the beat phase.
 2. **BEAT phase (10 seconds).** Notes travel down each coach's lane on a
    120 BPM synth track. Tap the beat button exactly on the line:
@@ -42,12 +58,12 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 
 ## Features
 
-- **10 synth tracks** (120 BPM, WebAudio, no audio files), rotating each round
+- **10 synth arrangements at the same 120 BPM tempo** (WebAudio, no audio files), rotating each round
   and selectable in the pause menu.
 - **AI coach** with three difficulty levels — EASY (~50%), NORMAL (~70%),
   HARD (~90%) — and it adapts: it learns your favourite call and shifts
   its timing to your weak side. Playing alone? If Player 2 does not join
-  within 10 seconds at the name screen, an AI coach jumps in automatically.
+  within 15 seconds at the name screen, an AI coach jumps in automatically.
 - **Two humans, one phone:** both coaches play on the same screen, each
   with their own lane and beat button.
 - **FOXY, the coach mascot**, with pixel trophies and medals on the end
@@ -60,6 +76,9 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   (round wins, comebacks, sudden death).
 - **King of the Hill**: the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor.
+- **Coach card (`card.html`)**: after a match, the end screen shows a QR code
+  linking to a shareable coach card with your match stats — a winner card for
+  every winner, a champion card with crown and streak for King of the Hill only.
 - **Hype Burst**: max out the hype meter and the screen erupts — particle
   burst, jumping crowd, flashing banner. Notes glow, hits spark.
 - **51 situation cards**, **24 arena themes** including the official
@@ -73,7 +92,9 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.3**: FOXY maskot resmi sebagai cutout transparan (sumber frame video trailer; webp resmi menyusul), bisa disentuh + bubble acak, animasi idle/cheer/sad; tetap satu file HTML offline.
 - **v8.9.4**: Cutout FOXY dari frame video trailer (v8.9.3, cutout yang sama dengan preview yang disukai ilham); tiga kalimat suara pb1_cartoon_08 (badut, hangat, playful) di awal match, menang ronde, dan akhir match dengan lip-sync keyframe JSON precomputed + bubble, tidak pernah saat beat. Animasi 12 fps mencakup pop-in overshoot, napas idle, bounce beat, miring pada emphasis, dan pendekatan follow-through lewat rotasi sprite; follow-through lengan/megafon terpisah dilewati karena cutout datar, dan kedip dilewati karena mata referensi sudah berupa busur tertutup ^^. Doodle tema tetap tampil di LOW sebagai snapshot statis yang di-cache per tema.
 - **v8.9.6**: Dubbing tiap kalimat dibuat 3 varian pitch (normal, +1 semitone, -1 semitone, rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut). Doodle splash kini tetap tampil walau sistem mengaktifkan prefers-reduced-motion (sebelumnya disembunyikan aturan display:none — itu penyebab doodle tidak muncul di PC warnet). Mulut FOXY dipisah jalurnya — mulut di semua momen bicara/idle kembali ke perilaku v8.9.4 (cover bulu + senyum tipis saat tertutup; mulut v8.9.5 yang 'closed = tidak digambar' bikin mulut tawa sprite selalu terbuka saat FOXY bicara di opening); mulut pixel-art v8.9.5 hanya dipakai di layar akhir match. Dubbing game kembali ke tiga kalimat asli v8.9.4 ('First to three rounds. Beat me if you can.' / 'The crowd is on fire. Your move, coach.' / 'Play it now — if you dare.', suara + lip-sync keyframes asli); Set A hanya untuk trailer.
+- **v8.9.7**: Mulut FOXY di layar akhir diperbaiki (closed shape kini digambar, fur-cover menutupi tawa sprite; lip-sync kini buka-tutup); dubbing kembali ke tiga kalimat asli v8.9.4 dengan 3 varian pitch per kalimat; doodle splash tetap tampil walau prefers-reduced-motion aktif.
 - **v8.9.5**: Tiga kalimat FOXY diganti ke Set A (pb1_cartoon_08, speed 105, satu sesi) — opening di awal round 1, host di akhir ronde, closing di akhir match; mulut akhir match digambar ulang sebagai pixel-art (tanpa elips hitam tempelan; closed = piksel sprite asli); timer entry inisial 10→15 dtk; doodle permanen di splash pembuka; kartu coach QR di layar akhir (basic untuk semua pemenang, champion + mahkota + streak hanya KOTH; LEGENDARY untuk champion HARD) + halaman card.html.
+- **v8.9.9**: Penanda versi disatukan (file game, metadata, dan README semua membaca v8.9.9); timer layar inisial didokumentasikan 15 detik; skor bawaan arcade di leaderboard kini bertag DEMO (layar akhir dan board mode); round seri kini DRAW — tidak ada poin, round diulang (sebelumnya Pemain 1 selalu menang seri). QR kartu digedein + modul integer (perbaikan v8.9.8 dilipat ke rilis ini, v8.9.8 tidak pernah rilis sendiri). Docs batch: `TESTING.md` + 41 logic tests, `docs/DESIGN_DECISIONS.md`, README gameplay GIF + screenshots, coach-card explanation, "10 tracks" clarified to 10 synth arrangements at one 120 BPM tempo.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
@@ -125,6 +146,32 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   before it ships.
 - Everything else is vanilla: one HTML file, Canvas 2D, and WebAudio.
   No frameworks, no external assets, no copied code.
+
+## Verification
+
+Every version is verified in a real browser before it ships (see "Tools used"
+above). Numbers below are measured, not claimed:
+
+- **Full match, headless (v8.9.9):** match won 3-0, 57 PERFECT, best combo
+  x21, 0 page errors — in normal mode and in LOW mode (`?low=1`).
+  (v8.9.7 verification: two full headless matches, same result.)
+- **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
+  point is awarded and the round is replayed (verified headless by forcing
+  the tie mid-beat; the match then finished normally 3-0, 0 page errors).
+- **Leaderboard (v8.9.9):** seeded arcade defaults are tagged DEMO on the
+  end screen (Top 5) and in board mode (`?board=1`, Top 10); a real
+  player's row is never tagged — if a real player matches a seed name, the
+  tag disappears as soon as their results change the row.
+- **QR coach card:** the end screen shows a QR linking to `card.html` with
+  the match stats (winner card for every winner, champion card + crown +
+  streak for KOTH only).
+- **Timing:** notes are scheduled on `AudioContext.currentTime` and hits are
+  judged with `performance.now()`; a 4-tap calibration in Settings measures
+  audio latency.
+- **Logic tests:** [`TESTING.md`](TESTING.md) documents 41 automated tests
+  against the real game (RPS, timing windows, hype, sudden death, KOTH,
+  first-to-3) — all passing, run in a real browser. Design decisions:
+  [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md).
 
 ## Fonts
 

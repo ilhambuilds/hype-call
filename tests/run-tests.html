@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>HYPE CALL — Logic Tests (v8.9.9)</title>
+<style>
+  body { font-family: monospace; background: #0b1030; color: #dfe6ff; margin: 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { color: #9fb2ff; max-width: 960px; }
+  iframe { border: 2px solid #2a3766; background: #000; display: block; }
+  #status { margin: 10px 0; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; max-width: 1100px; }
+  th, td { border: 1px solid #2a3766; padding: 4px 8px; text-align: left; font-size: 13px; }
+  th { background: #16204d; }
+  .pass { color: #4ade80; font-weight: bold; }
+  .fail { color: #ff5566; font-weight: bold; }
+  #summary { margin-top: 10px; font-size: 16px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>HYPE CALL — Logic Tests (v8.9.9)</h1>
+<p>Drives the REAL game in the frame below — no mocks, no refactored copies.
+RPS, timing windows, hype, sudden death, KOTH and first-to-3 are tested by
+calling the game's own functions (<code>beats</code>, <code>press</code>,
+<code>endCall</code>, <code>endBeat</code>, <code>endMatch</code>,
+<code>hillResult</code>, <code>hillPrepare</code>, <code>hillConfirm</code>,
+<code>startRound</code>) in the live page. Open this file over HTTP
+(e.g. <code>python3 -m http.server</code> in the repo root). Note: the game
+file requests <code>/favicon.ico</code> (404, harmless — the game ships no
+favicon).</p>
+<iframe id="game" src="../index.html" width="960" height="540"></iframe>
+<div id="status">Starting…</div>
+<table id="results">
+  <thead><tr><th>#</th><th>Group</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead>
+  <tbody></tbody>
+</table>
+<div id="summary"></div>
+<script>
+'use strict';
+const results = [];
+let n = 0;
+const $ = (s) => document.querySelector(s);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const frame = document.getElementById('game');
+const W = () => frame.contentWindow;
+// The game's top-level `let`/`const` globals are NOT window properties, so
+// read/call them through the frame's own eval (same origin, global scope).
+const ev = (code) => W().eval(code);
+const evSafe = (code, fallback) => { try { return W().eval(code); } catch (e) { return fallback; } };
+
+function record(group, name, expected, actual, pass) {
+  n++;
+  results.push({ n, group, name, expected: String(expected), actual: String(actual), pass: !!pass });
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${n}</td><td>${group}</td><td>${name}</td><td>${expected}</td><td>${actual}</td><td class="${pass ? 'pass' : 'fail'}">${pass ? 'PASS' : 'FAIL'}</td>`;
+  document.querySelector('#results tbody').appendChild(tr);
+}
+
+function status(msg) { document.getElementById('status').textContent = msg; }
+
+async function waitFor(fn, timeoutMs, label) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeoutMs) {
+    try { const v = fn(); if (v) return v; } catch (e) {}
+    await sleep(100);
+  }
+  throw new Error('TIMEOUT: ' + label);
+}
+
+async function reloadGame() {
+  frame.src = '../index.html';
+  await new Promise((r) => { frame.onload = r; });
+  await waitFor(() => { try { return ev('S') === 'attract' && !W().document.getElementById('hcs'); } catch (e) { return false; } }, 20000, 'attract after reload');
+  // The splash script swallows ALL input for a 450ms grace window after it
+  // finishes; wait it out or the first Space never reaches the game.
+  await sleep(900);
+}
+
+function key(code) {
+  const w = W();
+  w.dispatchEvent(new w.KeyboardEvent('keydown', { code, bubbles: true }));
+}
+
+async function waitState(states, timeoutMs = 30000) {
+  return waitFor(() => { try { const s = ev('S'); return states.includes(s) ? s : null; } catch (e) { return null; } }, timeoutMs, 'state ' + states.join('/'));
+}
+
+// Port of the verified driver: join P1 and set 3 initials via keyboard.
+async function setInitials(name) {
+  key('KeyA'); // join P1
+  await sleep(250);
+  for (const ch of name.toUpperCase()) {
+    const target = ch.charCodeAt(0) - 65;
+    const up = target, down = (26 - target) % 26;
+    const k = up <= down ? 'KeyD' : 'KeyA';
+    const cnt = up <= down ? up : down;
+    for (let i = 0; i < cnt; i++) { key(k); await sleep(60); }
+    key('KeyS'); // lock letter, advance
+    await sleep(150);
+  }
+}
+
+// Drive the game to a live BEAT phase (vs CPU, P1 = IAM).
+async function driveToBeat() {
+  await waitFor(() => { try { return !W().document.getElementById('hcs'); } catch (e) { return false; } }, 15000, 'splash gone');
+  console.log('[driveToBeat] S before Space =', evSafe('S', '?'));
+  key('Space'); // attract -> name
+  for (let i = 0; i < 6; i++) { await sleep(500); console.log('[driveToBeat] S +' + ((i + 1) * 0.5) + 's after Space =', evSafe('S', '?')); }
+  await waitState(['name']);
+  await setInitials('IAM');
+  key('Space'); // name -> call
+  await waitState(['call', 'reveal', 'ready', 'beat']);
+  key('KeyA'); // P1 locks RUSH
+  await waitState(['beat']);
+}
+
+// Next un-hit, non-gold note in P1's lane (or null).
+function nextNote() {
+  return ev('notes[0].find(n=>!n.r && !n.gold)') || null;
+}
+
+// --- Suite: RPS (beats + endCall) ---------------------------------------
+async function suiteRPS() {
+  status('Suite: RPS');
+  const cases = [
+    ['RUSH beats FAKE', 0, 2, true], ['FAKE beats HOLD', 2, 1, true],
+    ['HOLD beats RUSH', 1, 0, true], ['FAKE loses to RUSH', 2, 0, false],
+    ['HOLD loses to FAKE', 1, 2, false], ['same call = DRAW', 0, 0, false],
+  ];
+  for (const [name, a, b, exp] of cases) {
+    const got = ev(`beats(${a},${b})`);
+    record('RPS', name, exp, got, got === exp);
+  }
+  // endCall: RUSH vs FAKE -> P1 takes the edge + 200 hype.
+  ev('cpu=false'); ev('hp=[0,0]'); ev('pk=[0,2]');
+  ev('endCall()');
+  record('RPS', 'endCall RUSH vs FAKE -> edge P1', 'cw=0', 'cw=' + ev('cw'), ev('cw') === 0);
+  record('RPS', 'endCall RUSH vs FAKE -> +200 hype P1', 'hp[0]=200', 'hp[0]=' + ev('hp[0]'), ev('hp[0]') === 200);
+  // endCall: same call -> no edge.
+  ev('pk=[1,1]'); ev('hp=[0,0]');
+  ev('endCall()');
+  record('RPS', 'endCall HOLD vs HOLD -> no edge', 'cw=-1', 'cw=' + ev('cw'), ev('cw') === -1);
+  // endCall: only P1 locked -> P1 takes the edge.
+  ev('pk=[0,-1]'); ev('hp=[0,0]');
+  ev('endCall()');
+  record('RPS', 'endCall only P1 locked -> edge P1', 'cw=0', 'cw=' + ev('cw'), ev('cw') === 0);
+  // endCall: nobody locked -> no edge.
+  ev('pk=[-1,-1]');
+  ev('endCall()');
+  record('RPS', 'endCall nobody locked -> no edge', 'cw=-1', 'cw=' + ev('cw'), ev('cw') === -1);
+}
+
+// --- Suite: timing + hype (real press() in a live beat phase) ------------
+async function suiteTiming() {
+  status('Suite: timing + hype (driving to BEAT…)');
+  // suiteRPS drove the game into 'reveal' via endCall(); start fresh.
+  await reloadGame();
+  await driveToBeat();
+  // One timing case: press the next note at T0+t+delta, read the verdict
+  // from the note itself + hp/combo deltas, all in one synchronous block.
+  function timingCase(delta, edge) {
+    ev(edge ? 'cw=0' : 'cw=1'); // edge: P1 holds the call edge; else P2 does
+    const note = nextNote();
+    if (!note) return { error: 'no note left' };
+    ev('cb[0]=0'); ev('perfectCombo[0]=0');
+    const hp0 = ev('hp[0]'), rp0 = ev('rp[0]');
+    const t0 = ev('T0');
+    ev(`press(0, ${t0} + ${note.t} + ${delta})`);
+    return { r: note.r || 'MISS', hp: ev('hp[0]') - hp0, rp: ev('rp[0]') - rp0, cb: ev('cb[0]') };
+  }
+  const noEdge = [
+    ['delta 0 -> PERFECT +100', 0, 'P', 100],
+    ['delta -45 -> PERFECT +100', -45, 'P', 100],
+    ['delta +45 -> PERFECT +100 (boundary)', 45, 'P', 100],
+    ['delta +46 -> GOOD +50', 46, 'G', 50],
+    ['delta +90 -> GOOD +50 (boundary)', 90, 'G', 50],
+  ];
+  for (const [name, d, expR, expHp] of noEdge) {
+    const got = timingCase(d, false);
+    record('Timing', 'no edge: ' + name, expR + ' / +' + expHp, (got.r || '?') + ' / +' + got.hp, got.r === expR && got.hp === expHp);
+    await sleep(60);
+  }
+  const withEdge = [
+    ['delta +60 -> PERFECT +100 (boundary)', 60, 'P', 100],
+    ['delta +61 -> GOOD +50', 61, 'G', 50],
+    ['delta +120 -> GOOD +50 (boundary)', 120, 'G', 50],
+  ];
+  for (const [name, d, expR, expHp] of withEdge) {
+    const got = timingCase(d, true);
+    record('Timing', 'with edge: ' + name, expR + ' / +' + expHp, (got.r || '?') + ' / +' + got.hp, got.r === expR && got.hp === expHp);
+    await sleep(60);
+  }
+  // MISS verdict: +91 without edge (past the 90ms GOOD window, inside 260ms).
+  const miss = timingCase(91, false);
+  record('Timing', 'no edge: delta +91 -> MISS, combo reset', 'MISS / cb=0', miss.r + ' / cb=' + miss.cb, miss.r === 'MISS' && miss.cb === 0);
+  // MISS with edge: +121 (past the 120ms GOOD window).
+  const miss2 = timingCase(121, true);
+  record('Timing', 'with edge: delta +121 -> MISS, combo reset', 'MISS / cb=0', miss2.r + ' / cb=' + miss2.cb, miss2.r === 'MISS' && miss2.cb === 0);
+  // MISS penalty: combo >= 2 loses 40 hype and resets combo + perfectCombo.
+  ev('cw=1');
+  const note = nextNote();
+  if (note) {
+    ev('cb[0]=5'); ev('perfectCombo[0]=5'); ev('hp[0]=500');
+    const t0 = ev('T0');
+    ev(`press(0, ${t0} + ${note.t} + 150)`);
+    const hp = ev('hp[0]'), cb = ev('cb[0]'), pc = ev('perfectCombo[0]');
+    record('Timing', 'MISS at combo 5 -> -40 hype, combo 0', 'hp=460 / cb=0 / pc=0',
+      `hp=${hp} / cb=${cb} / pc=${pc}`, hp === 460 && cb === 0 && pc === 0);
+  } else {
+    record('Timing', 'MISS at combo 5 -> -40 hype, combo 0', 'note available', 'no note left', false);
+  }
+}
+
+// --- Suite: sudden death --------------------------------------------------
+async function suiteSuddenDeath() {
+  status('Suite: sudden death');
+  const cases = [
+    ['2-2 -> sudden death', 2, 2, 7500],
+    ['2-1 -> normal round', 2, 1, 10000],
+    ['1-1 -> normal round', 1, 1, 10000],
+  ];
+  for (const [name, w0, w1, expBD] of cases) {
+    await reloadGame();
+    ev(`wins=[${w0},${w1}]`);
+    ev('startRound()');
+    await waitState(['beat']);
+    // BD is the global that carries startBeat's own sudden-death decision
+    // (dc is a local const there: dc -> BT .375/.5 -> BD 7500/10000).
+    const bd = ev('BD');
+    record('Sudden death', name + ' (beat length)', 'BD=' + expBD, 'BD=' + bd, bd === expBD);
+  }
+}
+
+// --- Suite: KOTH ----------------------------------------------------------
+async function suiteKOTH() {
+  status('Suite: KOTH');
+  await reloadGame();
+  ev('cpu=false');
+  // Champion defends: streak grows, champion stays.
+  ev('hill={enabled:true,champion:{id:"AAA",name:"AAA",streak:2},queue:[{id:"CCC",name:"CCC"}]}');
+  ev('hillMatch={first:{id:"AAA",name:"AAA"},challenger:{id:"BBB",name:"BBB"},newChampion:false}');
+  ev('champ=0');
+  ev('hillResult()');
+  const c1 = ev('hill.champion');
+  record('KOTH', 'champion defends -> stays, streak 2->3', 'AAA streak 3', `${c1.id} streak ${c1.streak}`, c1.id === 'AAA' && c1.streak === 3);
+  record('KOTH', 'hillResult clears the match', 'hillMatch=null', 'hillMatch=' + ev('hillMatch'), ev('hillMatch') === null);
+  // Challenger takes the hill: new champion, streak resets to 1.
+  ev('hill={enabled:true,champion:{id:"AAA",name:"AAA",streak:2},queue:[{id:"CCC",name:"CCC"}]}');
+  ev('hillMatch={first:{id:"AAA",name:"AAA"},challenger:{id:"BBB",name:"BBB"},newChampion:false}');
+  ev('champ=1');
+  ev('hillResult()');
+  const c2 = ev('hill.champion');
+  record('KOTH', 'challenger wins -> new champion, streak 1', 'BBB streak 1', `${c2.id} streak ${c2.streak}`, c2.id === 'BBB' && c2.streak === 1);
+  // Queue advance with a sitting champion: challenger leaves the queue.
+  ev('hill={enabled:true,champion:{id:"AAA",name:"AAA",streak:1},queue:[{id:"BBB",name:"BBB"},{id:"CCC",name:"CCC"}]}');
+  ev('hillPrepare()');
+  const pend = ev('hillPending');
+  record('KOTH', 'hillPrepare with champion -> champion vs queue head', 'AAA vs BBB', `${pend.first.id} vs ${pend.challenger.id}`, pend.first.id === 'AAA' && pend.challenger.id === 'BBB' && pend.newChampion === false);
+  ev('hillConfirm()');
+  const q = ev('hill.queue');
+  record('KOTH', 'hillConfirm -> challenger leaves queue', 'queue=[CCC]', 'queue=[' + q.map((x) => x.id).join(',') + ']', q.length === 1 && q[0].id === 'CCC');
+  record('KOTH', 'hillConfirm -> match set', 'hillMatch set', 'hillMatch=' + (ev('hillMatch') ? 'set' : 'null'), !!ev('hillMatch'));
+  // No champion yet: first two in the queue play, both leave the queue.
+  await reloadGame();
+  ev('cpu=false');
+  ev('hill={enabled:true,champion:null,queue:[{id:"AAA",name:"AAA"},{id:"BBB",name:"BBB"}]}');
+  ev('hillPrepare()');
+  const pend2 = ev('hillPending');
+  record('KOTH', 'hillPrepare, no champion -> first two in queue', 'AAA vs BBB, newChampion', `${pend2.first.id} vs ${pend2.challenger.id}, new=${pend2.newChampion}`, pend2.first.id === 'AAA' && pend2.challenger.id === 'BBB' && pend2.newChampion === true);
+  ev('hillConfirm()');
+  const q2 = ev('hill.queue');
+  record('KOTH', 'hillConfirm, no champion -> queue empties', 'queue=[]', 'queue=[' + q2.map((x) => x.id).join(',') + ']', q2.length === 0);
+}
+
+// --- Suite: first-to-3 ----------------------------------------------------
+async function suiteFirstToThree() {
+  status('Suite: first-to-3');
+  await reloadGame();
+  ev('cpu=false');
+  // Round win at 2-1 does NOT end the match.
+  ev('wins=[1,1]'); ev('hp=[500,300]'); ev('rp=[5,3]'); ev('drawR=false');
+  ev('endBeat()');
+  record('First-to-3', 'round win 1-1 -> 2-1, match continues', 'wins 2-1 / S=resolve', `wins ${ev('wins')} / S=${ev('S')}`, ev('wins[0]') === 2 && ev('wins[1]') === 1 && ev('S') === 'resolve' && ev('drawR') === false);
+  // Tie on hype + PERFECTs -> DRAW, no point (v8.9.9 regression).
+  ev('wins=[1,1]'); ev('hp=[600,600]'); ev('rp=[5,5]');
+  ev('endBeat()');
+  record('First-to-3', 'tie 600/5 vs 600/5 -> DRAW, no point', 'drawR / wins 1-1', `drawR=${ev('drawR')} / wins ${ev('wins')}`, ev('drawR') === true && ev('wins[0]') === 1 && ev('wins[1]') === 1);
+  // Match win at 3-1 -> P1 is champion, end screen.
+  ev('wins=[3,1]');
+  ev('endMatch()');
+  record('First-to-3', 'wins 3-1 -> P1 champion, end screen', 'champ=0 / S=end', `champ=${ev('champ')} / S=${ev('S')}`, ev('champ') === 0 && ev('S') === 'end');
+  // Match win at 1-3 -> P2 is champion, end screen.
+  await reloadGame();
+  ev('cpu=false');
+  ev('wins=[1,3]');
+  ev('endMatch()');
+  record('First-to-3', 'wins 1-3 -> P2 champion, end screen', 'champ=1 / S=end', `champ=${ev('champ')} / S=${ev('S')}`, ev('champ') === 1 && ev('S') === 'end');
+}
+
+// --- Suite: version + DEMO seeds (regression) -----------------------------
+async function suiteMeta() {
+  status('Suite: version + DEMO seeds');
+  const meta = W().document.querySelector('meta[name="version"]')?.content;
+  record('Meta', 'version meta is 8.9.9', '8.9.9', meta, meta === '8.9.9');
+  record('Meta', 'seed row is recognised as seed', 'isSeed(IAM 12/5600/99)=true',
+    'isSeed=' + ev('isSeed({n:"IAM",w:12,h:5600,a:99})'), ev('isSeed({n:"IAM",w:12,h:5600,a:99})') === true);
+  record('Meta', 'real player row is NOT a seed', 'isSeed(IAM 13/5600/100)=false',
+    'isSeed=' + ev('isSeed({n:"IAM",w:13,h:5600,a:100})'), ev('isSeed({n:"IAM",w:13,h:5600,a:100})') === false);
+  record('Meta', '8 seeded defaults exist', 'SEEDS=8', 'SEEDS=' + ev('SEEDS.length'), ev('SEEDS.length') === 8);
+}
+
+async function run() {
+  try {
+    await reloadGame();
+    await suiteMeta();
+    await suiteRPS();
+    await suiteTiming();
+    await suiteSuddenDeath();
+    await suiteKOTH();
+    await suiteFirstToThree();
+  } catch (e) {
+    record('Runner', 'suite aborted', 'no error', String(e && e.message || e), false);
+  }
+  const passed = results.filter((r) => r.pass).length;
+  const failed = results.length - passed;
+  const summary = `RESULT: ${passed}/${results.length} PASS, ${failed} FAIL`;
+  document.getElementById('summary').textContent = summary;
+  document.getElementById('summary').className = failed ? 'fail' : 'pass';
+  status(failed ? 'DONE — failures present' : 'DONE — all green');
+  document.title = summary;
+  window.__testResults = { passed, failed, total: results.length, tests: results, done: true };
+}
+run();
+</script>
+</body>
+</html>

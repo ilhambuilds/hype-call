@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.10**.
+Current version: **v8.9.12**.
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
@@ -40,7 +40,10 @@ Each round has two phases:
    - **FAKE** beats **HOLD**
    - **HOLD** beats **RUSH**
    - Winning the call gives **+200 hype** and a **33% wider timing window**
-     for the beat phase.
+     for the beat phase — and since v8.9.12 a real edge in the next beat:
+     the winner gets **+2 guaranteed golden notes** in their lane, the
+     loser gets a **~25% denser note pattern**. No edge on a drawn call or
+     in sudden death.
 2. **BEAT phase (10 seconds).** Notes travel down each coach's lane on a
    120 BPM synth track. Tap the beat button exactly on the line:
    - **Perfect (±45 ms): 100 hype** (60 ms with the call edge)
@@ -58,8 +61,8 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 
 ## Features
 
-- **10 synth arrangements at the same 120 BPM tempo** (WebAudio, no audio files), rotating each round
-  and selectable in the pause menu.
+- **10 synth arrangements at the same 120 BPM tempo** (WebAudio, no audio files), shuffled at random
+  each round (never the same song twice in a row) and selectable in the pause menu.
 - **AI coach** with three difficulty levels — EASY (~50%), NORMAL (~70%),
   HARD (~90%) — and it adapts: it learns your favourite call and shifts
   its timing to your weak side. Playing alone? If Player 2 does not join
@@ -68,9 +71,10 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   with their own lane and beat button.
 - **FOXY, the coach mascot**, with pixel trophies and medals on the end
   screen, and a pixel-art crowd that reacts to the match.
-- **Golden notes** (up to 2 per round) worth double hype, **instant
+- **Golden notes** (2 per round, +2 more for the call winner; up to 6 on
+  GOLDEN RUSH) worth double hype, **instant
   rematch**, **career stats** (matches, wins, best combo, best accuracy,
-  total Perfects), and a **theme shuffle every round**.
+  total Perfects), and a **theme shuffle every round** (random, never the same theme twice in a row).
 - **Crowd mic**: shout to fill the hype meter faster and make the pixel
   crowd bounce. **Chiptune commentator**: arcade beeps call the match
   (round wins, comebacks, sudden death).
@@ -94,6 +98,18 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.6**: Dubbing tiap kalimat dibuat 3 varian pitch (normal, +1 semitone, -1 semitone, rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut). Doodle splash kini tetap tampil walau sistem mengaktifkan prefers-reduced-motion (sebelumnya disembunyikan aturan display:none — itu penyebab doodle tidak muncul di PC warnet). Mulut FOXY dipisah jalurnya — mulut di semua momen bicara/idle kembali ke perilaku v8.9.4 (cover bulu + senyum tipis saat tertutup; mulut v8.9.5 yang 'closed = tidak digambar' bikin mulut tawa sprite selalu terbuka saat FOXY bicara di opening); mulut pixel-art v8.9.5 hanya dipakai di layar akhir match. Dubbing game kembali ke tiga kalimat asli v8.9.4 ('First to three rounds. Beat me if you can.' / 'The crowd is on fire. Your move, coach.' / 'Play it now — if you dare.', suara + lip-sync keyframes asli); Set A dipakai untuk narasi trailer.
 - **v8.9.7**: Mulut FOXY di layar akhir diperbaiki (closed shape kini digambar, fur-cover menutupi tawa sprite; lip-sync kini buka-tutup); dubbing kembali ke tiga kalimat asli v8.9.4 dengan 3 varian pitch per kalimat; doodle splash tetap tampil walau prefers-reduced-motion aktif.
 - **v8.9.5**: Tiga kalimat FOXY diganti ke Set A (pb1_cartoon_08, speed 105, satu sesi) — opening di awal round 1, host di akhir ronde, closing di akhir match; mulut akhir match digambar ulang sebagai pixel-art (tanpa elips hitam tempelan; closed = piksel sprite asli); timer entry inisial 10→15 dtk; doodle permanen di splash pembuka; kartu coach QR di layar akhir (basic untuk semua pemenang, champion + mahkota + streak hanya KOTH; LEGENDARY untuk champion HARD) + halaman card.html.
+- **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
+  BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
+  tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
+  ~25% lebih rapat. Efek hanya untuk beat yang langsung setelah call itu —
+  menang call 2x berturut-turut tidak menumpuk bonus. Tidak ada edge saat
+  call seri (DRAW) atau di sudden death 2-2. Edge terlihat di layar: pill
+  "CALL EDGE +2 GOLD" di atas lane pemenang dan "CALL EDGE DENSER BEAT" di
+  atas lane yang kalah saat beat, plus baris "+2 GOLD NEXT BEAT" di layar
+  reveal dan "CALL EDGE: …" di layar ready. Aturan tetap: first-to-3,
+  RUSH > FAKE > HOLD > RUSH, 120 BPM dasar, sudden death 160 BPM, twist
+  v8.9.11, lagu/tema/pola acak, suara arcade.
+- **v8.9.11**: Arcade rame + pola acak. Suara crowd sintetis (WebAudio, tanpa file audio, tanpa loop) hanya di momen besar: sorak crowd saat HYPE BURST, menang ronde, menang match, sudden death mulai, dan kombo x10/x15/x20; fanfare menang match; jingle tiap 10 PERFECT beruntun. Tiap ronde: lagu diacak, tema diacak, 1 twist dadakan (GOLDEN RUSH / DOUBLE TIME 130 BPM / SILENT BEAT / HYPE STORM, sama untuk kedua pemain, diumumkan lewat banner), dan pola note baru yang diacak — tidak ada yang berulang dua ronde berturut-turut. Sudden death tetap 160 BPM tanpa twist. Aturan tetap: first-to-3, RUSH > FAKE > HOLD > RUSH, 120 BPM dasar, window PERFECT/GOOD, KOTH, leaderboard.
 - **v8.9.10**: Empat kalimat FOXY baru (pb1_cartoon_08, pola sama seperti tiga kalimat lama: 3 varian pitch per kalimat — normal, +1 semitone, -1 semitone via rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut; lip-sync keyframes 12 fps). Menang ronde → "Nice call, coach. The crowd loved that."; kalah ronde → "Ouch. The crowd felt that one." (keduanya menggantikan kalimat lama "The crowd is on fire. Your move, coach." di layar resolve — audio kalimat lama tetap tersimpan di file, hanya tidak lagi dipanggil; round seri diam). Skor 2-2 → "Tied at two. Now it gets fun." sekali sebelum round sudden death. Jadi champion hill (KOTH) → "Champion! The hill is yours." lalu kalimat penutup lama. Kalimat pembuka round 1 dan penutup akhir match tidak berubah.
 - **v8.9.9**: Penanda versi disatukan (file game, metadata, dan README semua membaca v8.9.9); timer layar inisial didokumentasikan 15 detik; skor bawaan arcade di leaderboard kini bertag DEMO (layar akhir dan board mode); round seri kini DRAW — tidak ada poin, round diulang (sebelumnya Pemain 1 selalu menang seri). QR kartu digedein + modul integer (perbaikan v8.9.8 dilipat ke rilis ini, v8.9.8 tidak pernah rilis sendiri). Docs batch: `TESTING.md` + 41 logic tests, `docs/DESIGN_DECISIONS.md`, README gameplay GIF + screenshots, coach-card explanation, "10 tracks" clarified to 10 synth arrangements at one 120 BPM tempo.
 - Match-win whistle and synth hit sounds, all synthesized live in WebAudio.
@@ -168,6 +184,31 @@ above). Numbers below are measured, not claimed:
   varian pitch (normal / +1 / −1 semitone, rubberband tanpa ubah tempo);
   picker teruji 40x per kalimat: tidak ada ulang berurutan, semua varian
   muncul. Detail + log audio: `VERIFY.md` di work dir v8.9.10.
+- **Arcade rame + pola acak (v8.9.11):** 5 match headless penuh (3 normal 3-0,
+  1 LOW 3-0, 1 sudden death 3-2), 0 page error, `AudioContext` running.
+  Lagu/tema/twist/pola tiap ronde tercatat di log — tidak ada yang berulang
+  dua ronde berturut-turut, tidak ada urutan sekuensial; pola note berbeda
+  tiap ronde (15-24 note). Sorak crowd (sfx 9) bunyi 13-22x per match,
+  fanfare (sfx 10) 1x per match, jingle PERFECT streak (sfx 11) 3-7x per
+  match; DOUBLE TIME terukur 130 BPM (BT 0.4615), sudden death 160 BPM
+  (BT 0.375) tanpa twist, SILENT BEAT tidak menjadwalkan musik, HYPE STORM
+  terukur 1,5x (`gainHype(0,100)` = 150 vs 100 normal). QR end screen
+  ter-decode: `card.html?n=AAA&w=1&h=6600&a=100&b=19&s=0&m=1&c=0`.
+  Detail + log ronde: `VERIFY.md` di work dir v8.9.11.
+- **Call ubah beat (v8.9.12):** 5 match headless penuh (3 normal 3-0,
+  1 LOW 3-0, 1 sudden death 3-2), 0 page error. Tiap ronde tercatat
+  pemenang call + edge-nya: pemenang call selalu dapat tepat +2 gold
+  (gold lane pemenang = gold dasar + 2, gold lane yang kalah = gold dasar),
+  lane yang kalah selalu ~25% lebih rapat (densePct 24-28%, denseN =
+  round(note dasar x 0,25)). DRAW (6 ronde di match asli, cw=-1) dan
+  sudden death (r5 match SD, cw=1, BT 0.375) tidak punya edge — lane
+  identik. Anti-snowball terbukti lewat probe langsung: pemain yang menang
+  call 2x berturut-turut tetap goldBonus 2 dan densePct 24% (tidak dobel).
+  Indikator CALL EDGE terlihat di screenshot beat: pill "CALL EDGE +2 GOLD"
+  di atas lane pemenang dan "CALL EDGE DENSER BEAT" di atas lane yang
+  kalah. QR end screen ter-decode:
+  `card.html?n=AAA&w=1&h=7200&a=100&b=21&s=0&m=1&c=0`.
+  Detail + log ronde: `VERIFY.md` di work dir v8.9.12.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

@@ -1,0 +1,17 @@
+{
+  "name": "HYPE CALL",
+  "short_name": "HYPE CALL",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111c54",
+  "theme_color": "#111c54",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Crect width='512' height='512' rx='96' fill='%23111c54'/%3E%3Cpath d='M256 40l42 133 139-34-76 122 111 90-143 5-73 116-73-116-143-5 111-90-76-122 139 34z' fill='%23ffe14d' stroke='%23241512' stroke-width='12'/%3E%3Ctext x='256' y='294' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='112' fill='%23111c54'%3EHC%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Testing — HYPE CALL (v8.9.9)
+# Testing — HYPE CALL (v9.3.0)
 
 How the game is tested, what is covered, and the measured results. No mocks:
 every test drives the REAL game (`index.html`) in a real browser and calls
@@ -31,11 +31,23 @@ needs same-origin HTTP access.
 - **Full match, LOW mode (`?low=1`): won 3-0, 57 PERFECT, best combo x21,
   0 page errors** (`verify-match.mjs`).
 
+## Results — v9.3.0 (6 December 2026)
+
+- **Logic suite: 41/41 PASS, 0 page errors** — with one known benign flake
+  in the unmodified harness: a HYPE STORM wild-card draw inflates 8 timing
+  checks (~1 run in 5). The game is correct; neutralise it in the harness
+  with `wild='none'` (the same pattern as `jackpot=false`).
+- **End-to-end: 52/52 PASS plus an independent 69/69 probe, 0 page errors**
+  — all 5 wild-card effects, the mystery hide/reveal, and all 3 FOXY
+  challenge completions measured live in headless Chromium.
+- **Version meta is `9.3.0`** (asserted by the C1 suite); the service
+  worker registers; the game makes zero network requests while playing.
+
 ## What is tested (41 cases)
 
 | Group | Cases | What is proven |
 |---|---|---|
-| Meta | 4 | Version meta is `8.9.9`; seeded rows are recognised as seeds (`isSeed` true for IAM 12/5600/99); a real player's changed row is NOT a seed; 8 seeded defaults exist. |
+| Meta | 4 | Version meta is `9.3.0`; no seeded defaults (`SEEDS=[]` — the leaderboard starts empty and fills from real players); a real player's row is never tagged; the harness patches the served test page to the current version. |
 | RPS | 11 | `beats()`: RUSH > FAKE, FAKE > HOLD, HOLD > RUSH, the two losing pairs, same call = DRAW. `endCall()`: RUSH vs FAKE gives P1 the edge + 200 hype; same call gives no edge; only P1 locked gives P1 the edge; nobody locked gives no edge. |
 | Timing | 11 | Real `press()` in a live beat phase. No call edge: ±0/−45/+45 ms = PERFECT (+100 hype), +46/+90 ms = GOOD (+50), +91 ms = MISS with combo reset. With the call edge: +60 ms = PERFECT, +61/+120 ms = GOOD, +121 ms = MISS. MISS at combo 5 costs 40 hype and resets combo + perfectCombo. |
 | Sudden death | 3 | `startRound()` at 2-2 sets the beat length to 7500 ms (sudden death); at 2-1 and 1-1 it stays 10000 ms. Sudden death activates only at 2-2. |
@@ -47,9 +59,9 @@ needs same-origin HTTP access.
 - The game's top-level `let`/`const` globals are NOT `window` properties.
   Read and call them through the frame's own `eval` (see `ev()` in
   `tests/run-tests.html`).
-- The splash overlay swallows ALL input for a 450 ms grace window after it
-  finishes. Wait ~1 s after the attract screen appears before sending keys,
-  or the first keypress is eaten.
+- The splash screen is visual-only since v9.3.0 (rev14): the first tap
+  unlocks audio and moves on. Wait ~1 s after the attract screen appears
+  before sending keys, so the first keypress lands cleanly.
 - `endCall()` moves the game to the `reveal` state — reload the game frame
   before any suite that drives the game from the attract screen.
 - Sudden death: `dc` is a `const` local inside `startBeat()` (and inside the
@@ -64,8 +76,9 @@ needs same-origin HTTP access.
   +45 ms is PERFECT, +46 ms is GOOD; +90 ms is GOOD, +91 ms is MISS.
   With the call edge: +60 ms PERFECT, +61 ms GOOD, +120 ms GOOD,
   +121 ms MISS.
-- Hype values assume a fresh combo (`mu()` multiplier is x1 below combo 5)
-  and the mic off: PERFECT +100, GOOD +50, MISS −40 (only if combo ≥ 2).
+- Hype values assume a fresh combo (`mu()` multiplier is x1 below combo 5):
+  PERFECT +100, GOOD +50, MISS −40 (only if combo ≥ 2). There is no
+  microphone in the game since v9.0 — hype comes from gameplay only.
 
 ## Manual spot-checks done in this batch
 

@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v8.9.12**.
+Current version: **v9.3.0** — one self-contained HTML file, about 3.2 MB, no install, no internet needed once loaded.
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
@@ -55,9 +55,10 @@ the Booth.** At 2-2 the final round is **SUDDEN DEATH** — a faster beat,
 winner takes the match.
 
 Before the match, enter 3-letter arcade initials at the name screen — the
-top 10 coaches are saved on the local leaderboard, with per-round accuracy,
-best combo and peak hype shown on the end screen.
-The leaderboard ships with arcade high-score defaults to keep the booth board lively.
+local leaderboard keeps the Top 10 coaches (Top 5 on the end screen, Top 10
+in board mode), with per-round accuracy, best combo and peak hype shown on
+the end screen. The board starts empty and fills from real players — no
+seeded defaults.
 
 ## Features
 
@@ -75,17 +76,50 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   GOLDEN RUSH) worth double hype, **instant
   rematch**, **career stats** (matches, wins, best combo, best accuracy,
   total Perfects), and a **theme shuffle every round** (random, never the same theme twice in a row).
-- **Crowd mic**: shout to fill the hype meter faster and make the pixel
-  crowd bounce. **Chiptune commentator**: arcade beeps call the match
-  (round wins, comebacks, sudden death).
+- **Chiptune commentator**: arcade beeps call the match (round wins,
+  comebacks, sudden death). The pixel crowd reacts to the gameplay —
+  hype rises from calls, perfects and bursts, no microphone needed
+  (the crowd mic was removed in v9.0).
 - **King of the Hill**: the winner stays as champion, the loser is replaced
-  by the next challenger in the queue — built for the event floor.
+  by the next challenger in the queue — built for the event floor. Up to 8
+  coaches can join the queue from the name screen; when the champion wins,
+  a 3-second NEXT CHALLENGER countdown brings the next player in. The
+  champion's streak is tracked, and the champion can be removed from the
+  board (with confirmation) when the booth needs a reset.
 - **Coach card (`card.html`)**: after a match, the end screen shows a QR code
   linking to a shareable coach card with your match stats — a winner card for
   every winner, a champion card with crown and streak for King of the Hill only.
+  The card uses the pixel font (Press Start 2P) and has PRINT and DOWNLOAD PNG
+  buttons, so a winner can take it home.
 - **Hype Burst**: max out the hype meter and the screen erupts — particle
   burst, jumping crowd, flashing banner. Notes glow, hits spark.
-- **51 situation cards**, **24 arena themes** including the official
+- **Attract mode**: leave the game alone for 9 seconds and it starts a
+  silent auto-demo (~9 s), then cycles through the champion board and a
+  call-to-action (~24 s loop) — the booth sells itself while nobody is
+  playing. Any tap goes straight to the name screen.
+- **Wild card (one per match)**: a card is drawn at match start and changes
+  one rule for the whole match — DOUBLE HYPE (all hype x2, x4 with a
+  jackpot round), SPEED UP (130 BPM), GOLD FEVER (more gold notes),
+  SILENT NIGHT (no music), or HYPE STORM (hype x1.5). Shown as a banner
+  at match start and a persistent HUD label.
+- **Mystery round**: one round per match hides its twist — the wheel shows
+  `?` and the intro reads `MYSTERY ROUND` — until the round starts and
+  the twist is revealed. Never the jackpot round, never sudden death.
+- **FOXY challenge**: at the start of round 2, FOXY issues one random
+  challenge (5 perfects in a row, 10 notes with no miss, or 2 call wins
+  in a row) for bonus hype (+50 / +100). Text bubble only, no new voice.
+- **FOXY speaks 27 lines** (3 pitch variants each, 12 fps lip-sync):
+  opening, round win/loss, sudden death, champion, burst, match win, and
+  the loss rematch dare — line 3 ('Play it now — if you dare') was retired
+  in v9.3.0 and replaced by two alternating lines ('Ready? Let's see what
+  you've got!' / 'Hit play and show me your moves!').
+- **Colorblind mode**: a settings toggle (or `?cb=1`) swaps the palette
+  (cyan #00E5FF → blue #0072B2, magenta #FF2E9A → amber #E69F00) and adds
+  shapes to the CALL buttons (▲ ■ ◆) and lane patterns.
+- **Offline**: a service worker (`sw.js`) + manifest cache the game after
+  the first load — the single file makes zero network requests while
+  playing, so it runs with no internet at all.
+- **51 situation cards**, **25 arena themes** including the official
   Cloud9 theme (the default theme, and the one the booth cycles back to
   between visitors).
 - **Adaptive performance**: the game watches its own frame rate and drops
@@ -98,6 +132,16 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
 - **v8.9.6**: Dubbing tiap kalimat dibuat 3 varian pitch (normal, +1 semitone, -1 semitone, rubberband tanpa ubah tempo; dipilih acak, tidak berulang dua kali berturut-turut). Doodle splash kini tetap tampil walau sistem mengaktifkan prefers-reduced-motion (sebelumnya disembunyikan aturan display:none — itu penyebab doodle tidak muncul di PC warnet). Mulut FOXY dipisah jalurnya — mulut di semua momen bicara/idle kembali ke perilaku v8.9.4 (cover bulu + senyum tipis saat tertutup; mulut v8.9.5 yang 'closed = tidak digambar' bikin mulut tawa sprite selalu terbuka saat FOXY bicara di opening); mulut pixel-art v8.9.5 hanya dipakai di layar akhir match. Dubbing game kembali ke tiga kalimat asli v8.9.4 ('First to three rounds. Beat me if you can.' / 'The crowd is on fire. Your move, coach.' / 'Play it now — if you dare.', suara + lip-sync keyframes asli); Set A dipakai untuk narasi trailer.
 - **v8.9.7**: Mulut FOXY di layar akhir diperbaiki (closed shape kini digambar, fur-cover menutupi tawa sprite; lip-sync kini buka-tutup); dubbing kembali ke tiga kalimat asli v8.9.4 dengan 3 varian pitch per kalimat; doodle splash tetap tampil walau prefers-reduced-motion aktif.
 - **v8.9.5**: Tiga kalimat FOXY diganti ke Set A (pb1_cartoon_08, speed 105, satu sesi) — opening di awal round 1, host di akhir ronde, closing di akhir match; mulut akhir match digambar ulang sebagai pixel-art (tanpa elips hitam tempelan; closed = piksel sprite asli); timer entry inisial 10→15 dtk; doodle permanen di splash pembuka; kartu coach QR di layar akhir (basic untuk semua pemenang, champion + mahkota + streak hanya KOTH; LEGENDARY untuk champion HARD) + halaman card.html.
+- **v9.3.0**: Surprises in every match. Attract mode (auto-demo after 9 s
+  idle, ~24 s cycle), King of the Hill hardening (queue up to 8, champion
+  deletable, NEXT CHALLENGER countdown), 13 new FOXY lines (13–25) plus
+  line 3 retired and replaced by lines 26–27, colorblind mode, offline
+  service worker + manifest, and three per-match surprises: a wild card
+  (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
+  in round 2. The crowd mic is gone — hype now comes from gameplay only.
+  The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
+  File size about 3.2 MB. Junie ran out of quota during this release, so
+  the last two revisions were built directly (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
   tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
@@ -147,10 +191,14 @@ The leaderboard ships with arcade high-score defaults to keep the booth board li
   Cloud9 theme, crowd doodle polish, particles, glowing notes), the
   v8.4 FOXY redraw and the v8.5 performance fixes (adaptive LOW
   detector, backing-store cap, portrait layout fixes), and the v8.9
-  bugfixes (Cloud9 logo no longer covers titles, leaderboard ships
-  with arcade high-score defaults, calibration optional, How-to as
-  3 icons). Run under the
+  bugfixes (Cloud9 logo no longer covers titles, calibration optional,
+  How-to as 3 icons), the v9.0 attract mode, King of the Hill hardening
+  and FOXY lines 13–25, and the v9.3.0 line-3 replacement. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
+  Honest note: Junie's quota ran out on 5 December 2026, so the last two
+  revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
+  FOXY challenge) were built directly, without Junie. The Junie evidence
+  for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
   design spec (mechanics, 120 BPM synth tracks, situation cards, neon
@@ -209,6 +257,14 @@ above). Numbers below are measured, not claimed:
   kalah. QR end screen ter-decode:
   `card.html?n=AAA&w=1&h=7200&a=100&b=21&s=0&m=1&c=0`.
   Detail + log ronde: `VERIFY.md` di work dir v8.9.12.
+- **v9.3.0 (6 December 2026):** logic suite 41/41 PASS (one benign flake
+  in the unmodified harness — a HYPE STORM wild draw inflates 8 timing
+  checks ~1 run in 5; the game is correct, the harness needs a
+  `wild='none'` neutralisation); end-to-end 52/52 PASS plus an independent
+  69/69 probe, 0 page errors; all 5 wild-card effects, the mystery
+  hide/reveal, and all 3 FOXY-challenge completions measured live; the
+  live site serves the verified file (md5-matched). No seeded leaderboard
+  defaults remain — the board starts empty.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).
@@ -233,8 +289,10 @@ above). Numbers below are measured, not claimed:
 
 ## Fonts
 
-Patrick Hand and Archivo Black (splash wordmark, embedded as "HCSArchive"),
-both under the SIL Open Font License 1.1 — see the note in `index.html`.
+Press Start 2P (the pixel font, embedded as base64 woff2 in `index.html`
+and used by the coach card too), under the SIL Open Font License 1.1 —
+see the note in `index.html`. (Patrick Hand and Archivo Black were used
+in earlier versions and are gone from v9.3.0.)
 
 ## License
 

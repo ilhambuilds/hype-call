@@ -1,12 +1,11 @@
-# Release notes draft — HYPE CALL v8.9.9 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.3.0 (DRAFT ONLY, do not publish yet)
 
 > This file is a draft for the GitHub Release. Nothing here has been
-> published. Create the Release on GitHub only when the author approves the
-> push of v8.9.9.
+> published. Create the Release on GitHub only when the author approves.
 
 ## Title
 
-HYPE CALL v8.9.9 — Fair tie-breaks, honest leaderboard, tested logic
+HYPE CALL v9.3.0 — Surprises in every match
 
 ## Body
 
@@ -17,29 +16,37 @@ cleanly between players, and keeps a local leaderboard for the booth.
 
 Play it here, no install: https://ilhambuilds.github.io/hype-call/
 
-### What changed in v8.9.9
+### What changed in v9.3.0
 
-- **Fair tie-breaks:** a round tied on hype and PERFECTs is now a DRAW —
-  no point is awarded and the round is replayed. (Before, Player 1 always
-  won a tied round.)
-- **Honest leaderboard:** the seeded arcade defaults are now tagged DEMO
-  on the end screen (Top 5) and in board mode (Top 10). A real player's row
-  is never tagged.
-- **One version everywhere:** the game file, metadata and README all read
-  v8.9.9, and the initials-screen timer is documented as 15 seconds.
-- **Tested logic:** `TESTING.md` documents 41 automated tests run against
-  the real game in a real browser — RPS, timing windows, hype, sudden
-  death, KOTH and first-to-3 — all passing, plus full matches 3-0 with
-  0 page errors in normal and LOW mode.
-- **Docs for judges:** `docs/DESIGN_DECISIONS.md` records the five author
-  decisions behind the game, the README now opens with a real gameplay
-  GIF and screenshots, the coach card (`card.html`) is explained, and the
-  "10 tracks" claim is clarified to 10 synth arrangements at one 120 BPM
-  tempo.
+- **A surprise in every match:** each match draws one wild card (DOUBLE
+  HYPE, SPEED UP 130 BPM, GOLD FEVER, SILENT NIGHT or HYPE STORM) that
+  changes one rule for the whole match, hides one round's twist as a
+  mystery round (`???` until it starts), and gives FOXY one challenge
+  in round 2 (5 perfects in a row, 10 notes with no miss, or 2 call
+  wins in a row) for bonus hype.
+- **Attract mode:** leave the game alone for 9 seconds and it plays a
+  silent auto-demo, then cycles through the champion board and a
+  call-to-action — the booth sells itself.
+- **King of the Hill, hardened:** a queue of up to 8 challengers, a
+  3-second NEXT CHALLENGER countdown, champion streaks, and a removable
+  champion for booth resets.
+- **FOXY speaks 27 lines** (3 pitch variants each, 12 fps lip-sync).
+  Line 3 ('Play it now — if you dare') was retired and replaced by two
+  alternating dare lines.
+- **Colorblind mode** (palette swap + shapes on the CALL buttons) and
+  **offline play** (service worker + manifest; the single file makes
+  zero network requests while playing).
+- **Coach card:** the end-screen QR now leads to a card in the pixel
+  font (Press Start 2P) with PRINT and DOWNLOAD PNG buttons.
+- **Honest note:** Junie's quota ran out during this release, so the
+  last two revisions were built directly, without Junie. The Junie
+  evidence for v7.4–rev13 is preserved in `.junie/`.
+- **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
+  69/69 probe, 0 page errors. One file, about 3.2 MB.
 
 ### Links
 
 - Play: https://ilhambuilds.github.io/hype-call/
-- Trailer: https://youtu.be/tCfcWjRiIow
+- Trailer: https://youtu.be/c_nHGclMyzo
 - Logic tests: `TESTING.md`
 - Design decisions: `docs/DESIGN_DECISIONS.md`

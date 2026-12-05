@@ -122,3 +122,17 @@
 **Tools used:** Junie (JetBrains AI Ultimate) for every build since v7.4, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*
+
+---
+
+## AFTERWORD — v9.3.0 (6 December 2026)
+
+*The story did not end at v8.6. The game kept growing: attract mode, King
+of the Hill hardening, 13 new FOXY lines, a colorblind mode, an offline
+service worker — and then Junie's quota ran out on 5 December, mid-release.
+The last two revisions were built directly, without Junie: rev14 (9 fixes
+from an independent code review) and rev15 (a wild card, a mystery round
+and a FOXY challenge in every match). The old line 3 was retired and
+replaced by two new dare lines. v9.3.0 went live on 6 December, verified
+in a real browser like every version before it — and the Junie evidence
+for v7.4–rev13 is still in `.junie/`, untouched.*

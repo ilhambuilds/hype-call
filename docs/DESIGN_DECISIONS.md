@@ -1,4 +1,4 @@
-# Design Decisions — HYPE CALL (v8.9.9)
+# Design Decisions — HYPE CALL (v9.3.0)
 
 Five decisions the author made and kept. Each one lists the alternative that
 was rejected and the trade-off that was accepted. These are the author's
@@ -17,6 +17,10 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
 - **Trade-off:** The 10 tracks can feel similar to a listener who plays for
   ten minutes straight. Mitigation: distinct synth arrangements per track,
   and sudden death runs a faster beat grid so the final round feels faster.
+- **Update (v9.3.0):** the tracks stay at 120 BPM, but a match can still
+  speed up — the SPEED UP wild card runs a whole match at 130 BPM, and
+  sudden death keeps its faster 160 BPM beat grid. The tempo rule is
+  about the soundtrack, not the match.
 
 ## 2. First to 3 rounds wins the match
 
@@ -48,6 +52,11 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
   notice their Perfect window feels bigger. Mitigation: the reveal screen
   states the edge out loud ("RUSH smashes through FAKE…") and the wider
   window is documented in How to Play.
+- **Update (v8.9.12):** the call edge grew teeth — the winner also gets +2
+  guaranteed golden notes in the next beat and the loser gets a ~25%
+  denser note pattern (never on a drawn call or in sudden death, and
+  never stacking across two call wins in a row). The call still never
+  awards a round point directly.
 
 ## 4. Two players, one screen — no online play, no second phone
 
@@ -78,3 +87,8 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
 - **Trade-off:** No cross-device leaderboard sync — the Top 10 lives on the
   booth machine only. That is accepted deliberately: one screen, one
   leaderboard, one queue.
+- **Update (v9.3.0):** a service worker (`sw.js`) + manifest were added so
+  the game caches itself after the first load and runs with no internet
+  at all. The game is still one HTML file making zero network requests
+  while playing — the worker only caches, it never installs anything,
+  and there is still no account and no backend.

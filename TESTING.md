@@ -54,6 +54,27 @@ needs same-origin HTTP access.
   fired, "You're the winner!" headline; human-vs-human P2 win
   (`cpu=false, wins=[0,3]`): fireworks still fire (a human won); the live
   file is md5-verified.
+- **rev18 (FOXY line 28 weighted + no consecutive silent rounds, 6 December 2026): 23/23 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev18-lines-twists.mjs`: static
+  10/10 (weighted rematch pools `[26,27,28,28]` ×3, no old pool left,
+  `prevSilent` guard in the twist pick and both wild-card picks, SILENT
+  NIGHT round-1-only, WILD_DESC updated, rev17 celebrate guard intact);
+  twist distribution over 120 real `startRound()` calls (40 matches × 3):
+  gold 35, fast 34, silent 23, storm 28 — silent a minority; silent rounds
+  30/120 (25%, was 51/120 = 42.5% before the fix); 0 consecutive
+  twist-silent pairs and 0 consecutive silent-round pairs (was 23); every
+  SILENT NIGHT match silences round 1 only (7/7 `'100'`); rematch lines
+  over 25 patient losses: 26: 8, 27: 5, **28: 12 (48%)**, none: 0; forced
+  `foxSay(28)` audio plays (currentTime 0.66s after 800ms, bubble text
+  correct); win flow still celebrates (150 particles). Diagnosis: the
+  twist picker was already even and the no-repeat guard already worked —
+  the silence came from the wild card (SILENT NIGHT silenced whole
+  matches, 20% of matches) stacking with twist-silent rounds; and rapid
+  REMATCH taps kill the rematch line entirely (5/5 none in the probe —
+  the `loseAfter` callback only fires on the end screen, and `foxStop()`
+  clears the queue on leaving it), which is why line 28 at 1-in-3 could go
+  unheard across many fast-rematched losses; the live file is
+  md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

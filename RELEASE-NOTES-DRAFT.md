@@ -43,18 +43,35 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   (70 particles + 80-particle rain) no longer fires when the CPU wins —
   losing now shows GAME OVER with the lose sound and FOXY's sad
   expression, and no fireworks. A human-vs-human win still celebrates.
+- **FOXY line 28 plays about half the time now** (rev18): the loss /
+  game-over rotation is weighted `[26,27,28,28]`, so the newest dare line
+  ('Maybe you can try again for the best') comes up in ~48% of losses
+  (measured 12/25) instead of 1-in-3 — lines 26 and 27 still rotate.
+  Diagnosis: the line, its audio and the rotation were all correct; the
+  miss came from the even 1-in-3 split plus rapid REMATCH taps, which cut
+  the end-screen line off before it could play — wait a couple of seconds
+  on the GAME OVER screen to hear FOXY.
+- **No more back-to-back silent rounds** (rev18): a 'silent' twist can no
+  longer follow a silent round, and SILENT NIGHT now silences round 1
+  only (was the whole match) — measured over 120 rounds, silent rounds
+  fell from 42.5% to 25%, and consecutive silent-round pairs from 23 to
+  0. The twist picker itself was already even (gold 35, fast 34, silent
+  23, storm 28); the pile-up came from SILENT NIGHT whole-match silence
+  stacking with twist-silent rounds.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last four revisions were built directly, without Junie — rev14 (9
-  review fixes), rev15 (the surprises above), rev16 (FOXY line 28) and
-  rev17 (fireworks only on a human win).
+  last five revisions were built directly, without Junie — rev14 (9
+  review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
+  (fireworks only on a human win) and rev18 (FOXY line 28 weighted + no
+  consecutive silent rounds).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
 - **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
   69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
   end-to-end 18 checks + 6 loss-flow checks); rev17 re-verified (25/25
-  checks: loss end 0 particles, win end 150 particles). One file, about
-  3.3 MB.
+  checks: loss end 0 particles, win end 150 particles); rev18 re-verified
+  (23/23 checks: line 28 12/25 losses, 0 consecutive silent rounds).
+  One file, about 3.3 MB.
 
 ### Links
 

@@ -69,8 +69,9 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   line at ~8 s holds the screen until ~12.1 s.
 - **Each difficulty has its own beat speed** (rev19): EASY 100 BPM,
   NORMAL 120 BPM, HARD 140 BPM (sudden death stays 160 BPM) — the tempo
-  drives both the synth music and the note timing, so they stay in sync.
-  The fast twist and the SPEED UP wild card are now base difficulty +10
+  drives the note timing, and since rev22 each difficulty also has its own
+  recorded music track at exactly that BPM, so the beat grid still lines
+  up with the music. The fast twist and the SPEED UP wild card are now base difficulty +10
   BPM (110 / 130 / 150), never slower than the HARD base. Measured three
   ways (beat duration, recorded beat time, live kick intervals).
 - **The loss dare now rotates, starting with line 28** (rev19): the
@@ -99,16 +100,32 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   match starts, and comes back when you return to the menu afterwards.
   It plays underneath FOXY's menu dubbing without cutting her off, and
   it still plays offline (it lives inside the single file). The match
-  music is untouched — still the synth chiptune that follows the
-  difficulty BPM. Verified 38/38 in headless Chromium, 0 page errors,
+  music was untouched at that point — still the synth chiptune that
+  follows the difficulty BPM (rev22 later replaced it with a track per
+  difficulty, below). Verified 38/38 in headless Chromium, 0 page errors,
   and the rev19 suite re-run 42/42.
+- **A real track for every match** (rev22): the synthesized match music
+  is replaced by a recorded track per difficulty, at exactly the
+  difficulty's BPM — EASY gets a chiptune Gameboy loop (100 BPM, 0:38),
+  NORMAL a long chiptune loop (120 BPM, 1:04), HARD Level Select (140 BPM,
+  1:05), sudden death Boss Room (160 BPM, 0:58). All four are free (CC0 /
+  SheetSound, no attribution needed) and live inside the single file, so
+  they play offline. Each track loops through the whole match, switches
+  to Boss Room the moment sudden death starts, pauses on silent rounds
+  and resumes on the next round, and stops when the match ends (the menu
+  track comes back on attract). The beat grid still follows difficulty
+  BPM + twist, so the notes stay on time; the SPEED UP twist does not
+  change the track tempo (fixed-tempo tracks). Verified 35/35 in headless
+  Chromium, 0 page errors, and the rev19 suite re-run 41/42 (the one miss
+  is the old synth-kick check, obsolete now the music is a recorded track).
 - **Honest note:** Junie's quota ran out during this release, so the
-  last eight revisions were built directly, without Junie — rev14 (9
+  last nine revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
   line, per-difficulty BPM, rematch rolling cycle), rev20 (service
-  worker update delivery) and rev21 (Chip Tune Beat menu music).
+  worker update delivery), rev21 (Chip Tune Beat menu music) and rev22
+  (per-difficulty match music tracks).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -123,8 +140,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   worker installed and purged the old cache, fresh build served after one
   reload, game still loads with the server down); rev21 re-verified (38/38
   checks: menu track plays after first tap, loops, stops on match start,
-  resumes on attract, runs under FOXY's menu dubbing, plays offline).
-  One file, about 4.5 MB.
+  resumes on attract, runs under FOXY's menu dubbing, plays offline);
+  rev22 re-verified (35/35 checks: one track per difficulty at the
+  difficulty BPM, loops, switches to Boss Room at sudden death, pauses on
+  silent rounds, stops at match end, menu track resumes on attract, no
+  audio fetches, plays offline).
+  One file, about 6.9 MB.
 
 ### Links
 

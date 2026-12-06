@@ -143,8 +143,11 @@ seeded defaults.
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  File size about 4.5 MB. Junie ran out of quota during this release, so
-  the last three revisions were built directly (see Tools used).
+  Match music (rev22) is a real track per difficulty: Gameboy loop (EASY
+  100 BPM), Long Chiptune (NORMAL 120), Level Select (HARD 140), Boss
+  Room (sudden death 160) — all free/CC0, embedded, looping, pausing on
+  silent rounds. File size about 6.9 MB. Junie ran out of quota during
+  this release, so the last nine revisions were built directly (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
   tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
@@ -199,14 +202,16 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last eight
+  Honest note: Junie's quota ran out on 5 December 2026, so the last nine
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
   + no consecutive silent rounds; rev19: end screen waits for FOXY's line,
   per-difficulty BPM, rematch rolling cycle; rev20: service worker
   network-first so new deploys reach cached phones immediately; rev21:
-  Chip Tune Beat menu music (CC0) on attract) were built directly, without Junie. The Junie evidence
+  Chip Tune Beat menu music (CC0) on attract; rev22: per-difficulty match
+  music tracks (CC0 / SheetSound free) replacing the synthesized match
+  music) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -328,7 +333,22 @@ above). Numbers below are measured, not claimed:
   dubbing without cutting it; match music (EASY 100 / NORMAL 120 / HARD
   140 BPM) and FOXY dubbing untouched, rev19 regression re-run 42/42;
   with the server down the game still loads from the cache and the menu
-  track plays offline; the live file is md5-verified.
+  track plays offline; the live file is md5-verified. rev22 (per-difficulty
+  match music, same day): 35/35 checks ALL PASS, 0 page errors — a real
+  track plays per difficulty (EASY Chiptune Gameboy Loop 100 BPM 0:38,
+  NORMAL Long Chiptune Game Loop 120 BPM 1:04, HARD Level Select 140 BPM
+  1:05, sudden death Boss Room 160 BPM 0:58; all CC0 / SheetSound free,
+  mono 64 kbps, embedded as base64 data URIs), looping (EASY wrapped past
+  the end and kept playing), switching to Boss Room at sudden death,
+  pausing on silent rounds and resuming on the next non-silent round,
+  stopping at match end and on quit, with the menu track resuming on
+  attract; the synthesized match music is gone (the SONG button is removed
+  from the pause menu) and the beat grid still follows difficulty BPM +
+  twist (verified by the rev19 regression re-run 41/42 — the one miss is
+  the old synth-kick check, obsolete now the music is a recorded track);
+  FOXY line 28 still plays on the end screen; with the server down the
+  game still loads from the cache and the tracks play offline (no audio
+  fetches); the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

@@ -151,6 +151,27 @@ needs same-origin HTTP access.
   resumes; with the server down the game loads from the SW cache and the
   menu track plays offline; rev19 regression re-run 42/42 ALL PASS, 0
   page errors; the live file is md5-verified.
+- **rev22 (per-difficulty match music, 6 December 2026): 35/35 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev22-ingame-music.mjs`: static
+  17/17 (MATCH_EASY / MATCH_NORMAL / MATCH_HARD / MATCH_SD data URIs
+  present, matchTrack element loop+preload, matchTrackStart /
+  matchTrackStop / matchTrackVol defined, startRound hooks matchTrackStart,
+  endMatch stops the track, setVol covers matchTrack, no synthesized music
+  scheduled in startBeat, SONG button removed from the pause menu, rev21
+  MENU_TRACK + menuAudio + menuStart intact, rev19 BPM array +
+  REMATCH_CYCLE + 9s guard intact, FOXY 28 lines intact); EASY plays the
+  Chiptune Gameboy Loop (100 BPM, 38.4 s) and loops (seek to duration-1,
+  wrapped to ~0.65 s and kept playing); NORMAL plays the Long Chiptune
+  Game Loop (120 BPM, 64.0 s); HARD plays Level Select (140 BPM, 64.6 s);
+  sudden death switches to Boss Room (160 BPM, 57.1 s); a silent round
+  pauses the track (mtOn=0) and the next non-silent round resumes it; the
+  track stops at match end and the menu track resumes on attract; FOXY
+  line 28 still plays on the end screen; no audio fetches (tracks are
+  embedded, only index.html / sw.js / manifest requested); rev19 regression
+  re-run 41/42 — the one miss is the old synth-kick check (it measured the
+  removed synthesized kick drums, obsolete now the music is a recorded
+  track), all BPM / note-grid / rematch-cycle / end-screen checks pass;
+  the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

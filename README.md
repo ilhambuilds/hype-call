@@ -199,12 +199,13 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last six
+  Honest note: Junie's quota ran out on 5 December 2026, so the last seven
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
   + no consecutive silent rounds; rev19: end screen waits for FOXY's line,
-  per-difficulty BPM, rematch rolling cycle) were built directly, without Junie. The Junie evidence
+  per-difficulty BPM, rematch rolling cycle; rev20: service worker
+  network-first so new deploys reach cached phones immediately) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -302,7 +303,22 @@ above). Numbers below are measured, not claimed:
   deterministic rolling cycle [28,26,27] starting at 28 — 9 losses
   played exactly 28,26,27,28,26,27,28,26,27, line 28 in 3/9, no line
   repeats, none silent; win flow still celebrates (150 particles);
-  the live file is md5-verified.
+  the live file is md5-verified. rev20 (service worker update delivery,
+  same day): 24/24 checks ALL PASS, 0 page errors — the old SW was
+  cache-first for index.html with a cache name pinned to the game version
+  string 9.3.0, so rev14–rev19 never reached a phone that already had the
+  game cached (closing the tab does not clear an origin-level SW
+  registration); the new SW uses a rev20 cache name and fetches
+  index.html network-first (revalidating with the server, falling back to
+  the cache when offline), keeping skipWaiting + clients.claim and
+  leaving card.html uncached; verified in headless Chromium against a
+  staged old build: the stale version served after reload, then the new
+  SW installed on the next navigation, purged the 9.3.0 cache, and the
+  fresh rev19 served after one more reload; an index.html change then
+  landed on a plain reload with no SW change; with the server down the
+  game still loaded from the cache and reached attract; card.html is in
+  no SW cache and still fetches from the network; rev19 game code
+  untouched, the live sw.js is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

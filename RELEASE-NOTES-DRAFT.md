@@ -79,12 +79,25 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   best'), then it rotates 26, 27, 28, 26, 27, 28, so all three come up
   regularly and 28 keeps coming back. This replaces the rev18 random
   weighting. Measured over 9 losses: exactly 28,26,27,28,26,27,28,26,27.
+- **Updates now reach phones that already played the game** (rev20): the
+  service worker used to serve index.html from its cache forever (cache
+  name pinned to the game version 9.3.0, which never changed), so rev19
+  never showed up on a phone that had played before — closing the tab did
+  not help, because the worker lives at origin level. Now the worker
+  fetches index.html from the network whenever the phone is online (and
+  refreshes its cache), falling back to the cached copy only when offline
+  — so a new deploy lands on the next visit, and booth offline play still
+  works. Verified 24/24 in headless Chromium: stale build served, then
+  the new worker installed, purged the old cache, and the fresh build
+  served after one reload; with the server down, the game still loaded
+  from cache. The coach card (card.html) is still never cached.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last six revisions were built directly, without Junie — rev14 (9
+  last seven revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
-  consecutive silent rounds) and rev19 (end screen waits for FOXY's
-  line, per-difficulty BPM, rematch rolling cycle).
+  consecutive silent rounds), rev19 (end screen waits for FOXY's
+  line, per-difficulty BPM, rematch rolling cycle) and rev20 (service
+  worker update delivery).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -95,7 +108,9 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   (23/23 checks: line 28 12/25 losses, 0 consecutive silent rounds);
   rev19 re-verified (42/42 checks: FOXY lines play to completion before
   the leaderboard, EASY 100 / NORMAL 120 / HARD 140 BPM, rematch cycle
-  28,26,27). One file, about 3.3 MB.
+  28,26,27); rev20 re-verified (24/24 checks: stale build served, new
+  worker installed and purged the old cache, fresh build served after one
+  reload, game still loads with the server down). One file, about 3.3 MB.
 
 ### Links
 

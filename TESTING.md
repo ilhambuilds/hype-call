@@ -112,6 +112,25 @@ needs same-origin HTTP access.
   (`[26,27,28,28]`, ~48% for 28) so 28 could still go unheard across a
   short session; it is now a deterministic cycle starting at 28. The
   live file is md5-verified.
+- **rev20 (service worker update delivery, 6 December 2026): 24/24 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev20-sw.mjs`: static 8/8 (old SW
+  confirmed cache-first with a cache name pinned to the `?v=` game version,
+  new SW cache version `rev20`, network-first branch for index.html with
+  `cache.put` of the fresh copy, skipWaiting + clients.claim kept,
+  card.html not in the asset list, old-cache purge on activate kept);
+  staged update path in headless Chromium — old SW active with cache
+  `...:9.3.0-offline-game`, stale (simulated rev18) version served after
+  reload; after deploying the new sw.js + rev19 index.html, the new SW
+  installed on the next navigation, purged the 9.3.0 cache, and the fresh
+  rev19 served after one more reload (markers `REMATCH_CYCLE=[28,26,27]`
+  and `BPM=[100,120,140]`); an index.html change then landed on a plain
+  reload with no SW change (network-first proof for future updates);
+  with the staging server killed, the game still loaded from the cache
+  fallback and reached attract, serving the cached rev19; card.html is in
+  no SW cache and still fetches from the network; rev19 game code
+  untouched (BPM, rolling cycle, rev17 celebrate guard, rev18 silent
+  guard all still present in the served file); the live sw.js is
+  md5-verified and index.html is still the rev19 md5.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

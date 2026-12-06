@@ -163,8 +163,8 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   friend. Now a 2-player win shows **"You're the winner!"** as the
   headline, matching the voice line; a 2-player loss still shows
   "GAME OVER". Against the CPU nothing changes.
-- **Bee Swarm match music** (rev26): the match soundtrack is now 5 new
-  bouncy chiptunes in the Bee Swarm style — Sunny Meadow, Honey Bounce,
+- **Bouncy match music** (rev26): the match soundtrack is now 5 new
+  bouncy chiptunes — Sunny Meadow, Honey Bounce,
   Pollen Pop, Buzzing Fields, Sunflower Dance — on EASY and NORMAL, a
   different one each round from a shuffled deck with no repeat until all
   5 are played. HARD and sudden death keep the original music1, the
@@ -172,8 +172,22 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   SONG picker now offers AUTO + the 5 bee names + Original, and the menu
   track (Chip Tune Beat) stays. Verified 57/57 in headless Chromium,
   0 page errors, and the rev19 suite re-run 42/42.
+- **4 new chiptunes + theme-matched music + trumpet lead** (rev27): the
+  match soundtrack grows to 10 synthesized chiptune patterns — Drive,
+  Groove, Hero and Night join the 5 bouncy patterns and the original
+  music1. The music now follows the current theme: each of the 25 themes
+  maps to a vibe group (bright, bouncy, energetic, groovy, heroic, dark)
+  and EASY/NORMAL roll the chiptunes of that theme's group, so the
+  soundtrack fits what you see. HARD and sudden death still play the
+  original music1. The SONG picker now offers AUTO + 5 bee names +
+  Drive/Groove/Hero/Night + Original. The lead melody (trumpet) is
+  clearer in the mix — same music1 lead sound, gain lifted modestly so
+  it sits above the bass and drums without dominating. The rival-game
+  name used for the bouncy patterns is gone from the game and the docs.
+  Verified 65/65 in headless Chromium, 0 page errors, and the rev19
+  suite re-run 42/42.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last thirteen revisions were built directly, without Junie — rev14 (9
+  last fourteen revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
@@ -186,9 +200,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   FOXY line fix — line 12 exactly on a 2-player win, line 28 moves to
   round 1 of a 2-player rematch, CPU rematch cycle unchanged) and rev26
   (2-player end-screen headline fix — 'You're the winner!' on a
-  2-player win — plus Bee Swarm match music — 5 new bouncy patterns for
+  2-player win — plus bouncy match music — 5 new bouncy patterns for
   EASY/NORMAL, original music1 kept for HARD + sudden death, SONG picker
-  AUTO + 5 bee names + Original).
+  AUTO + 5 bee names + Original) and rev27 (4 new chiptune patterns —
+  Drive, Groove, Hero, Night — theme-matched match music for all 25
+  themes, clearer trumpet lead, SONG picker AUTO + 5 bee names +
+  Drive/Groove/Hero/Night + Original, rival-game name removed).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -224,7 +241,13 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   winner!" on the end screen, 2-player loss headline GAME OVER, EASY/
   NORMAL roll all 5 bee patterns with no repeat, HARD + sudden death
   play the original music1, SONG picks override difficulty, menu track
-  plays on attract).
+  plays on attract);
+  rev27 re-verified (65/65 checks: 4 new chiptune patterns with exact
+  arrays and functions, MFN 10 patterns and SGL 11 entries, THEME_SONG
+  maps all 25 themes to a vibe group, EASY/NORMAL roll only the current
+  theme's group, HARD + sudden death play music1, SONG picks override
+  difficulty, trumpet lead clearly audible but balanced in the offline
+  render, no rival-game name in the game or the docs).
   One file, about 4.5 MB.
 
 ### Links

@@ -233,7 +233,7 @@ needs same-origin HTTP access.
   a 2P end without REMATCH plays the 'open' line at round 1 (no 28, no
   flag leak); 2P win still celebrates (150 particles); rev19 regression
   re-run 42/42; the live file is md5-verified.
-- **rev26 (2-player end-screen headline fix + Bee Swarm match music, 7 December 2026): 57/57 checks
+- **rev26 (2-player end-screen headline fix + bouncy match music, 7 December 2026): 57/57 checks
   ALL PASS, 0 page errors** — `tests/probe-rev26.mjs`: static 26/26
   (headline ternary no longer cpu-gated, rev25 finalLine intact, 2P win
   line 12, headline drawn at the top of the end screen, GAME OVER occurs
@@ -252,6 +252,28 @@ needs same-origin HTTP access.
   P1 win headline "You're the winner!" with FOXY 12/25, CPU P1 loss
   headline GAME OVER with FOXY 28; rev19 regression re-run 42/42; the
   live file is md5-verified.
+- **rev27 (4 new chiptunes + theme-matched music + trumpet lead, 7 December 2026): 65/65 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev27.mjs`: static 33/33
+  (no rival-game name string in index.html, all 4 new functions + arrays
+  exact, MFN 10 patterns with music1 last, SGL 11 entries, stale saved sg
+  clamped to 10, THEME_SONG 25 entries matching the documented vibe
+  groups, deck uses THEME_SONG[th] and rebuilds on theme change, HARD/SD
+  routing to music1 intact, SONG pick wins, lead gain .12 in all 10
+  functions with the music1 square-wave lead sound kept and no .07 left,
+  music1 ROOT/MEL byte-identical, bass unchanged, rev25 finalLine and
+  rev26 headline fixes intact, MENU_TRACK kept); MFN/SGL/THEME_SONG
+  composition by function identity (10 patterns, 11 SGL entries, 25
+  themes); theme deck — CLOUD9 plays only its bright group [0,2,4],
+  MIDNIGHT only its dark group [8,5], DISCO only its groove group [6,1],
+  GALAXY only its heroic group [7,9], LAVA only its energy group [3,5],
+  CANDY only its bouncy group [1,4]; across 6 rounds every round plays a
+  chiptune from its own theme's group and the theme changes; HARD +
+  sudden death play music1 every round; SONG picks override difficulty
+  (DRIVE on HARD plays drive, GROOVE on EASY plays groove, NIGHT on HARD
+  plays night, HERO on NORMAL plays hero, ORIGINAL on EASY plays
+  music1); offline render confirms the trumpet lead is clearly audible
+  but balanced (lead/rhythm RMS 0.24, lift 1.65x over the old .07 lead);
+  rev19 regression re-run 42/42; the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

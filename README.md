@@ -143,14 +143,20 @@ seeded defaults.
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  Match music (rev26) is 6 synthesized chiptune patterns on the music1
-  model — the original music1 (kept for HARD + sudden death) and 5 new
-  Bee Swarm-style patterns (Sunny Meadow, Honey Bounce, Pollen Pop,
-  Buzzing Fields, Sunflower Dance), all code, not recordings; EASY and
-  NORMAL roll the 5 bee patterns from a shuffled deck, a different
-  pattern each round with no repeat until all 5 are played, and the
-  pause-menu SONG picker chooses one pattern (AUTO + 5 bee names +
-  Original). The rev24 patterns (music2-20) are gone; the menu track (Chip
+  Match music (rev27) is 10 synthesized chiptune patterns on the music1
+  model — the original music1 (kept for HARD + sudden death), 5 new
+  bouncy patterns (Sunny Meadow, Honey Bounce, Pollen Pop,
+  Buzzing Fields, Sunflower Dance) and 4 new patterns (Drive, Groove,
+  Hero, Night), all code, not recordings. The music follows the current
+  theme: each of the 25 themes maps to a vibe group (bright, bouncy,
+  energetic, groovy, heroic, dark) and EASY and NORMAL roll the
+  chiptunes of that theme's group from a shuffled deck, a different
+  pattern each round; HARD and sudden death keep the original music1.
+  The pause-menu SONG picker chooses one pattern (AUTO + 5 bee names +
+  Drive/Groove/Hero/Night + Original) and overrides everything. The lead
+  melody (trumpet) is clearer in the mix now — same music1 lead sound,
+  gain lifted modestly so it sits above the bass and drums without
+  dominating. The rev24 patterns (music2-20) are gone; the menu track (Chip
   Tune Beat) is kept and still plays during the demo. rev25 (7 December
   2026) fixes the 2-player end-screen FOXY line: a 2-player win now plays
   line 12 'You're the winner!' exactly, and line 28 'Maybe you can try
@@ -161,8 +167,12 @@ seeded defaults.
   end-screen headline: a 2-player win now shows 'You're the winner!' at
   the top of the end screen (it used to say 'GAME OVER' even when you
   won), matching the FOXY line from rev25; a 2-player loss still shows
-  'GAME OVER'. File size about 4.5 MB. Junie ran out of quota
-  during this release, so the last thirteen revisions were built directly
+  'GAME OVER'. rev27 (7 December 2026) adds 4 new chiptune patterns
+  (Drive, Groove, Hero, Night), maps all 10 chiptune patterns to the
+  25 themes by vibe so the music fits the current theme, and makes the
+  lead melody (trumpet) clearer in the mix. File size about 4.5 MB.
+  Junie ran out of quota
+  during this release, so the last fourteen revisions were built directly
   (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
@@ -218,7 +228,7 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last thirteen
+  Honest note: Junie's quota ran out on 5 December 2026, so the last fourteen
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
@@ -233,9 +243,12 @@ seeded defaults.
   2-player end-screen FOXY line fix — line 12 exactly on a 2-player win,
   line 28 moves to round 1 of a 2-player rematch, CPU rematch cycle
   unchanged; rev26: 2-player end-screen headline fix — 'You're the
-  winner!' on a 2-player win — plus Bee Swarm match music — 5 new bouncy
+  winner!' on a 2-player win — plus bouncy match music — 5 new bouncy
   patterns for EASY/NORMAL, original music1 kept for HARD + sudden death,
-  SONG picker AUTO + 5 bee names + Original) were built directly, without Junie. The Junie evidence
+  SONG picker AUTO + 5 bee names + Original; rev27: 4 new chiptune
+  patterns (Drive, Groove, Hero, Night), theme-matched match music for
+  all 25 themes, clearer trumpet lead, SONG picker AUTO + 5 bee names +
+  Drive/Groove/Hero/Night + Original) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -414,7 +427,7 @@ above). Numbers below are measured, not claimed:
   normal 'open' line at round 1 with no line 28, and a fresh match after
   a 2-player end without REMATCH plays the 'open' line (no flag leak);
   the rev19 regression re-run is 42/42; the live file is md5-verified.
-  rev26 (2-player end-screen headline fix + Bee Swarm match music, 7 December
+  rev26 (2-player end-screen headline fix + bouncy match music, 7 December
   2026): 57/57 checks ALL PASS, 0 page errors — a 2-player win shows
   'You're the winner!' as the end-screen headline (never 'GAME OVER') with
   FOXY line 12, a 2-player loss shows 'GAME OVER' with FOXY line 26/27, vs
@@ -424,6 +437,20 @@ above). Numbers below are measured, not claimed:
   every round, SONG picks override difficulty, the menu track still plays
   on attract; the rev19 regression re-run is 42/42; the live file is
   md5-verified.
+  rev27 (4 new chiptunes + theme-matched music + trumpet lead, 7 December
+  2026): 65/65 checks ALL PASS, 0 page errors — MFN is 10 patterns
+  [bee1..bee5,drive,groove,hero,night,music] with music1 last, SGL is
+  AUTO + 5 bee + DRIVE/GROOVE/HERO/NIGHT + Original (11 entries), the
+  4 new arrays and functions are exact, THEME_SONG maps all 25 themes to
+  a vibe group (bright/bouncy/energetic/groovy/heroic/dark) with valid
+  MFN indices, EASY/NORMAL roll only the current theme's group (deck
+  reshuffles when the theme changes), HARD + sudden death still play
+  music1 every round, SONG picks override difficulty, the lead gain is
+  .12 in all 10 music functions (same square-wave music1 lead sound,
+  no .07 left, bass unchanged), the offline render confirms the lead is
+  clearly audible but balanced (lead/rhythm RMS 0.24, up from 0.145 at
+  .07), the removed rival-game name is gone from the game and the docs; the rev19
+  regression re-run is 42/42; the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

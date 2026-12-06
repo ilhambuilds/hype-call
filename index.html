@@ -647,7 +647,7 @@ function endCall(){const a=pk[0],b=pk[1];cw=-1;why='Same call - nobody gets an e
  else if(a<0||b<0){cw=a<0?1:0;why='Only one coach locked a call - that coach takes the edge.'}
  else if(a!=b){cw=beats(a,b)?0:1;why=['RUSH smashes through FAKE before it can sell.','HOLD soaks up the RUSH and punishes it.','FAKE drags HOLD out of position.'][pk[cw]]}
  if(chal=='calls2'&&!chalDone){if(cw>=0){chalCallStreak[cw]++;chalCallStreak[1-cw]=0;if(chalCallStreak[cw]>=2)chalWin(cw)}else chalCallStreak=[0,0]}
- if(cw>=0)gainHype(cw,200);sfx(2);go('reveal')}
+ if(cw>=0)gainHype(cw,400);sfx(2);go('reveal')}
 function chalProgTxt(){if(chal=='perfect5')return Math.max(perfectCombo[0],perfectCombo[1])+'/5';if(chal=='clean10')return Math.max(chalClean[0],chalClean[1])+'/10';return Math.max(chalCallStreak[0],chalCallStreak[1])+'/2'}
 function chalBubble(text){fxS.textContent=text;fxB.style.whiteSpace='normal';fxB.style.maxWidth='min(70vw, 340px)';fxB.style.fontSize=15*u+'px';foxBox(W/2,Math.max(145*u,Math.min(H*.7,pads.getBoundingClientRect().top-50*u)),true);fxPoke=now();chalBubbleUntil=now()+3200}
 function chalWin(p){if(chalDone||chal=='none')return;chalDone=true;gainHype(p,CHAL_BONUS[chal]);chip('burst');sfx(9);pop(p,'CHALLENGE +'+CHAL_BONUS[chal],Y);chalBubble('CHALLENGE COMPLETE! +'+CHAL_BONUS[chal]+' HYPE')}
@@ -4386,7 +4386,7 @@ function tbl(list,cx,y,mw,rh,n,z){const x=cx-mw/2,col=[.02,.14,.48,.80,.98],al=[
  for(let i=0;i<n;i++){const e=list[i],yy=y+rh*(i+1),c=i==0?Y:'#fff';g.fillStyle=i%2?'#0d1436':'#121b45';rr(x,yy-rh/2+2,mw,rh-4,8*u);g.fill();T(''+(i+1),x+col[0]*mw,yy,z,c,'left');
   if(e){if(i<3)award(g,x+mw*.095,yy,Math.min(rh*.8/20,mw*.045/22,u*.8),i+1);T(e.n,x+col[1]*mw,yy,z,c,'left');T(''+e.w,x+col[2]*mw,yy,z,c,'right');T(''+Math.round(e.h),x+col[3]*mw,yy,z,c,'right');T(e.a+'%',x+col[4]*mw,yy,z,c,'right')}else T('---',x+col[1]*mw,yy,z,'#44507f','left')}}
 /* ---------- screens ---------- */
-const CAP=['TWO COACHES. ONE BOOTH. FIRST TO '+WT+' ROUNDS WINS.','CALL: RUSH BEATS FAKE, FAKE BEATS HOLD, HOLD BEATS RUSH.','WIN THE CALL: +200 HYPE AND A WIDER TIMING WINDOW.','TAP ON THE YELLOW LINE. PERFECT = 100, GOOD = 50.'];
+const CAP=['TWO COACHES. ONE BOOTH. FIRST TO '+WT+' ROUNDS WINS.','CALL: RUSH BEATS FAKE, FAKE BEATS HOLD, HOLD BEATS RUSH.','WIN THE CALL: +400 HYPE AND A WIDER TIMING WINDOW.','TAP ON THE YELLOW LINE. PERFECT = 100, GOOD = 50.'];
 /* CINEMATIC DOODLE MENU: curtain open, spotlight beams, letter-by-letter title drop, ribbon, speech bubble, film dust */
 const eob=x=>x<1/2.75?7.5625*x*x:x<2/2.75?7.5625*(x-=1.5/2.75)*x+.75:x<2.5/2.75?7.5625*(x-=2.25/2.75)*x+.9375:7.5625*(x-=2.625/2.75)*x+.984375;
 function dBeams(n,pu,el){if(LOW)return;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,Math.max(0,(el-300)/900));const cs=[C1,C2,Y];
@@ -4466,7 +4466,7 @@ function dGame(n,el,bp,pu){const dc=wins[0]==WT-1&&wins[1]==WT-1,mid=LT+150*u;
  else if(S=='wheel'){dIntro(n,el)}
  else if(S=='reveal'){banner('REVEAL',el);const k=ease(Math.min(1,el/300));
   for(let p=0;p<2;p++){const x=W*(p?.74:.26),won=cw==p;g.save();g.globalAlpha=cw>=0&&!won?.45:1;g.translate(x,mid);g.scale(k,k);T(displayName(p),0,-62*u,18,COL[p]);const rTxt=pk[p]<0?'NO CALL':(colorblind?['▲ ','■ ','◆ '][pk[p]]:'')+CALLS[pk[p]];T(rTxt,0,0,fitName(rTxt,58,2*(Math.min(x,W-x)-8*u)),COL[p],'center',won?30:6);g.restore();
-   if(won){T(jackpot?'+400 HYPE (JACKPOT)':'+200 HYPE',x,mid+50*u,22,Y);T('30% WIDER WINDOW',x,mid+76*u,14,'#fff');if(!dc)T('+2 GOLD NEXT BEAT',x,mid+100*u,14,Y)}}
+   if(won){T(jackpot?'+800 HYPE (JACKPOT)':'+400 HYPE',x,mid+50*u,22,Y);T('30% WIDER WINDOW',x,mid+76*u,14,'#fff');if(!dc)T('+2 GOLD NEXT BEAT',x,mid+100*u,14,Y)}}
   T('VS',W/2,mid,26,Y);wr(why,W/2,mid+135*u,W*.86,30,24,'#fff')}
  else if(S=='ready'){dReadyExtra();T('READY?',W/2,LT+52*u,48,'#fff','center',20);T('Tap on the yellow line!',W/2,LT+106*u,18,'#fff');const rdL=dc?'SUDDEN DEATH - WIN THIS ROUND, WIN THE MATCH':'SONG: '+SGL[sn+1];T(rdL,W/2,LT+128*u,fitName(rdL,16,W*.92),Y);if(twist!='none'&&!dc){const twD=mystery?'TWIST: ???  -  MYSTERY ROUND':'TWIST: '+TWIST_NAME[twist]+' - '+TWIST_DESC[twist];T(twD,W/2,LT+160*u,fitName(twD,18,W*.92),Y)}if(cw>=0&&!dc){const ceL='CALL EDGE: '+nmS(cw)+' +2 GOLD  -  '+nmS(1-cw)+' DENSER BEAT';T(ceL,W/2,LT+184*u,fitName(ceL,14,W*.92),Y)}const ph=(el%500)/500,s=1+.4*(1-ph);g.save();g.translate(W/2,LT+235*u);g.scale(s,s);T(''+Math.max(1,3-Math.floor(el/500)),0,0,120,'#fff','center',24);g.restore()}
  else if(S=='beat'){const clk=AT()-T0;

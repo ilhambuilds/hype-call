@@ -247,10 +247,10 @@ const CARDS=[["Their star player is gassed after overtime.",0],["Their shot-call
 ["They farm safely and refuse to take the first fight.", 2],
 ["Their anchor holds the same corner round after round.", 2],
 ["They wait for the spike plant and react to nothing else.", 2]];
-let W,H,u,sc,PH,HY,LT,AC,MG,NB,sn=0,PZ=0,pt=0,vi=0,sg=0;try{vi=+localStorage.getItem('hc_vi')||0;sg=+localStorage.getItem('hc_sg')||0}catch(e){}
+let W,H,u,sc,PH,HY,LT,AC,MG,NB,sn=0,PZ=0,pt=0,vi=0,sg=0;try{vi=+localStorage.getItem('hc_vi')||0;sg=Math.min(+localStorage.getItem('hc_sg')||0,6)}catch(e){}
 const lowDebug=new URLSearchParams(location.search).get('low'),lowOverride=lowDebug==='1'?1:lowDebug==='0'?0:null;
 let LOW=lowOverride??0;{const D=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');Object.defineProperty(g,'shadowBlur',{get(){return D.get.call(g)},set(v){D.set.call(g,LOW?0:v*.6)}})}
-const VOL=[1,.5,.25,0],SGL=['AUTO','NEON RUSH','GAMEBOY LOOP','GAMEBOY ARP','PIXEL STORM','LONG CHIPTUNE','CHIPTUNE RAIN','LEVEL SELECT','SELECT FIRE','BOSS ROOM','BOSS RUSH','RETRO DREAM','DREAM ECHO','PIXEL JOURNEY','JOURNEY ECHO','RETRO HEART','HEART ECHO','PIXEL GROOVE','GROOVE ECHO','NOSTALGIC BEAT','BEAT ECHO'];
+const VOL=[1,.5,.25,0],SGL=['AUTO','SUNNY MEADOW','HONEY BOUNCE','POLLEN POP','BUZZING FIELDS','SUNFLOWER DANCE','ORIGINAL'];
 let S='attract',st=0,off=0,calDone=false,calT=0,calD=[],round=0,cpu=false,T0=0,cw=-1,why='',ce=5000,lastN=-1,sil=[0,0],winR=0,drawR=false,sdSaid=false,champ=0,cpuAt=0,card=null,endList=[],bl=[],bn='',BD=10000;
 let df=1;try{const v=localStorage.getItem('hc_df');if(v!==null){const d=+v;if(d>=0&&d<=2)df=d}}catch(e){}
 let wins=[0,0],hp=[0,0],pk=[-1,-1],cb=[0,0],rp=[0,0],tot=[0,0],hit=[0,0],bh=[0,0],used=[],plan=[],planD=[],notes=[[],[]],pops=[],fl=[0,0],conf=[],ra=[[],[]],bc=[0,0],rh=[0,0],rt=[0,0];
@@ -386,108 +386,38 @@ function sfx(k,p,pf){if(!AC||demo)return;const t=AC.currentTime+.005;
  if(k==9){const mk=(dt,dur,fq,pk)=>{const b=AC.createBufferSource();b.buffer=NB;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;f.Q.value=.7;const gn=AC.createGain();gn.gain.setValueAtTime(.0001,t+dt);gn.gain.linearRampToValueAtTime(pk,t+dt+.18);gn.gain.exponentialRampToValueAtTime(.0001,t+dt+dur);b.connect(f);f.connect(gn);gn.connect(MG);b.start(t+dt);b.stop(t+dt+dur+.05)};mk(0,1.1,900,.20);mk(.12,.9,1400,.12);mk(.25,1.3,600,.14)}
  if(k==10){[60,64,67,72,76,79,84].forEach((m,i)=>{tone(t+i*.09,mf(m+12),.3,'square',.10,3200);tone(t+i*.09,mf(m),.3,'sawtooth',.08,1200)});[60,64,67,72].forEach(m=>tone(t+.75,mf(m+12),.9,'sawtooth',.07,2500))}
  if(k==11){[84,88,91,96].forEach((m,i)=>tone(t+i*.05,mf(m),.16,'sine',.12))}}
-// rev24 transcribed: easy-gameboy-orig.mp3 — PRIMARY (section A, arpeggio outline, 3-beat cycle)
-const R2=[33,41,33,41,33],M2=[60,65,77,60,65,73,60,65,77,60,65,73,60,72,68,73];
-function music2(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M2[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R2[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: easy-gameboy-orig.mp3 — SECONDARY (section B, G#4-led phrase)
-const R3=[33,41,33,41,33],M3=[68,77,73,68,68,73,68,68,77,68,80,75,68,80,68,77];
-function music3(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M3[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R3[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: easy-gameboy-orig.mp3 — TERTIARY (section C, A#4/C5/D#5 cycle; real third section)
-const R4=[38,33,31,33,38],M4=[70,72,75,70,72,75,70,72,75,70,72,75,70,72,72,79];
-function music4(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M4[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R4[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: normal-longchiptune-orig.mp3 — PRIMARY (32-beat loop, first half: D5 pedal hook)
-const R5=[38,33,33,33,33],M5=[74,74,74,74,74,74,74,76,76,73,73,76,76,73,73,76];
-function music5(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M5[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R5[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: normal-longchiptune-orig.mp3 — SECONDARY (32-beat loop, second half: E5/C5/B4 phrase)
-const R6=[33,41,41,41,38],M6=[76,72,76,76,76,71,76,76,76,72,76,76,76,72,76,75];
-function music6(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M6[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R6[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: hard-levelselect-orig.mp3 — PRIMARY (G5-pedal hook, mode aggregate over 8 repeats)
-const R7=[43,41,38,43,41],M7=[78,79,79,71,72,79,79,79,76,79,79,79,81,79,81,79];
-function music7(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M7[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R7[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: hard-levelselect-orig.mp3 — SECONDARY (F#5-led phrase, block 1 of the track)
-const R8=[43,41,38,43,41],M8=[78,79,78,76,72,72,72,79,78,74,78,79,80,79,81,79];
-function music8(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M8[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R8[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: sd-bossroom-orig.mp3 — PRIMARY (boss chorus hook, mode of blocks 4+7)
-const R9=[41,43,36,41,41],M9=[72,84,74,74,79,79,76,72,72,84,69,64,64,71,71,72];
-function music9(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M9[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R9[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: sd-bossroom-orig.mp3 — SECONDARY (boss chorus variant, mode of blocks 5+8)
-const R10=[41,36,38,41,40],M10=[84,84,72,74,79,79,76,77,77,77,79,83,83,83,83,77];
-function music10(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M10[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R10[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Retro Dreamscape — primary
-const R11=[38,33,36,41,36],M11=[72,72,74,74,74,72,76,76,76,76,72,67,77,77,76,76];
-function music11(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M11[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R11[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Retro Dreamscape — secondary
-const R12=[41,38,41,41,41],M12=[76,72,72,81,76,69,79,77,77,72,72,72,79,76,69,64];
-function music12(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M12[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R12[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Nostalgic Pixel Journey — primary
-const R13=[37,37,33,33,33],M13=[71,61,68,61,64,61,73,68,64,64,64,64,64,72,72,68];
-function music13(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M13[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R13[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Nostalgic Pixel Journey — secondary
-const R14=[33,33,37,33,36],M14=[72,72,72,72,72,62,62,64,60,61,60,62,62,72,72,67];
-function music14(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M14[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R14[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Retro Heartbeat — primary
-const R15=[40,33,33,36,36],M15=[77,76,76,81,72,79,74,69,72,76,74,81,72,72,72,76];
-function music15(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M15[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R15[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Retro Heartbeat — secondary
-const R16=[43,36,36,43,41],M16=[62,79,76,74,72,72,76,79,64,79,72,64,76,72,71,62];
-function music16(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M16[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R16[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Pixelated Groove — primary
-const R17=[33,41,41,38,41],M17=[77,72,72,69,65,65,72,65,62,69,72,72,67,69,65,74];
-function music17(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M17[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R17[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Pixelated Groove — secondary
-const R18=[41,41,41,38,38],M18=[76,72,77,79,79,74,77,72,77,77,74,72,74,77,79,79];
-function music18(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M18[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R18[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Nostalgic Beats — primary
-const R19=[33,40,40,40,40],M19=[74,73,69,66,68,69,69,64,64,76,81,78,78,76,76,76];
-function music19(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M19[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R19[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev24 transcribed: Nostalgic Beats — secondary
-const R20=[40,33,33,40,33],M20=[75,76,78,76,71,71,81,69,71,71,80,76,71,71,73,71];
-function music20(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt,q=b%4;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
- tone(t,mf(M20[b%16]),.4,'square',.07,2400);
- for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(R20[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-const MFN=[music,music2,music3,music4,music5,music6,music7,music8,music9,music10,music11,music12,music13,music14,music15,music16,music17,music18,music19,music20];
+// rev26: Bee Swarm style — Sunny Meadow (C major), bouncy
+const RB1=[36,41,43,41,36],MB1=[72,76,79,76,74,76,72,74,72,76,79,81,79,76,74,76];
+function bee1(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
+ tone(t,mf(MB1[b%16]),.4,'square',.07,2400);
+ for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB1[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
+// rev26: Bee Swarm style — Honey Bounce (G major), bouncy
+const RB2=[31,36,38,36,31],MB2=[71,74,79,74,76,74,71,74,71,74,79,81,79,76,74,71];
+function bee2(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
+ tone(t,mf(MB2[b%16]),.4,'square',.07,2400);
+ for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB2[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
+// rev26: Bee Swarm style — Pollen Pop (F major), bouncy
+const RB3=[29,36,31,34,29],MB3=[69,72,77,72,74,72,69,70,69,72,77,79,77,74,72,74];
+function bee3(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
+ tone(t,mf(MB3[b%16]),.4,'square',.07,2400);
+ for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB3[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
+// rev26: Bee Swarm style — Buzzing Fields (D major), bouncy
+const RB4=[26,31,33,31,26],MB4=[74,78,81,78,76,78,74,76,74,78,81,83,81,78,76,74];
+function bee4(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
+ tone(t,mf(MB4[b%16]),.4,'square',.07,2400);
+ for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB4[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
+// rev26: Bee Swarm style — Sunflower Dance (A major), bouncy
+const RB5=[33,38,40,38,33],MB5=[69,73,76,73,74,76,73,74,69,73,76,81,80,76,74,76];
+function bee5(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
+ tone(t,mf(MB5[b%16]),.4,'square',.07,2400);
+ for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB5[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
+const MFN=[bee1,bee2,bee3,bee4,bee5,music];
 
 
 function menuTrackVol(){return (LOW?.45:.55)*VOL[vi]*(PZ||document.hidden||auSl?0:1)}
 function menuStart(){if(!AC||mmOn||!interacted||!['attract','how'].includes(S))return;if(!menuAudio.src)menuAudio.src=MENU_TRACK;menuAudio.volume=menuTrackVol();mmOn=1;try{const p=menuAudio.play();if(p&&p.catch)p.catch(()=>{mmOn=0})}catch(e){mmOn=0}}
 function menuStop(){mmOn=0;try{menuAudio.pause()}catch(e){}}
-/* rev24: match music is synthesized chiptune (music..music20) scheduled in startBeat; no recorded tracks, no beat tick. */
+/* rev26: match music is synthesized chiptune — EASY/NORMAL roll the 5 Bee Swarm patterns (bee1..bee5), HARD + sudden death play the original music1; scheduled in startBeat; no recorded tracks, no beat tick. */
 /* v7.3: crowd audio REMOVED (no crowd loop / cheer / gain nodes). New: referee whistle on match win + pops & chime — all synthetic WebAudio, no external files or sampled audio. v8.9.11: event-only crowd cheer (sfx 9) is back at big moments only - HYPE BURST, round win, match win, sudden death start, combo x10/x15/x20 — still no loop, no gain nodes */
 function whistle(){if(!AC||auSl||demo)return;const t=AC.currentTime+.05;for(const[dt,d]of[[0,.18],[.3,.18],[.6,.75]]){const o=AC.createOscillator(),gn=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();o.type='square';o.frequency.setValueAtTime(2350,t+dt);o.frequency.linearRampToValueAtTime(2100,t+dt+d);lfo.type='square';lfo.frequency.value=32;lg.gain.value=.16;o.connect(gn);lfo.connect(lg);lg.connect(gn.gain);gn.connect(MG);gn.gain.setValueAtTime(.0001,t+dt);gn.gain.linearRampToValueAtTime(.2,t+dt+.02);gn.gain.setValueAtTime(.2,t+dt+Math.max(.02,d-.04));gn.gain.exponentialRampToValueAtTime(.0001,t+dt+d);lg.gain.setValueAtTime(.16,t+dt);lg.gain.setValueAtTime(.16,t+dt+Math.max(.02,d-.06));lg.gain.linearRampToValueAtTime(0,t+dt+d);o.start(t+dt);o.stop(t+dt+d+.05);lfo.start(t+dt);lfo.stop(t+dt+d+.05)}}
 function bpop(p,pf){if(!AC||demo)return;const t=AC.currentTime+.005,b=(pf?880:660)+Math.min(cb[p],12)*22,o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.setValueAtTime(b*1.6,t);o.frequency.exponentialRampToValueAtTime(b*.7,t+.09);env(gn,t,.004,.09,.3);o.connect(gn);gn.connect(MG);o.start(t);o.stop(t+.14)}
@@ -679,7 +609,7 @@ function v91EndMatch(){winStreak=0;const w=nm[champ].j?nmS(champ):'',l=nm[1-cham
    and sudden death (dc) have no edge. */
 let prevCw=-1;
 window.__hcRounds=[];window.__hcSfx=[];
-function startRound(){clearParticles();sharedHype=0;burstUntil=0;const dc=wins[0]==WT-1&&wins[1]==WT-1;if(round>0&&!BOOTH){let n;do n=Math.random()*TH.length|0;while(n===th);th=n}round++;if(round==2){chal=CHALS[Math.random()*CHALS.length|0];chalIssued=true;chalDone=false;chalBubbleShown=false;chalCallStreak=[0,0]}reshuffleCrowd();if(sg)sn=sg-1;else{if(round==1||!songDeck.length||songDeckPos>=songDeck.length){songDeck=[];for(let i=0;i<MFN.length;i++)songDeck.push(i);for(let i=songDeck.length-1;i>0;i--){const j=Math.random()*(i+1)|0,tmp=songDeck[i];songDeck[i]=songDeck[j];songDeck[j]=tmp}songDeckPos=0}sn=songDeck[songDeckPos++];prevSn=sn}if(dc)twist='none';else{let tw;do tw=TWISTS[Math.random()*TWISTS.length|0];while(tw===prevTwist||(tw==='silent'&&prevSilent));twist=tw;prevTwist=tw}prevSilent=!dc&&(twist==='silent'||(wild==='silent'&&round===1));hp=[0,0];pk=[-1,-1];cb=[0,0];perfectCombo=[0,0];chalClean=[0,0];roundTiming=[0,0,0];rp=[0,0];rh=[0,0];cw=-1;ce=5000;let i;do i=Math.random()*CARDS.length|0;while(used.includes(i));used.push(i);card=CARDS[i];beginIntro(dc)}
+function startRound(){clearParticles();sharedHype=0;burstUntil=0;const dc=wins[0]==WT-1&&wins[1]==WT-1;if(round>0&&!BOOTH){let n;do n=Math.random()*TH.length|0;while(n===th);th=n}round++;if(round==2){chal=CHALS[Math.random()*CHALS.length|0];chalIssued=true;chalDone=false;chalBubbleShown=false;chalCallStreak=[0,0]}reshuffleCrowd();/* rev26: EASY/NORMAL roll the 5 bee patterns; HARD (df==2) + sudden death (dc) play the original music1 (last in MFN). */if(sg)sn=sg-1;else if(dc||df==2)sn=MFN.length-1;else{if(round==1||!songDeck.length||songDeckPos>=songDeck.length){songDeck=[];for(let i=0;i<MFN.length-1;i++)songDeck.push(i);for(let i=songDeck.length-1;i>0;i--){const j=Math.random()*(i+1)|0,tmp=songDeck[i];songDeck[i]=songDeck[j];songDeck[j]=tmp}songDeckPos=0}sn=songDeck[songDeckPos++];prevSn=sn}if(dc)twist='none';else{let tw;do tw=TWISTS[Math.random()*TWISTS.length|0];while(tw===prevTwist||(tw==='silent'&&prevSilent));twist=tw;prevTwist=tw}prevSilent=!dc&&(twist==='silent'||(wild==='silent'&&round===1));hp=[0,0];pk=[-1,-1];cb=[0,0];perfectCombo=[0,0];chalClean=[0,0];roundTiming=[0,0,0];rp=[0,0];rh=[0,0];cw=-1;ce=5000;let i;do i=Math.random()*CARDS.length|0;while(used.includes(i));used.push(i);card=CARDS[i];beginIntro(dc)}
 function gainHype(p,n){if(twist=='storm')n*=1.5;if(wild=='storm')n*=1.5;if(wild=='double')n*=2;if(jackpot)n*=2;hp[p]+=n;if(!BOARD&&inGame()){crowdHype[p]=Math.min(100,crowdHype[p]+n/120);if(crowdHype[p]>=100)crowdBurst(p)}const old=sharedHype;sharedHype=Math.min(100,sharedHype+n/40);if(old<100&&sharedHype==100)hypeBurst()}
 function endCall(){const a=pk[0],b=pk[1];cw=-1;why='Same call - nobody gets an edge.';
  if(cpu&&!demo&&a>=0)learnCall(a);
@@ -4482,7 +4412,7 @@ function dName(el){if(hillPending){T('KING OF THE HILL',W/2,105*u,fitName('KING 
    T(e.d?'READY!':p?'J/L CHANGE - K LOCKS':'A/D CHANGE - S LOCKS',cx,415*u,15,e.d?c:'#9fb2ff')}}}
 function drawQR(url,x,y,size){try{var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),cell=Math.max(2,Math.floor(size/n)),sz=cell*n,ox=x+(size-sz)/2,oy=y+(size-sz)/2;g.fillStyle='#fff';g.fillRect(ox-5,oy-5,sz+10,sz+10);g.fillStyle='#111c54';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(ox+c*cell,oy+r*cell,cell,cell)}catch(e){}}
 function dEnd(el){
- const c=COL[champ],mw=Math.min(W*.9,520*u),name=displayName(champ),ns=fitName(name,100,W*.9);const headLine=hillNext||cpu&&champ==0?"You're the winner!":'GAME OVER',headWidth=hillNext&&!BOARD&&nm[champ].j&&H/u<=900?Math.min(W*.8,W-356*u):W*.8;T(headLine,W/2,38*u,fitName(headLine,34,headWidth),Y,'center',14);T('COACH OF THE BOOTH',W/2,78*u,18,'#fff');T(name,W/2,150*u-Math.abs(Math.sin(el/220))*10*u,ns,c,'center',30);
+ const c=COL[champ],mw=Math.min(W*.9,520*u),name=displayName(champ),ns=fitName(name,100,W*.9);const headLine=hillNext||champ==0?"You're the winner!":'GAME OVER',headWidth=hillNext&&!BOARD&&nm[champ].j&&H/u<=900?Math.min(W*.8,W-356*u):W*.8;T(headLine,W/2,38*u,fitName(headLine,34,headWidth),Y,'center',14);T('COACH OF THE BOOTH',W/2,78*u,18,'#fff');T(name,W/2,150*u-Math.abs(Math.sin(el/220))*10*u,ns,c,'center',30);
  g.font='900 '+ns*u+'px '+FONT;const nameWidth=g.measureText(name).width,ny=150*u-Math.abs(Math.sin(el/220))*10*u,fs=Math.min(.8*u,(W/2-nameWidth/2-5*u)/115);fxMouthPx=true;foxy(W/2-nameWidth/2-51*fs,ny+50*u,fs,now(),cpu&&champ==1?'sad':'cheer',false);fxMouthPx=false;award(g,W/2+nameWidth/2+20*u,ny,.95*u,1);
  T('ROUNDS '+wins[0]+'-'+wins[1]+'   ACCURACY '+Math.round(100*hit[champ]/Math.max(1,tot[champ]))+'%',W/2,225*u,20,'#fff');T('TOP 5',W/2,252*u,22,'#9fb2ff');tbl(endList,W/2,280*u,mw,(hillNext?28:30)*u,5,20);if(hillNext)T('JOIN QUEUE TO CHALLENGE AGAIN',W/2,447*u,fitName('JOIN QUEUE TO CHALLENGE AGAIN',12,W*.92),Y);T('MATCH STATS',W/2,464*u,16,'#9fb2ff');for(let p=0;p<2;p++){const stA=nmS(p)+'  ROUND ACC: '+ra[p].map(v=>v+'%').join(' '),stB='BEST COMBO x'+bc[p]+'   PEAK HYPE '+Math.round(bh[p]);T(stA,W/2,(484+p*34)*u,fitName(stA,15,W*.92),COL[p]);T(stB,W/2,(501+p*34)*u,fitName(stB,15,W*.92),COL[p]);}
  g.fillStyle='rgba(5,10,32,.8)';const cw=Math.min(W*.46,250*u);rr(W*.25-cw/2,H-98*u,cw,32*u,10*u);g.fill();if(hillNext&&hill.champion)T('CHAMPION x'+hill.champion.streak,W/2,H-130*u-Math.abs(Math.sin(el/220))*5*u,28,Y,'center',10);T('CONTINUE? '+Math.max(0,Math.ceil(BOOTH?(30000-(now()-lastIn))/1000:(hillNext?3:9)-el/1000)),W*.25,H-83*u,Math.min(20,W*.42/u/10),Y,'center',8);if(!BOARD&&nm[champ].j){const isChamp=hillNext&&hill.champion,url='https://ilhambuilds.github.io/hype-call/card.html?n='+nmS(champ)+'&w='+(lb().find(e=>e.n===nmS(champ))||{w:0}).w+'&h='+Math.round(bh[champ])+'&a='+Math.round(100*hit[champ]/Math.max(1,tot[champ]))+'&b='+bc[champ]+'&s='+(isChamp?hill.champion.streak:0)+'&ws='+winStreak+'&m='+df+'&c='+(isChamp?1:0)+(eventName?'&event='+encodeURIComponent(eventName):'');if(H/u>900){drawQR(url,W/2-105*u,560*u,210*u);T('SCAN FOR YOUR CARD',W/2,788*u,11,'#9fb2ff','center',8);dStreakBadge(W/2,812*u)}else{drawQR(url,W-168*u,26*u,140*u);T('SCAN FOR YOUR CARD',W-98*u,186*u,11,'#9fb2ff','center',8);dStreakBadge(W-98*u,208*u)}}}

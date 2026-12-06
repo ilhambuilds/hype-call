@@ -50,16 +50,20 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 - [x] **§4 JetBrains workflow:** `docs/JETBRAINS_WORKFLOW.md` (honest
   timeline + 5 concrete examples + tool separation); the write-up line
   "from v7.4 onward, all implementation went through Junie" rephrased to
-  "from v7.4 through rev13" (the rev14–rev28 direct-build exception is
+  "from v7.4 through rev13" (the rev14–rev29 direct-build exception is
   disclosed next to it).
-- [x] **§5 Devpost write-up:** REVISI 13, organized by the 5 official
+- [x] **§5 Devpost write-up:** REVISI 14, organized by the 5 official
   criteria (20% each); Impact uses design targets, clearly labeled as
   targets — no real playtest data yet.
 - [x] **§7 Playtest sheet:** `PLAYTEST-SHEET.md` prepared (what to
   record, 20 rows, targets). The playtest itself is ilham's job.
+- [x] **§2.4 Rebalance (rev29):** CALL bonus +200 → +400 hype (ilham
+  approved 7 Dec); 1,200 CPU-vs-CPU matches (5.024 round): rhythm 75,9%
+  vs CALL 73,3%, balanced (head-to-head 51,8 vs 48,2); probe 66/66,
+  flash PASS.
 - [x] **Live = repo:** index.html + sw.js md5-matched on
   raw.githubusercontent.com and on https://ilhambuilds.github.io/hype-call/
-  after every push. Remote HEAD: `b2903883` (rev28).
+  after every push. Remote HEAD: `7f398698` (rev29).
 - [x] **No Riot / other-org names or assets** in the game, repo or
   submission materials (grep-verified; rival-game name = 0).
 - [x] **No secrets/keys** in the repo (single HTML file + docs; no
@@ -67,11 +71,9 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 
 ## Open / for ilham
 
-- [ ] **§2.1 Auto-on conflict:** the plan asks for auto-on via
-  `prefers-reduced-motion`; ilham decided 4 Dec 21:46 that the OS setting
-  is NOT followed (manual toggle only). Flash rate is measured PASS
-  (max 1/sec), so default-off is not a safety issue — but the conflict
-  still needs ilham's call.
+- [x] **§2.1 Auto-on conflict — RESOLVED:** ilham confirmed 7 Dec:
+  default OFF, manual toggle only (his 4 Dec decision stands). Flash
+  rate measured PASS (max 1/sec), so default-off is not a safety issue.
 - [ ] **§2.5 Peak-moment song variety:** HARD + sudden death still play
   the original pattern only. Needs ilham to choose the 2 songs — do not
   guess.
@@ -83,20 +85,17 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 - [ ] **§7 Playtest (10–20 strangers):** ilham's job — sheet is ready
   (`PLAYTEST-SHEET.md`). Results replace the Impact design targets in the
   write-up with real numbers.
-- [ ] **Ilham's finger playtest** of live rev28 on his phone (the gate
+- [ ] **Ilham's finger playtest** of live rev29 on his phone (the gate
   for the trailer retake).
 - [ ] **Devpost submit:** draft 1333749 (only the demo video field is
   filled — trailer v5.2). Swap in the v5.3 link when the retake is
-  uploaded, paste write-up REVISI 13, submit by **13 Jan 2027 02:00 WIB**
+  uploaded, paste write-up REVISI 14, submit by **13 Jan 2027 02:00 WIB**
   (target ≤10 Jan).
 
 ## Not done on purpose
 
 - **§3.1 full `/src` split:** skipped (risky near deadline); minimal
   version done instead, as the plan allows.
-- **§2.4 rebalance:** not done — measurement only, per the plan. If the
-  >80% rhythm dominance is judged a problem, it needs ilham's approval
-  first.
 - **Practice / Blitz / Survival / Daily modes:** cancelled by ilham
   (6 Dec) — not built, not revived. (The "daily board" leaderboard is a
   separate live feature, not a mode.)

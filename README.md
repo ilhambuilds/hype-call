@@ -38,7 +38,7 @@ Each round has two phases:
    - **RUSH** beats **FAKE**
    - **FAKE** beats **HOLD**
    - **HOLD** beats **RUSH**
-   - Winning the call gives **+200 hype** and a **33% wider timing window**
+   - Winning the call gives **+400 hype** and a **33% wider timing window**
      for the beat phase, plus a real edge in the next beat: the winner gets
      **+2 guaranteed golden notes** in their lane, the loser gets a **~25%
      denser note pattern**. No edge on a drawn call or in sudden death.
@@ -182,14 +182,18 @@ ships. Latest numbers, rev28 (7 December 2026):
   80.4 s of match play (+112% luminance jump at 18.5 s). The reduced-motion
   toggle (pause / settings, saved to localStorage) turns the effects off
   entirely. Script: `tests/gate-flash-rev27.mjs`.
-- **Balance simulation, rev28 §2.4 (measure only, no numbers changed):**
-  1,200 CPU-vs-CPU matches (400 per difficulty, 4,962 rounds) driven by
-  the real game code. Pooled, the higher-accuracy side wins 80.2% of
-  matches vs 64.7% for the side that wins more CALLs; in the 393 matches
-  where the two factors disagree, rhythm wins 67.2%. Rhythm dominates
-  overall, most on HARD (77.9% of disagreements) and least on EASY
-  (54.8% — nearly balanced). No balance numbers were changed; see
-  `tests/gate-balance-rev27.mjs`.
+- **Balance rebalanced, rev29 §2.4 (ilham approved 7 Dec):** the CALL
+  bonus went +200 → +400 hype (one number, plus its two UI labels). A
+  fresh 1,200 CPU-vs-CPU matches (400 per difficulty, 5,024 rounds)
+  driven by the real game code: pooled, the higher-accuracy side wins
+  75.9% of matches (was 80.2%) vs 73.3% for the side that wins more
+  CALLs (was 64.7%); in the 394 matches where the two factors disagree,
+  rhythm wins 51.8% vs 48.2% for the CALL — a coin flip, verdict
+  BALANCED (was "RHYTHM DOMINATES"). Per difficulty: EASY 72.0% /
+  81.1%, NORMAL 75.7% / 76.1%, HARD 80.2% / 62.5% (rhythm / CALL).
+  HARD stays rhythm-leaning — structural at 140 BPM / ~90% CPU
+  accuracy; pushing further would make EASY call-dominated, so the
+  rebalance stops here. See `tests/gate-balance-rev29.mjs`.
 
 How to run (needs Node 18+ and Playwright Chromium):
 
@@ -309,7 +313,8 @@ code; the single recorded track is the CC0 menu song credited in
 - **Stale cleanup:** deleted 3 dead functions (`bpop`, `streakGet`,
   `dBubble` — verified 1 reference each, never called). No behaviour
   change.
-- **Balance measured, not changed** (fix-plan 2.4): see Tests above.
+- **Balance rebalanced** (fix-plan 2.4, rev29): CALL bonus +200 → +400
+  hype — see Tests above.
 - **HARD + sudden death still play the original pattern** — the fix-plan's
   peak-moment song variety (§2.5) is waiting on the owner's choice of 2
   songs.

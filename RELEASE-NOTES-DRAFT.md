@@ -199,9 +199,10 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   screen says so honestly under the QR: "NEEDS INTERNET ON YOUR PHONE"
   — the first scan still needs internet on the player's own phone. Three
   dead functions were deleted (`bpop`, `streakGet`, `dBubble`). Balance
-  was measured, not changed: 1,200 CPU-vs-CPU matches show rhythm
-  deciding 80.2% of matches vs 64.7% for the CALL — rhythm dominates,
-  most on HARD, nearly balanced on EASY. Verified 66/66 (gate) + 42/42
+  was rebalanced in rev29 (ilham approved 7 Dec): the CALL bonus went
+  +200 → +400 hype; a fresh 1,200 CPU-vs-CPU matches show rhythm
+  deciding 75.9% of matches vs 73.3% for the CALL (was 80.2% vs 64.7%),
+  disagreements 51.8% / 48.2% — verdict BALANCED. Verified 66/66 (gate) + 42/42
   (rev19 regression) + 7/7 (hint) + 38/38 (menu music) + 13/13 (service
   worker) in headless Chromium, 0 page errors, live files md5-verified.
 - **Honest note:** Junie's quota ran out during this release, so the

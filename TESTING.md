@@ -288,9 +288,11 @@ needs same-origin HTTP access.
   different query string via `ignoreSearch`, end-screen "NEEDS INTERNET ON
   YOUR PHONE" note visible in both layouts, screenshot-verified);
   listen comparison for the re-encode (RMS within ~5% per segment, no
-  clearly audible loss); balance simulation (`tests/gate-balance-rev27.mjs`:
-  1,200 CPU-vs-CPU matches, 4,962 rounds — rhythm side wins 80.2% of
-  matches vs 64.7% for more CALL wins; measured only, no numbers changed);
+  clearly audible loss); balance simulation after the rev29 rebalance
+  (`tests/gate-balance-rev29.mjs`: 1,200 CPU-vs-CPU matches, 5,024
+  rounds — rhythm side wins 75.9% of matches vs 73.3% for more CALL
+  wins, disagreements 51.8% / 48.2%, verdict BALANCED; CALL bonus
+  +200 → +400 hype);
   stale cleanup (3 dead functions deleted: `bpop`, `streakGet`, `dBubble`,
   each verified 1 reference before removal); the live files are
   md5-verified (index.html 3,894,124 bytes, sw.js rev28).
@@ -302,7 +304,7 @@ needs same-origin HTTP access.
 | Group | Cases | What is proven |
 |---|---|---|
 | Meta | 4 | Version meta is `9.3.0`; no seeded defaults (`SEEDS=[]` — the leaderboard starts empty and fills from real players); a real player's row is never tagged; the harness patches the served test page to the current version. |
-| RPS | 11 | `beats()`: RUSH > FAKE, FAKE > HOLD, HOLD > RUSH, the two losing pairs, same call = DRAW. `endCall()`: RUSH vs FAKE gives P1 the edge + 200 hype; same call gives no edge; only P1 locked gives P1 the edge; nobody locked gives no edge. |
+| RPS | 11 | `beats()`: RUSH > FAKE, FAKE > HOLD, HOLD > RUSH, the two losing pairs, same call = DRAW. `endCall()`: RUSH vs FAKE gives P1 the edge + 400 hype; same call gives no edge; only P1 locked gives P1 the edge; nobody locked gives no edge. |
 | Timing | 11 | Real `press()` in a live beat phase. No call edge: ±0/−45/+45 ms = PERFECT (+100 hype), +46/+90 ms = GOOD (+50), +91 ms = MISS with combo reset. With the call edge: +60 ms = PERFECT, +61/+120 ms = GOOD, +121 ms = MISS. MISS at combo 5 costs 40 hype and resets combo + perfectCombo. |
 | Sudden death | 3 | `startRound()` at 2-2 sets the beat length to 7500 ms (sudden death); at 2-1 and 1-1 it stays 10000 ms. Sudden death activates only at 2-2. |
 | KOTH | 8 | `hillResult()`: defending champion stays with streak +1; challenger win makes a new champion with streak 1; the match is cleared. `hillPrepare()`/`hillConfirm()`: with a sitting champion the queue head becomes challenger and leaves the queue; with no champion the first two in the queue play and both leave it. |

@@ -164,12 +164,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   headline, matching the voice line; a 2-player loss still shows
   "GAME OVER". Against the CPU nothing changes.
 - **Bouncy match music** (rev26): the match soundtrack is now 5 new
-  bouncy chiptunes — Sunny Meadow, Honey Bounce,
-  Pollen Pop, Buzzing Fields, Sunflower Dance — on EASY and NORMAL, a
+  bouncy chiptunes — Practice Room, Warmup Rush,
+  Lobby Loop, Clutch Time, After Party — on EASY and NORMAL, a
   different one each round from a shuffled deck with no repeat until all
   5 are played. HARD and sudden death keep the original music1, the
   chiptune ilham chose as the model. The old 19 patterns are gone, the
-  SONG picker now offers AUTO + the 5 bee names + Original, and the menu
+  SONG picker now offers AUTO + the 5 new names + Original, and the menu
   track (Chip Tune Beat) stays. Verified 57/57 in headless Chromium,
   0 page errors, and the rev19 suite re-run 42/42.
 - **4 new chiptunes + theme-matched music + trumpet lead** (rev27): the
@@ -179,13 +179,31 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   maps to a vibe group (bright, bouncy, energetic, groovy, heroic, dark)
   and EASY/NORMAL roll the chiptunes of that theme's group, so the
   soundtrack fits what you see. HARD and sudden death still play the
-  original music1. The SONG picker now offers AUTO + 5 bee names +
+  original music1. The SONG picker now offers AUTO + 5 new names +
   Drive/Groove/Hero/Night + Original. The lead melody (trumpet) is
   clearer in the mix — same music1 lead sound, gain lifted modestly so
   it sits above the bass and drums without dominating. The rival-game
   name used for the bouncy patterns is gone from the game and the docs.
-  Verified 65/65 in headless Chromium, 0 page errors, and the rev19
+  Verified 66/66 in headless Chromium, 0 page errors, and the rev19
   suite re-run 42/42.
+- **First-time hint, renamed songs, smaller menu track, cached coach card**
+  (rev28): a new player sees one skippable hint screen before their first
+  match (auto-advances after 10 s, never shown again), and the attract
+  screen cycles short how-to captions so the game explains itself. The 5
+  bouncy songs got esports names — Practice Room, Warmup Rush, Lobby
+  Loop, Clutch Time, After Party — labels only, order and theme mapping
+  unchanged. The menu track was re-encoded mono 64 kbps → mono 32 kbps
+  (917,673 → 458,937 bytes) with no clearly audible loss; the whole file
+  shrank 4,504,884 → 3,894,124 bytes (-13.5%). The service worker now
+  caches `card.html` (a previously opened card loads offline) and the end
+  screen says so honestly under the QR: "NEEDS INTERNET ON YOUR PHONE"
+  — the first scan still needs internet on the player's own phone. Three
+  dead functions were deleted (`bpop`, `streakGet`, `dBubble`). Balance
+  was measured, not changed: 1,200 CPU-vs-CPU matches show rhythm
+  deciding 80.2% of matches vs 64.7% for the CALL — rhythm dominates,
+  most on HARD, nearly balanced on EASY. Verified 66/66 (gate) + 42/42
+  (rev19 regression) + 7/7 (hint) + 38/38 (menu music) + 13/13 (service
+  worker) in headless Chromium, 0 page errors, live files md5-verified.
 - **Honest note:** Junie's quota ran out during this release, so the
   last fourteen revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
@@ -202,13 +220,15 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   (2-player end-screen headline fix — 'You're the winner!' on a
   2-player win — plus bouncy match music — 5 new bouncy patterns for
   EASY/NORMAL, original music1 kept for HARD + sudden death, SONG picker
-  AUTO + 5 bee names + Original) and rev27 (4 new chiptune patterns —
+  AUTO + 5 new names + Original) and rev27 (4 new chiptune patterns —
   Drive, Groove, Hero, Night — theme-matched match music for all 25
-  themes, clearer trumpet lead, SONG picker AUTO + 5 bee names +
+  themes, clearer trumpet lead, SONG picker AUTO + 5 new names +
   Drive/Groove/Hero/Night + Original, rival-game name removed).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
-  onward, all implementation went through Junie.
+  through rev13, implementation went through Junie — after that Junie's
+  quota ran out, so rev14–rev28 were built directly (see the honest note
+  above).
 - **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
   69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
   end-to-end 18 checks + 6 loss-flow checks); rev17 re-verified (25/25
@@ -239,16 +259,16 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   fresh match);
   rev26 re-verified (57/57 checks: 2-player win headline "You're the
   winner!" on the end screen, 2-player loss headline GAME OVER, EASY/
-  NORMAL roll all 5 bee patterns with no repeat, HARD + sudden death
+  NORMAL roll all 5 bouncy patterns with no repeat, HARD + sudden death
   play the original music1, SONG picks override difficulty, menu track
   plays on attract);
-  rev27 re-verified (65/65 checks: 4 new chiptune patterns with exact
+  rev27 re-verified (66/66 checks: 4 new chiptune patterns with exact
   arrays and functions, MFN 10 patterns and SGL 11 entries, THEME_SONG
   maps all 25 themes to a vibe group, EASY/NORMAL roll only the current
   theme's group, HARD + sudden death play music1, SONG picks override
   difficulty, trumpet lead clearly audible but balanced in the offline
   render, no rival-game name in the game or the docs).
-  One file, about 4.5 MB.
+  One file, about 3.9 MB (rev28).
 
 ### Links
 

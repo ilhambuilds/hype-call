@@ -237,22 +237,22 @@ needs same-origin HTTP access.
   ALL PASS, 0 page errors** — `tests/probe-rev26.mjs`: static 26/26
   (headline ternary no longer cpu-gated, rev25 finalLine intact, 2P win
   line 12, headline drawn at the top of the end screen, GAME OVER occurs
-  exactly once; MFN [bee1..bee5,music], SGL AUTO + 5 bee + Original, no
+  exactly once; MFN [bee1..bee5,music], SGL AUTO + 5 bouncy names + Original, no
   music2-20 tokens or functions or old R arrays, music1 ROOT/MEL +
-  function byte-identical, all 5 bee arrays + functions, HARD/SD routing
+  function byte-identical, all 5 bee1..bee5 arrays + functions, HARD/SD routing
   to music1, bee-only deck, manual SONG pick wins, stale saved sg clamped
   to 6, MENU_TRACK + menuStart kept); the menu track plays on attract
   (mmOn=1, src=MENU_TRACK, not paused); MFN/SGL composition by function
-  identity; EASY rolls all 5 bee patterns with no repeat and reshuffles
-  after 5 (deck len 5, pos 1), NORMAL plays bee patterns only, HARD +
+  identity; EASY rolls all 5 bouncy patterns with no repeat and reshuffles
+  after 5 (deck len 5, pos 1), NORMAL plays bouncy patterns only, HARD +
   sudden death play music1 every round, SONG picks override difficulty
-  (POLLEN POP on HARD plays bee3, ORIGINAL on EASY plays music1, SUNNY
-  MEADOW on HARD plays bee1); 2P P1 win headline "You're the winner!"
+  (LOBBY LOOP on HARD plays bee3, ORIGINAL on EASY plays music1, PRACTICE
+  ROOM on HARD plays bee1); 2P P1 win headline "You're the winner!"
   with FOXY line 12, 2P P1 loss headline GAME OVER with FOXY 26/27, CPU
   P1 win headline "You're the winner!" with FOXY 12/25, CPU P1 loss
   headline GAME OVER with FOXY 28; rev19 regression re-run 42/42; the
   live file is md5-verified.
-- **rev27 (4 new chiptunes + theme-matched music + trumpet lead, 7 December 2026): 65/65 checks
+- **rev27 (4 new chiptunes + theme-matched music + trumpet lead, 7 December 2026): 66/66 checks
   ALL PASS, 0 page errors** — `tests/probe-rev27.mjs`: static 33/33
   (no rival-game name string in index.html, all 4 new functions + arrays
   exact, MFN 10 patterns with music1 last, SGL 11 entries, stale saved sg
@@ -274,6 +274,26 @@ needs same-origin HTTP access.
   music1); offline render confirms the trumpet lead is clearly audible
   but balanced (lead/rhythm RMS 0.24, lift 1.65x over the old .07 lead);
   rev19 regression re-run 42/42; the live file is md5-verified.
+- **rev28 (first-time hint + song renames + menu-track re-encode + SW card
+  cache + dead-code cleanup, 7 December 2026): 66/66 + 42/42 + 7/7 + 38/38
+  + 13/13 checks ALL PASS, 0 page errors** — release gate re-run
+  (`tests/probe-rev27.mjs` 66/66) and rev19 regression (`tests/probe-rev19.mjs`
+  42/42) after every change; hint screen (`tests/probe-2-2.mjs` 7/7:
+  hint shows before a new player's first match, tap skips into the match,
+  `hc_hint_seen` saved, second match skips the hint); menu music
+  (`tests/probe-rev21-menu-music.mjs` 38/38: MENU_TRACK now ~459 KB mono
+  32 kbps, plays on attract only after first-tap unlock, loops, stops in
+  matches, resumes on attract, plays offline); service worker
+  (`tests/probe-2-7.mjs` 13/13: `card.html` cached, served offline with a
+  different query string via `ignoreSearch`, end-screen "NEEDS INTERNET ON
+  YOUR PHONE" note visible in both layouts, screenshot-verified);
+  listen comparison for the re-encode (RMS within ~5% per segment, no
+  clearly audible loss); balance simulation (`tests/gate-balance-rev27.mjs`:
+  1,200 CPU-vs-CPU matches, 4,962 rounds — rhythm side wins 80.2% of
+  matches vs 64.7% for more CALL wins; measured only, no numbers changed);
+  stale cleanup (3 dead functions deleted: `bpop`, `streakGet`, `dBubble`,
+  each verified 1 reference before removal); the live files are
+  md5-verified (index.html 3,894,124 bytes, sw.js rev28).
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

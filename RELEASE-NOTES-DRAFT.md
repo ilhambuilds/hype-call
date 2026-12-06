@@ -133,15 +133,29 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   silent. Verified 37/37 in headless Chromium, 0 page errors, and the
   rev19 suite re-run 41/42 (the one miss is the old synth-kick check,
   obsolete now the music is a recorded track).
+- **Twenty chiptunes that feel familiar, and a different one every round** (rev24): the five
+  recorded tracks and the tick+kick beat are gone — the match music is now 20 synthesized
+  chiptune patterns on the music1 model, and the melodies are transcribed from the tracks
+  players already know: the four rev22 chiptunes (Chiptune Gameboy Loop, Long Chiptune Game
+  Loop, Level Select, Boss Room) and ilham's five uploads (Retro Dreamscape, Nostalgic Pixel
+  Journey, Retro Heartbeat, Pixelated Groove, Nostalgic Beats). A shuffled deck picks a
+  different pattern each round with no repeat in a match, so a match never sounds the same
+  twice, and the pause-menu SONG picker lets you choose one pattern (or AUTO). The menu
+  track (Chip Tune Beat) stays, and still plays during the demo. All code, no audio files —
+  the single file shrinks from about 11.4 MB to about 4.5 MB and still plays fully offline.
+  Verified 33/33 in headless Chromium, 0 page errors, and the rev19 suite re-run 42/42 (the
+  old synth-kick check passes again now the chiptune kick is back).
 - **Honest note:** Junie's quota ran out during this release, so the
-  last ten revisions were built directly, without Junie — rev14 (9
+  last eleven revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
   line, per-difficulty BPM, rematch rolling cycle), rev20 (service
   worker update delivery), rev21 (Chip Tune Beat menu music), rev22
-  (per-difficulty match music tracks) and rev23 (five rotating match
-  tracks, tick+kick beat anchor, mix fix, demo sound).
+  (per-difficulty match music tracks), rev23 (five rotating match
+  tracks, tick+kick beat anchor, mix fix, demo sound) and rev24 (20
+  transcribed chiptune patterns — melodies from the rev22 + rev23
+  tracks — per-round deck, SONG picker).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -164,8 +178,11 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   tracks rotate one per match in order, track stays fixed within a match,
   beat tick+kick plays on every beat at full gain while the match track
   is turned down, menu track plays during the demo, no audio fetches,
-  plays offline).
-  One file, about 11.4 MB.
+  plays offline); rev24 re-verified (33/33 checks: 20 transcribed chiptune
+  patterns on the music1 model, a different pattern each round with no
+  repeat in a match, SONG picker cycles and persists, menu track plays on
+  attract and during the demo, no audio fetches, plays offline).
+  One file, about 4.5 MB.
 
 ### Links
 

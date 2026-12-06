@@ -194,6 +194,25 @@ needs same-origin HTTP access.
   manifest requested); rev19 regression re-run 41/42 — the one miss is
   the old synth-kick check (obsolete, same as rev22); the live file is
   md5-verified.
+- **rev24 (20 transcribed chiptune patterns + per-round deck + SONG picker, 7 December 2026): 33/33 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev24-chiptune.mjs`: static
+  15/15 (20 music functions, MFN 20, SGL 21, zero ROT_TRACKS / BEAT_TICK /
+  beatBuf / beatGain / matchTrack / hc_track_rot refs, MENU_TRACK +
+  menuAudio kept, menuStart guard allows attract/how, startDemo calls
+  menuStart, chiptune scheduled in startBeat (beats 0-9 + 10-19), silent
+  twist = no music, song deck built from MFN + shuffled, sg preference
+  forces one pattern, SONG button in pause menu, rev19 BPM array +
+  REMATCH_CYCLE + 9s guard intact, FOXY intact, file ~4.5 MB vs rev23
+  11.4 MB); the menu track plays on attract (time advances), PLAYS during
+  the demo, and keeps playing after the demo ends; a real match plays 3
+  rounds with all-different patterns (sn 14, 7, 10 — RETRO HEART, SELECT
+  FIRE, RETRO DREAM) and the chiptune schedules oscillators in the beat
+  phase (54 -> 103 in round 1); the SONG button cycles sg 0->1->2->3 with
+  matching SGL names (NEON RUSH, GAMEBOY LOOP, GAMEBOY ARP) and persists
+  to localStorage; FOXY line 28 still plays on the end screen; no audio
+  fetches (only index.html / sw.js / manifest requested); rev19 regression
+  re-run 42/42 — the old synth-kick check passes again now the chiptune
+  kick is back; the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

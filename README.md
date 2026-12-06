@@ -143,11 +143,15 @@ seeded defaults.
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  Match music (rev22) is a real track per difficulty: Gameboy loop (EASY
-  100 BPM), Long Chiptune (NORMAL 120), Level Select (HARD 140), Boss
-  Room (sudden death 160) — all free/CC0, embedded, looping, pausing on
-  silent rounds. File size about 6.9 MB. Junie ran out of quota during
-  this release, so the last nine revisions were built directly (see Tools used).
+  Match music (rev23) is five real tracks that rotate one per match
+  (Retro Dreamscape, Nostalgic Pixel Journey, Retro Heartbeat, Pixelated
+  Groove, Nostalgic Beats — all free, embedded, looping, pausing on
+  silent rounds), replacing the rev22 per-difficulty tracks; a loud
+  tick+kick beat sound plays on every beat so the rhythm leads the music
+  (match track volume lowered), and the menu track now also plays during
+  the demo so it is never silent. File size about 11.4 MB. Junie ran out
+  of quota during this release, so the last ten revisions were built
+  directly (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
   tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
@@ -202,7 +206,7 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last nine
+  Honest note: Junie's quota ran out on 5 December 2026, so the last ten
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
@@ -211,7 +215,8 @@ seeded defaults.
   network-first so new deploys reach cached phones immediately; rev21:
   Chip Tune Beat menu music (CC0) on attract; rev22: per-difficulty match
   music tracks (CC0 / SheetSound free) replacing the synthesized match
-  music) were built directly, without Junie. The Junie evidence
+  music; rev23: five rotating match tracks, tick+kick beat anchor, mix
+  fix, demo sound) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -348,7 +353,25 @@ above). Numbers below are measured, not claimed:
   the old synth-kick check, obsolete now the music is a recorded track);
   FOXY line 28 still plays on the end screen; with the server down the
   game still loads from the cache and the tracks play offline (no audio
-  fetches); the live file is md5-verified.
+  fetches); the live file is md5-verified. rev23 (five rotating match
+  tracks + tick+kick beat + demo sound, same day): 37/37 checks ALL PASS,
+  0 page errors — five real tracks (Retro Dreamscape ~150 BPM 2:00,
+  Nostalgic Pixel Journey ~108 BPM 1:44, Retro Heartbeat ~170 BPM 2:00,
+  Pixelated Groove ~143 BPM 2:00, Nostalgic Beats ~123 BPM 2:00; all
+  free, mono 64 kbps, embedded as base64 data URIs) rotate one per match
+  in order (verified over 6 matches: rot0,rot1,rot2,rot3,rot4,rot0,
+  persistent across reloads), the track stays fixed within a match, the
+  old rev22 per-difficulty tracks are gone and the menu track is kept; a
+  loud tick+kick beat sound (decoded once into an AudioBuffer, gain 1.0)
+  plays on every beat (20 ticks per NORMAL round, 40 over two rounds)
+  while the match track volume is lowered to 0.35x so the beat leads and
+  is not drowned out; the menu track now also plays during the demo (was
+  silent) and keeps playing on return to attract; the beat grid still
+  follows difficulty BPM + twist (verified by the rev19 regression re-run
+  41/42 — the one miss is the old synth-kick check, obsolete now the
+  music is a recorded track); FOXY line 28 still plays on the end screen;
+  with the server down the game still loads from the cache and the tracks
+  play offline (no audio fetches); the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

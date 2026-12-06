@@ -118,14 +118,30 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   change the track tempo (fixed-tempo tracks). Verified 35/35 in headless
   Chromium, 0 page errors, and the rev19 suite re-run 41/42 (the one miss
   is the old synth-kick check, obsolete now the music is a recorded track).
+- **Five tracks that take turns, and a beat you can actually follow** (rev23): the four
+  per-difficulty tracks are replaced by five real tracks that rotate one
+  per match — Retro Dreamscape (~150 BPM, 2:00), Nostalgic Pixel Journey
+  (~108 BPM, 1:44), Retro Heartbeat (~170 BPM, 2:00), Pixelated Groove
+  (~143 BPM, 2:00), Nostalgic Beats (~123 BPM, 2:00). All five are free
+  and live inside the single file, so they play offline, and the rotation
+  is remembered across reloads, so the next match always plays the next
+  track. The beat grid still follows difficulty BPM + twist, so the notes
+  stay on time. The beat itself is now a loud tick+kick that plays on
+  every beat (20 ticks per NORMAL round), while the match track is turned
+  down to 0.35x — so the rhythm leads the music instead of being drowned
+  by it. The menu track now also plays during the demo, which used to be
+  silent. Verified 37/37 in headless Chromium, 0 page errors, and the
+  rev19 suite re-run 41/42 (the one miss is the old synth-kick check,
+  obsolete now the music is a recorded track).
 - **Honest note:** Junie's quota ran out during this release, so the
-  last nine revisions were built directly, without Junie — rev14 (9
+  last ten revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
   line, per-difficulty BPM, rematch rolling cycle), rev20 (service
-  worker update delivery), rev21 (Chip Tune Beat menu music) and rev22
-  (per-difficulty match music tracks).
+  worker update delivery), rev21 (Chip Tune Beat menu music), rev22
+  (per-difficulty match music tracks) and rev23 (five rotating match
+  tracks, tick+kick beat anchor, mix fix, demo sound).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -144,8 +160,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   rev22 re-verified (35/35 checks: one track per difficulty at the
   difficulty BPM, loops, switches to Boss Room at sudden death, pauses on
   silent rounds, stops at match end, menu track resumes on attract, no
-  audio fetches, plays offline).
-  One file, about 6.9 MB.
+  audio fetches, plays offline); rev23 re-verified (37/37 checks: five
+  tracks rotate one per match in order, track stays fixed within a match,
+  beat tick+kick plays on every beat at full gain while the match track
+  is turned down, menu track plays during the demo, no audio fetches,
+  plays offline).
+  One file, about 11.4 MB.
 
 ### Links
 

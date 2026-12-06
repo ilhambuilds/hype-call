@@ -172,6 +172,28 @@ needs same-origin HTTP access.
   removed synthesized kick drums, obsolete now the music is a recorded
   track), all BPM / note-grid / rematch-cycle / end-screen checks pass;
   the live file is md5-verified.
+- **rev23 (five rotating match tracks + tick+kick beat + demo sound, 6 December 2026): 37/37 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev23-rotation-beat-demo.mjs`: static
+  18/18 (ROT_TRACKS with 5 entries, BEAT_TICK present, old MATCH_EASY /
+  MATCH_NORMAL / MATCH_HARD / MATCH_SD consts gone, no MATCH_* refs left,
+  menu track kept, rotation globals + hc_track_rot persistence,
+  matchTrackStart uses rotation, beat decode in aud(), matchTrackVol
+  lowered to 0.3/0.35, beat tick scheduled in startBeat, beat fallback
+  tone, menuStart guard allows demo, startDemo calls menuStart, rev19 BPM
+  array + REMATCH_CYCLE + 9s guard intact, FOXY intact); beatBuf decoded
+  (AudioBuffer ready) and beatGain is 1.0; 6 matches cycle
+  rot0,rot1,rot2,rot3,rot4,rot0 in order and the track stays fixed within a
+  match (round 2 does not switch); tracks are full ~2 min songs
+  (119.9 s, one 104.5 s) that loop and play; match track volume is the
+  lowered 0.35*VOL; a real NORMAL match schedules ~20 beat ticks in one
+  round (0 -> 20) and 40 over two rounds, with the match track still
+  playing under the ticks; the menu track plays on attract, PLAYS during
+  the demo (was silent — time advances), and keeps playing after the demo
+  ends; the track stops at match end; FOXY line 28 still plays on the end
+  screen; no audio fetches (tracks are embedded, only index.html / sw.js /
+  manifest requested); rev19 regression re-run 41/42 — the one miss is
+  the old synth-kick check (obsolete, same as rev22); the live file is
+  md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

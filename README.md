@@ -152,9 +152,15 @@ seeded defaults.
   different pattern each round with no repeat in a match, and the
   pause-menu SONG picker chooses one pattern (or AUTO). The rev23
   recorded tracks and the tick+kick beat are gone; the menu track (Chip
-  Tune Beat) is kept and still plays during the demo. File size about
-  4.5 MB. Junie ran out of quota during this release, so the last eleven
-  revisions were built directly (see Tools used).
+  Tune Beat) is kept and still plays during the demo. rev25 (7 December
+  2026) fixes the 2-player end-screen FOXY line: a 2-player win now plays
+  line 12 'You're the winner!' exactly, and line 28 'Maybe you can try
+  again for the best' moves from the 2-player end screen to round 1 of
+  the rematch — a 2-player loss now plays rematch line 26 or 27 on the
+  end screen instead, while vs CPU keeps the old rematch cycle [28,26,27]
+  on the end screen. File size about 4.5 MB. Junie ran out of quota
+  during this release, so the last twelve revisions were built directly
+  (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
   tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
@@ -209,7 +215,7 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last eleven
+  Honest note: Junie's quota ran out on 5 December 2026, so the last twelve
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
@@ -220,8 +226,10 @@ seeded defaults.
   music tracks (CC0 / SheetSound free) replacing the synthesized match
   music; rev23: five rotating match tracks, tick+kick beat anchor, mix
   fix, demo sound; rev24: 20 transcribed chiptune patterns — melodies
-  from the rev22 + rev23 tracks — per-round deck, SONG picker) were built
-  directly, without Junie. The Junie evidence
+  from the rev22 + rev23 tracks — per-round deck, SONG picker; rev25:
+  2-player end-screen FOXY line fix — line 12 exactly on a 2-player win,
+  line 28 moves to round 1 of a 2-player rematch, CPU rematch cycle
+  unchanged) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -389,7 +397,17 @@ above). Numbers below are measured, not claimed:
   matching names and persists to localStorage, FOXY line 28 still plays
   on the end screen, no audio fetches (fully offline); the rev19
   regression re-run is 42/42 — the old synth-kick check passes again now
-  the chiptune kick is back; the live file is md5-verified.
+  the chiptune kick is back; the live file is md5-verified. rev25
+  (2-player end-screen FOXY line fix, 7 December 2026): 41/41 checks ALL PASS,
+  0 page errors — a 2-player win plays line 12 exactly on the end screen
+  (never line 28), pressing REMATCH plays line 28 at round 1 of the new
+  match instead of the 'open' line, a 2-player loss plays rematch line 26
+  or 27 on the end screen without consuming the rematch cycle, vs CPU
+  keeps the win rotation [12,25] and the end-screen rematch cycle
+  [28,26,27] (including line 28 on a CPU loss), a CPU rematch plays the
+  normal 'open' line at round 1 with no line 28, and a fresh match after
+  a 2-player end without REMATCH plays the 'open' line (no flag leak);
+  the rev19 regression re-run is 42/42; the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

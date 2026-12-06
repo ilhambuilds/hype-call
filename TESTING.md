@@ -213,6 +213,26 @@ needs same-origin HTTP access.
   fetches (only index.html / sw.js / manifest requested); rev19 regression
   re-run 42/42 — the old synth-kick check passes again now the chiptune
   kick is back; the live file is md5-verified.
+- **rev25 (2-player end-screen FOXY line fix, 7 December 2026): 41/41 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev25.mjs`: static 14/14
+  (finalLine no longer cpu-gated, 2P win plays line 12 exactly, CPU/KOTH
+  win rotation [12,25] kept, 2P loss end screen uses rematch2p [26,27],
+  CPU loss cycle [26,27,28] kept, REMATCH_CYCLE [28,26,27] intact,
+  rematchTaunt flags declared, endMatch arms the taunt on a plain 2P end,
+  rematch() moves the arm to the round-1 flag, endName() clears a stale
+  arm, enterCall round 1 plays 28 when the taunt is pending, line 12 +
+  line 28 text intact); end-screen cases — 2P P1 win plays line 12
+  exactly (never 28) with the taunt armed, 2P P1 loss plays line 26/27
+  (never 28, no win line, rematch cycle untouched) with the taunt armed,
+  CPU P1 win plays a win line (12/25, never 28), CPU P1 loss plays
+  rematch line 28 first in the cycle (no win line, no taunt armed);
+  rematch flow — after a 2P win and after a 2P loss, pressing REMATCH
+  plays line 28 at round 1 (crowd-pick line 9 first, then 28 at 'call',
+  no 'open' line, flag consumed), after a CPU loss REMATCH plays the
+  normal 'open' line at round 1 (no 28), and a fresh match started after
+  a 2P end without REMATCH plays the 'open' line at round 1 (no 28, no
+  flag leak); 2P win still celebrates (150 particles); rev19 regression
+  re-run 42/42; the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

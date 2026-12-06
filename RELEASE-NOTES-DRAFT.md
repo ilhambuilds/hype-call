@@ -145,17 +145,31 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   the single file shrinks from about 11.4 MB to about 4.5 MB and still plays fully offline.
   Verified 33/33 in headless Chromium, 0 page errors, and the rev19 suite re-run 42/42 (the
   old synth-kick check passes again now the chiptune kick is back).
+- **The 2-player winner finally hears the win line** (rev25): a 2-player
+  match used to end with FOXY saying "Maybe you can try again for the
+  best" even when you had just won 3-0 — the end-screen line only knew
+  about wins against the CPU. Now a 2-player win plays "You're the
+  winner!" on the end screen, and the "try again" line moves to where it
+  belongs: when the loser hits REMATCH, FOXY says it at the start of
+  round 1 as a challenge for the new match. A 2-player loss plays one of
+  the other rematch lines (26/27) on the end screen instead. Against the
+  CPU nothing changes — a loss still plays the rematch cycle [28,26,27]
+  on the end screen, and a win still plays the win rotation. Verified
+  41/41 in headless Chromium, 0 page errors, and the rev19 suite re-run
+  42/42.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last eleven revisions were built directly, without Junie — rev14 (9
+  last twelve revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
   line, per-difficulty BPM, rematch rolling cycle), rev20 (service
   worker update delivery), rev21 (Chip Tune Beat menu music), rev22
   (per-difficulty match music tracks), rev23 (five rotating match
-  tracks, tick+kick beat anchor, mix fix, demo sound) and rev24 (20
+  tracks, tick+kick beat anchor, mix fix, demo sound), rev24 (20
   transcribed chiptune patterns — melodies from the rev22 + rev23
-  tracks — per-round deck, SONG picker).
+  tracks — per-round deck, SONG picker) and rev25 (2-player end-screen
+  FOXY line fix — line 12 exactly on a 2-player win, line 28 moves to
+  round 1 of a 2-player rematch, CPU rematch cycle unchanged).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -181,7 +195,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   plays offline); rev24 re-verified (33/33 checks: 20 transcribed chiptune
   patterns on the music1 model, a different pattern each round with no
   repeat in a match, SONG picker cycles and persists, menu track plays on
-  attract and during the demo, no audio fetches, plays offline).
+  attract and during the demo, no audio fetches, plays offline);
+  rev25 re-verified (41/41 checks: 2-player win plays line 12 exactly
+  on the end screen, REMATCH plays line 28 at round 1, 2-player loss
+  plays rematch line 26/27 on the end screen, vs CPU keeps the win
+  rotation and the end-screen rematch cycle, no line 28 leaks into a
+  fresh match).
   One file, about 4.5 MB.
 
 ### Links

@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v9.3.0** — one self-contained HTML file, about 3.2 MB, no install, no internet needed once loaded.
+Current version: **v9.3.0** — one self-contained HTML file, about 3.3 MB, no install, no internet needed once loaded.
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
@@ -108,11 +108,12 @@ seeded defaults.
 - **FOXY challenge**: at the start of round 2, FOXY issues one random
   challenge (5 perfects in a row, 10 notes with no miss, or 2 call wins
   in a row) for bonus hype (+50 / +100). Text bubble only, no new voice.
-- **FOXY speaks 27 lines** (3 pitch variants each, 12 fps lip-sync):
+- **FOXY speaks 28 lines** (3 pitch variants each, 12 fps lip-sync):
   opening, round win/loss, sudden death, champion, burst, match win, and
   the loss rematch dare — line 3 ('Play it now — if you dare') was retired
-  in v9.3.0 and replaced by two alternating lines ('Ready? Let's see what
-  you've got!' / 'Hit play and show me your moves!').
+  in v9.3.0 and replaced by three alternating lines ('Ready? Let's see what
+  you've got!' / 'Hit play and show me your moves!' / 'Maybe you can try
+  again for the best!', the last added in rev16).
 - **Colorblind mode**: a settings toggle (or `?cb=1`) swaps the palette
   (cyan #00E5FF → blue #0072B2, magenta #FF2E9A → amber #E69F00) and adds
   shapes to the CALL buttons (▲ ■ ◆) and lane patterns.
@@ -135,13 +136,14 @@ seeded defaults.
 - **v9.3.0**: Surprises in every match. Attract mode (auto-demo after 9 s
   idle, ~24 s cycle), King of the Hill hardening (queue up to 8, champion
   deletable, NEXT CHALLENGER countdown), 13 new FOXY lines (13–25) plus
-  line 3 retired and replaced by lines 26–27, colorblind mode, offline
+  line 3 retired and replaced by lines 26–28 (line 28 added in rev16),
+  colorblind mode, offline
   service worker + manifest, and three per-match surprises: a wild card
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  File size about 3.2 MB. Junie ran out of quota during this release, so
-  the last two revisions were built directly (see Tools used).
+  File size about 3.3 MB. Junie ran out of quota during this release, so
+  the last three revisions were built directly (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
   tetap +200 hype + window 33% lebih lebar), yang kalah dapat pola note
@@ -193,11 +195,13 @@ seeded defaults.
   detector, backing-store cap, portrait layout fixes), and the v8.9
   bugfixes (Cloud9 logo no longer covers titles, calibration optional,
   How-to as 3 icons), the v9.0 attract mode, King of the Hill hardening
-  and FOXY lines 13–25, and the v9.3.0 line-3 replacement. Run under the
+  and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
+  and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last two
+  Honest note: Junie's quota ran out on 5 December 2026, so the last three
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
-  FOXY challenge) were built directly, without Junie. The Junie evidence
+  FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment) were
+  built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -264,7 +268,10 @@ above). Numbers below are measured, not claimed:
   69/69 probe, 0 page errors; all 5 wild-card effects, the mystery
   hide/reveal, and all 3 FOXY-challenge completions measured live; the
   live site serves the verified file (md5-matched). No seeded leaderboard
-  defaults remain — the board starts empty.
+  defaults remain — the board starts empty. rev16 (FOXY line 28, same day):
+  syntax 5/5, logic 41/41, end-to-end 18 checks + 6 loss-flow checks ALL
+  PASS, 0 page errors; FOX_LINES/FOX_DURATIONS 28/28, 83 audio blobs;
+  the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

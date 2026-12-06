@@ -40,6 +40,11 @@ needs same-origin HTTP access.
 - **End-to-end: 52/52 PASS plus an independent 69/69 probe, 0 page errors**
   — all 5 wild-card effects, the mystery hide/reveal, and all 3 FOXY
   challenge completions measured live in headless Chromium.
+- **rev16 (FOXY line 28, 6 December 2026): syntax 5/5, logic 41/41,
+  end-to-end 18 checks + 6 loss-flow checks ALL PASS, 0 page errors** —
+  FOX_LINES/FOX_DURATIONS 28/28, 83 audio blobs (81 FOXY variants + WIN +
+  LOSE), line 28 wired into the rematch rotation (`[26,27,28]`) at all 3
+  call sites; the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

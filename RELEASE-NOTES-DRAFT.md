@@ -30,19 +30,24 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
 - **King of the Hill, hardened:** a queue of up to 8 challengers, a
   3-second NEXT CHALLENGER countdown, champion streaks, and a removable
   champion for booth resets.
-- **FOXY speaks 27 lines** (3 pitch variants each, 12 fps lip-sync).
-  Line 3 ('Play it now — if you dare') was retired and replaced by two
-  alternating dare lines.
+- **FOXY speaks 28 lines** (3 pitch variants each, 12 fps lip-sync).
+  Line 3 ('Play it now — if you dare') was retired and replaced by three
+  alternating dare lines — the newest (line 28, 'Maybe you can try again
+  for the best', added in rev16) plays at the loss / game-over moment.
 - **Colorblind mode** (palette swap + shapes on the CALL buttons) and
   **offline play** (service worker + manifest; the single file makes
   zero network requests while playing).
 - **Coach card:** the end-screen QR now leads to a card in the pixel
   font (Press Start 2P) with PRINT and DOWNLOAD PNG buttons.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last two revisions were built directly, without Junie. The Junie
-  evidence for v7.4–rev13 is preserved in `.junie/`.
+  last three revisions were built directly, without Junie — rev14 (9
+  review fixes), rev15 (the surprises above) and rev16 (FOXY line 28).
+  The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
+  prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
+  onward, all implementation went through Junie.
 - **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
-  69/69 probe, 0 page errors. One file, about 3.2 MB.
+  69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
+  end-to-end 18 checks + 6 loss-flow checks). One file, about 3.3 MB.
 
 ### Links
 

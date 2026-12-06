@@ -130,9 +130,26 @@
 *The story did not end at v8.6. The game kept growing: attract mode, King
 of the Hill hardening, 13 new FOXY lines, a colorblind mode, an offline
 service worker — and then Junie's quota ran out on 5 December, mid-release.
-The last two revisions were built directly, without Junie: rev14 (9 fixes
-from an independent code review) and rev15 (a wild card, a mystery round
-and a FOXY challenge in every match). The old line 3 was retired and
-replaced by two new dare lines. v9.3.0 went live on 6 December, verified
+The last three revisions were built directly, without Junie: rev14 (9 fixes
+from an independent code review), rev15 (a wild card, a mystery round
+and a FOXY challenge in every match) and rev16 (one more FOXY line —
+see below). The old line 3 was retired and
+replaced by three new dare lines. v9.3.0 went live on 6 December, verified
 in a real browser like every version before it — and the Junie evidence
 for v7.4–rev13 is still in `.junie/`, untouched.*
+
+*One honest correction to this story: early prototypes (v1–v7.3) were
+built with Claude's assistance; from v7.4 onward, all implementation
+went through Junie. Junie built every major feature in this comic —
+the crowds, the audio system, attract mode, King of the Hill, FOXY —
+and the evidence for it is in `.junie/`. Claude's role after v7.4 was
+reviews only, never code edits.*
+
+*Then came rev16, the same day: one more FOXY line — "Maybe you can
+try again for the best" (line 28), spoken at the loss / game-over
+moment as a rematch dare, joining lines 26–27 in the rematch rotation.
+It was built directly, like rev14 and rev15, because Junie's quota
+was still out — and verified the same way in a real browser (syntax
+5/5, logic 41/41, end-to-end 18 checks + 6 loss-flow checks, 0 page
+errors). v9.3.0 now has 28 FOXY lines (83 voice clips) in one
+3,278,431-byte file, live and md5-verified.*

@@ -250,7 +250,7 @@ const CARDS=[["Their star player is gassed after overtime.",0],["Their shot-call
 let W,H,u,sc,PH,HY,LT,AC,MG,NB,sn=0,PZ=0,pt=0,vi=0,sg=0;try{vi=+localStorage.getItem('hc_vi')||0;sg=Math.min(+localStorage.getItem('hc_sg')||0,10)}catch(e){}
 const lowDebug=new URLSearchParams(location.search).get('low'),lowOverride=lowDebug==='1'?1:lowDebug==='0'?0:null;
 let LOW=lowOverride??0;{const D=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');Object.defineProperty(g,'shadowBlur',{get(){return D.get.call(g)},set(v){D.set.call(g,LOW?0:v*.6)}})}
-const VOL=[1,.5,.25,0],SGL=['AUTO','SUNNY MEADOW','HONEY BOUNCE','POLLEN POP','BUZZING FIELDS','SUNFLOWER DANCE','DRIVE','GROOVE','HERO','NIGHT','ORIGINAL'];
+const VOL=[1,.5,.25,0],SGL=['AUTO','PRACTICE ROOM','WARMUP RUSH','LOBBY LOOP','CLUTCH TIME','AFTER PARTY','DRIVE','GROOVE','HERO','NIGHT','ORIGINAL'];
 let S='attract',st=0,off=0,calDone=false,calT=0,calD=[],round=0,cpu=false,T0=0,cw=-1,why='',ce=5000,lastN=-1,sil=[0,0],winR=0,drawR=false,sdSaid=false,champ=0,cpuAt=0,card=null,endList=[],bl=[],bn='',BD=10000;
 let df=1;try{const v=localStorage.getItem('hc_df');if(v!==null){const d=+v;if(d>=0&&d<=2)df=d}}catch(e){}
 let wins=[0,0],hp=[0,0],pk=[-1,-1],cb=[0,0],rp=[0,0],tot=[0,0],hit=[0,0],bh=[0,0],used=[],plan=[],planD=[],notes=[[],[]],pops=[],fl=[0,0],conf=[],ra=[[],[]],bc=[0,0],rh=[0,0],rt=[0,0];
@@ -386,27 +386,27 @@ function sfx(k,p,pf){if(!AC||demo)return;const t=AC.currentTime+.005;
  if(k==9){const mk=(dt,dur,fq,pk)=>{const b=AC.createBufferSource();b.buffer=NB;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;f.Q.value=.7;const gn=AC.createGain();gn.gain.setValueAtTime(.0001,t+dt);gn.gain.linearRampToValueAtTime(pk,t+dt+.18);gn.gain.exponentialRampToValueAtTime(.0001,t+dt+dur);b.connect(f);f.connect(gn);gn.connect(MG);b.start(t+dt);b.stop(t+dt+dur+.05)};mk(0,1.1,900,.20);mk(.12,.9,1400,.12);mk(.25,1.3,600,.14)}
  if(k==10){[60,64,67,72,76,79,84].forEach((m,i)=>{tone(t+i*.09,mf(m+12),.3,'square',.10,3200);tone(t+i*.09,mf(m),.3,'sawtooth',.08,1200)});[60,64,67,72].forEach(m=>tone(t+.75,mf(m+12),.9,'sawtooth',.07,2500))}
  if(k==11){[84,88,91,96].forEach((m,i)=>tone(t+i*.05,mf(m),.16,'sine',.12))}}
-// rev26: bouncy — Sunny Meadow (C major)
+// rev26: bouncy — PRACTICE ROOM (C major)
 const RB1=[36,41,43,41,36],MB1=[72,76,79,76,74,76,72,74,72,76,79,81,79,76,74,76];
 function bee1(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
  tone(t,mf(MB1[b%16]),.4,'square',.12,2400);
  for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB1[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev26: bouncy — Honey Bounce (G major)
+// rev26: bouncy — WARMUP RUSH (G major)
 const RB2=[31,36,38,36,31],MB2=[71,74,79,74,76,74,71,74,71,74,79,81,79,76,74,71];
 function bee2(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
  tone(t,mf(MB2[b%16]),.4,'square',.12,2400);
  for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB2[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev26: bouncy — Pollen Pop (F major)
+// rev26: bouncy — LOBBY LOOP (F major)
 const RB3=[29,36,31,34,29],MB3=[69,72,77,72,74,72,69,70,69,72,77,79,77,74,72,74];
 function bee3(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
  tone(t,mf(MB3[b%16]),.4,'square',.12,2400);
  for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB3[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev26: bouncy — Buzzing Fields (D major)
+// rev26: bouncy — CLUTCH TIME (D major)
 const RB4=[26,31,33,31,26],MB4=[74,78,81,78,76,78,74,76,74,78,81,83,81,78,76,74];
 function bee4(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
  tone(t,mf(MB4[b%16]),.4,'square',.12,2400);
  for(let h=0;h<(LOW?1:2);h++)tone(t+h*bt/2,mf(RB4[b>>2]+[0,12,0,7][(b*2+h)%4]),.22,'sawtooth',.28,500)}}
-// rev26: bouncy — Sunflower Dance (A major)
+// rev26: bouncy — AFTER PARTY (A major)
 const RB5=[33,38,40,38,33],MB5=[69,73,76,73,74,76,73,74,69,73,76,81,80,76,74,76];
 function bee5(t0,a=0,z=20,bt=.5){for(let b=a;b<z;b++){const t=t0+b*bt;kick(t);if(b%2)snare(t);hat(t+bt/2);if(b%4==3){hat(t+bt/4);hat(t+bt*.75)}
  tone(t,mf(MB5[b%16]),.4,'square',.12,2400);

@@ -131,6 +131,26 @@ needs same-origin HTTP access.
   untouched (BPM, rolling cycle, rev17 celebrate guard, rev18 silent
   guard all still present in the served file); the live sw.js is
   md5-verified and index.html is still the rev19 md5.
+- **rev21 (Chip Tune Beat menu/attract music, 6 December 2026): 38/38 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev21-menu-music.mjs`: static 15/15
+  (MENU_TRACK data URI present, decodes to ~918 KB mono 64 kbps MP3,
+  menuAudio loop+preload, menuTrackVol defined, menuStart plays MENU_TRACK
+  with no synth interval, attract/how-only guard with no demo, menuStop
+  pauses menuAudio, old synth interval gone, setVol updates menuAudio, BPM
+  [100,120,140] intact, REMATCH_CYCLE [28,26,27] intact, foxSay +
+  startBeat + music1–10 intact, go() still toggles menuStart/menuStop);
+  no autoplay on load (mmOn=0, menuAudio paused, interacted=0, no src yet);
+  first tap unlocks audio and the menu track plays (mmOn=1, currentTime
+  advancing ~2 s in 2 s, volume 0.55) and loops (jumped to 113.5 s of the
+  114.63 s track, wrapped past the end and kept playing); FOXY line 2
+  speaks in attract while the menu track keeps playing underneath, and
+  the track is still playing after the line finishes; tap to play goes to
+  the name screen and the menu track stops; an EASY CPU match reaches
+  beat with BD=12000 (100 BPM), match music running, menu track off;
+  after the match ends and the game returns to attract, the menu track
+  resumes; with the server down the game loads from the SW cache and the
+  menu track plays offline; rev19 regression re-run 42/42 ALL PASS, 0
+  page errors; the live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

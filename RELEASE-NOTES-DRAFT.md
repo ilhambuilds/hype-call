@@ -91,13 +91,24 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   the new worker installed, purged the old cache, and the fresh build
   served after one reload; with the server down, the game still loaded
   from cache. The coach card (card.html) is still never cached.
+- **Menu music before you play** (rev21): the attract/menu screen now has
+  its own track — Chip Tune Beat, a CC0 chiptune beat (1:55, 117 BPM),
+  free with no attribution — so the menu feels as hyped as the match.
+  It only starts after your first tap (browsers forbid sounding audio
+  before a gesture), loops while you browse the menu, stops the moment a
+  match starts, and comes back when you return to the menu afterwards.
+  It plays underneath FOXY's menu dubbing without cutting her off, and
+  it still plays offline (it lives inside the single file). The match
+  music is untouched — still the synth chiptune that follows the
+  difficulty BPM. Verified 38/38 in headless Chromium, 0 page errors,
+  and the rev19 suite re-run 42/42.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last seven revisions were built directly, without Junie — rev14 (9
+  last eight revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
-  line, per-difficulty BPM, rematch rolling cycle) and rev20 (service
-  worker update delivery).
+  line, per-difficulty BPM, rematch rolling cycle), rev20 (service
+  worker update delivery) and rev21 (Chip Tune Beat menu music).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -110,7 +121,10 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   the leaderboard, EASY 100 / NORMAL 120 / HARD 140 BPM, rematch cycle
   28,26,27); rev20 re-verified (24/24 checks: stale build served, new
   worker installed and purged the old cache, fresh build served after one
-  reload, game still loads with the server down). One file, about 3.3 MB.
+  reload, game still loads with the server down); rev21 re-verified (38/38
+  checks: menu track plays after first tap, loops, stops on match start,
+  resumes on attract, runs under FOXY's menu dubbing, plays offline).
+  One file, about 4.5 MB.
 
 ### Links
 

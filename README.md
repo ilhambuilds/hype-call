@@ -12,7 +12,7 @@ Event Mini Game**.
 
 Play it here: https://ilhambuilds.github.io/hype-call/
 
-Current version: **v9.3.0** — one self-contained HTML file, about 3.3 MB, no install, no internet needed once loaded.
+Current version: **v9.3.0** — one self-contained HTML file, about 4.5 MB, no install, no internet needed once loaded.
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
@@ -143,7 +143,7 @@ seeded defaults.
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  File size about 3.3 MB. Junie ran out of quota during this release, so
+  File size about 4.5 MB. Junie ran out of quota during this release, so
   the last three revisions were built directly (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
@@ -199,13 +199,14 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last seven
+  Honest note: Junie's quota ran out on 5 December 2026, so the last eight
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
   + no consecutive silent rounds; rev19: end screen waits for FOXY's line,
   per-difficulty BPM, rematch rolling cycle; rev20: service worker
-  network-first so new deploys reach cached phones immediately) were built directly, without Junie. The Junie evidence
+  network-first so new deploys reach cached phones immediately; rev21:
+  Chip Tune Beat menu music (CC0) on attract) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -318,7 +319,16 @@ above). Numbers below are measured, not claimed:
   landed on a plain reload with no SW change; with the server down the
   game still loaded from the cache and reached attract; card.html is in
   no SW cache and still fetches from the network; rev19 game code
-  untouched, the live sw.js is md5-verified.
+  untouched, the live sw.js is md5-verified. rev21 (Chip Tune Beat menu
+  music, same day): 38/38 checks ALL PASS, 0 page errors — the CC0 track
+  (1:55, 117 BPM, mono 64 kbps, embedded as a base64 data URI) plays on
+  attract/how only after the first-tap audio unlock (no autoplay on load),
+  loops (wrapped past the end and kept playing), stops when a match starts
+  and resumes on return to attract, and runs alongside FOXY's attract
+  dubbing without cutting it; match music (EASY 100 / NORMAL 120 / HARD
+  140 BPM) and FOXY dubbing untouched, rev19 regression re-run 42/42;
+  with the server down the game still loads from the cache and the menu
+  track plays offline; the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

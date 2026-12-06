@@ -157,8 +157,23 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   on the end screen, and a win still plays the win rotation. Verified
   41/41 in headless Chromium, 0 page errors, and the rev19 suite re-run
   42/42.
+- **The 2-player winner finally sees the win headline** (rev26): FOXY
+  already said "You're the winner!" after rev25, but the big headline at
+  the top of the end screen still read "GAME OVER" when you beat a
+  friend. Now a 2-player win shows **"You're the winner!"** as the
+  headline, matching the voice line; a 2-player loss still shows
+  "GAME OVER". Against the CPU nothing changes.
+- **Bee Swarm match music** (rev26): the match soundtrack is now 5 new
+  bouncy chiptunes in the Bee Swarm style — Sunny Meadow, Honey Bounce,
+  Pollen Pop, Buzzing Fields, Sunflower Dance — on EASY and NORMAL, a
+  different one each round from a shuffled deck with no repeat until all
+  5 are played. HARD and sudden death keep the original music1, the
+  chiptune ilham chose as the model. The old 19 patterns are gone, the
+  SONG picker now offers AUTO + the 5 bee names + Original, and the menu
+  track (Chip Tune Beat) stays. Verified 57/57 in headless Chromium,
+  0 page errors, and the rev19 suite re-run 42/42.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last twelve revisions were built directly, without Junie — rev14 (9
+  last thirteen revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
   (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
   consecutive silent rounds), rev19 (end screen waits for FOXY's
@@ -167,9 +182,13 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   (per-difficulty match music tracks), rev23 (five rotating match
   tracks, tick+kick beat anchor, mix fix, demo sound), rev24 (20
   transcribed chiptune patterns — melodies from the rev22 + rev23
-  tracks — per-round deck, SONG picker) and rev25 (2-player end-screen
+  tracks — per-round deck, SONG picker), rev25 (2-player end-screen
   FOXY line fix — line 12 exactly on a 2-player win, line 28 moves to
-  round 1 of a 2-player rematch, CPU rematch cycle unchanged).
+  round 1 of a 2-player rematch, CPU rematch cycle unchanged) and rev26
+  (2-player end-screen headline fix — 'You're the winner!' on a
+  2-player win — plus Bee Swarm match music — 5 new bouncy patterns for
+  EASY/NORMAL, original music1 kept for HARD + sudden death, SONG picker
+  AUTO + 5 bee names + Original).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -200,7 +219,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   on the end screen, REMATCH plays line 28 at round 1, 2-player loss
   plays rematch line 26/27 on the end screen, vs CPU keeps the win
   rotation and the end-screen rematch cycle, no line 28 leaks into a
-  fresh match).
+  fresh match);
+  rev26 re-verified (57/57 checks: 2-player win headline "You're the
+  winner!" on the end screen, 2-player loss headline GAME OVER, EASY/
+  NORMAL roll all 5 bee patterns with no repeat, HARD + sudden death
+  play the original music1, SONG picks override difficulty, menu track
+  plays on attract).
   One file, about 4.5 MB.
 
 ### Links

@@ -143,23 +143,26 @@ seeded defaults.
   (5 cards), a mystery round (twist hidden as `???`), and a FOXY challenge
   in round 2. The crowd mic is gone — hype now comes from gameplay only.
   The coach card got the pixel font and PRINT + DOWNLOAD PNG buttons.
-  Match music (rev24) is 20 synthesized chiptune patterns on the music1
-  model — the melodies are transcribed from the rev22 tracks (Chiptune
-  Gameboy Loop, Long Chiptune Game Loop, Level Select, Boss Room) and
-  ilham's five uploads (Retro Dreamscape, Nostalgic Pixel Journey, Retro
-  Heartbeat, Pixelated Groove, Nostalgic Beats), so the tunes feel
-  familiar but are code, not recordings; a shuffled deck picks a
-  different pattern each round with no repeat in a match, and the
-  pause-menu SONG picker chooses one pattern (or AUTO). The rev23
-  recorded tracks and the tick+kick beat are gone; the menu track (Chip
+  Match music (rev26) is 6 synthesized chiptune patterns on the music1
+  model — the original music1 (kept for HARD + sudden death) and 5 new
+  Bee Swarm-style patterns (Sunny Meadow, Honey Bounce, Pollen Pop,
+  Buzzing Fields, Sunflower Dance), all code, not recordings; EASY and
+  NORMAL roll the 5 bee patterns from a shuffled deck, a different
+  pattern each round with no repeat until all 5 are played, and the
+  pause-menu SONG picker chooses one pattern (AUTO + 5 bee names +
+  Original). The rev24 patterns (music2-20) are gone; the menu track (Chip
   Tune Beat) is kept and still plays during the demo. rev25 (7 December
   2026) fixes the 2-player end-screen FOXY line: a 2-player win now plays
   line 12 'You're the winner!' exactly, and line 28 'Maybe you can try
   again for the best' moves from the 2-player end screen to round 1 of
   the rematch — a 2-player loss now plays rematch line 26 or 27 on the
   end screen instead, while vs CPU keeps the old rematch cycle [28,26,27]
-  on the end screen. File size about 4.5 MB. Junie ran out of quota
-  during this release, so the last twelve revisions were built directly
+  on the end screen. rev26 (7 December 2026) fixes the 2-player
+  end-screen headline: a 2-player win now shows 'You're the winner!' at
+  the top of the end screen (it used to say 'GAME OVER' even when you
+  won), matching the FOXY line from rev25; a 2-player loss still shows
+  'GAME OVER'. File size about 4.5 MB. Junie ran out of quota
+  during this release, so the last thirteen revisions were built directly
   (see Tools used).
 - **v8.9.12**: Call ubah beat. Pemenang CALL kini dapat keunggulan nyata di
   BEAT berikutnya: +2 golden note dijamin di lane-nya (di atas spawn normal,
@@ -215,7 +218,7 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last twelve
+  Honest note: Junie's quota ran out on 5 December 2026, so the last thirteen
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
@@ -229,7 +232,10 @@ seeded defaults.
   from the rev22 + rev23 tracks — per-round deck, SONG picker; rev25:
   2-player end-screen FOXY line fix — line 12 exactly on a 2-player win,
   line 28 moves to round 1 of a 2-player rematch, CPU rematch cycle
-  unchanged) were built directly, without Junie. The Junie evidence
+  unchanged; rev26: 2-player end-screen headline fix — 'You're the
+  winner!' on a 2-player win — plus Bee Swarm match music — 5 new bouncy
+  patterns for EASY/NORMAL, original music1 kept for HARD + sudden death,
+  SONG picker AUTO + 5 bee names + Original) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -408,6 +414,16 @@ above). Numbers below are measured, not claimed:
   normal 'open' line at round 1 with no line 28, and a fresh match after
   a 2-player end without REMATCH plays the 'open' line (no flag leak);
   the rev19 regression re-run is 42/42; the live file is md5-verified.
+  rev26 (2-player end-screen headline fix + Bee Swarm match music, 7 December
+  2026): 57/57 checks ALL PASS, 0 page errors — a 2-player win shows
+  'You're the winner!' as the end-screen headline (never 'GAME OVER') with
+  FOXY line 12, a 2-player loss shows 'GAME OVER' with FOXY line 26/27, vs
+  CPU keeps 'You're the winner!' + FOXY 12/25 on a win and 'GAME OVER' +
+  FOXY 28 on a loss; EASY/NORMAL roll all 5 bee patterns with no repeat
+  and reshuffle after 5, HARD + sudden death play the original music1
+  every round, SONG picks override difficulty, the menu track still plays
+  on attract; the rev19 regression re-run is 42/42; the live file is
+  md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

@@ -233,6 +233,25 @@ needs same-origin HTTP access.
   a 2P end without REMATCH plays the 'open' line at round 1 (no 28, no
   flag leak); 2P win still celebrates (150 particles); rev19 regression
   re-run 42/42; the live file is md5-verified.
+- **rev26 (2-player end-screen headline fix + Bee Swarm match music, 7 December 2026): 57/57 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev26.mjs`: static 26/26
+  (headline ternary no longer cpu-gated, rev25 finalLine intact, 2P win
+  line 12, headline drawn at the top of the end screen, GAME OVER occurs
+  exactly once; MFN [bee1..bee5,music], SGL AUTO + 5 bee + Original, no
+  music2-20 tokens or functions or old R arrays, music1 ROOT/MEL +
+  function byte-identical, all 5 bee arrays + functions, HARD/SD routing
+  to music1, bee-only deck, manual SONG pick wins, stale saved sg clamped
+  to 6, MENU_TRACK + menuStart kept); the menu track plays on attract
+  (mmOn=1, src=MENU_TRACK, not paused); MFN/SGL composition by function
+  identity; EASY rolls all 5 bee patterns with no repeat and reshuffles
+  after 5 (deck len 5, pos 1), NORMAL plays bee patterns only, HARD +
+  sudden death play music1 every round, SONG picks override difficulty
+  (POLLEN POP on HARD plays bee3, ORIGINAL on EASY plays music1, SUNNY
+  MEADOW on HARD plays bee1); 2P P1 win headline "You're the winner!"
+  with FOXY line 12, 2P P1 loss headline GAME OVER with FOXY 26/27, CPU
+  P1 win headline "You're the winner!" with FOXY 12/25, CPU P1 loss
+  headline GAME OVER with FOXY 28; rev19 regression re-run 42/42; the
+  live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

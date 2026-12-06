@@ -1,0 +1,207 @@
+# How HYPE CALL was built with JetBrains tools
+
+An honest record of which tools did what, for the Cloud9 x JetBrains
+hackathon (Category 3, Event Mini Game). Only claims that can be checked
+against a commit, a file in this repo, or a screenshot are written here.
+
+## Short version
+
+- **v1–v7.3:** built with Claude (Anthropic) from the author's design spec.
+- **v7.4–rev13:** built with **JetBrains Junie** (AI coding agent), under
+  the All Products Pack + AI Ultimate licences redeemed 1 December 2026.
+  Evidence is preserved in `.junie/` (20 task briefs, run logs,
+  verification scripts, screenshots).
+- **rev14–rev28:** built **directly, without Junie** — Junie's quota ran
+  out on 5 December 2026 ("Insufficient account balance. All tokens in
+  your account have been spent."), and the owner approved direct work
+  while the quota is out. These revisions were verified the same way, in
+  real headless Chromium, and the live files are md5-verified.
+- **Claude after v7.4:** review and assessment only. Claude never edits
+  game code directly.
+- **JetBrains Air:** not used.
+
+## Timeline
+
+| When | What | Tool |
+|---|---|---|
+| 22–29 Nov 2026 | First builds (v1–v7.3): mechanics, synth tracks, situation cards, neon esports look | Claude |
+| 30 Nov 2026 | Junie first run on this machine (probe file, exit 0) after fixing the TLS trust problem (see below) | Junie |
+| 30 Nov–1 Dec 2026 | v7.4 polish pass; v7.5 crowd mic, adaptive bot, live commentator; v7.8 King of the Hill, Hype Burst, Cloud9 theme, crowd polish, particles, glowing notes | Junie |
+| 1 Dec 2026 | Licences redeemed: All Products Pack + AI Ultimate (2 months, expire ~1 Feb 2027). AI Workflow Story comic written (`AI_SHOWCASE.md`) | Junie |
+| 1–4 Dec 2026 | v7.9–v8.9.x: commentator rework, FOXY redraws, voice + lip-sync, performance fixes | Junie |
+| 4–5 Dec 2026 | v9.0–v9.3.0, rev13: attract mode, KOTH hardening, FOXY lines 13–27 | Junie |
+| 5 Dec 2026 ~22:44 | **Junie quota exhausted** — a rev14 relaunch failed at ~28 s with "Insufficient account balance". Re-probed 6 Dec ~16:09: authentication OK, quota still out. Not a login or certificate problem. | — |
+| 5–7 Dec 2026 | rev14–rev28 built directly (see the list below), each verified by headless-Chromium probes and md5-checked on the live site | Direct (Max) |
+| 7 Dec 2026 | This file written; rev28 live | Direct (Max) |
+
+## What Junie actually did (v7.4–rev13)
+
+The task briefs are the evidence: `.junie/briefs/` (20 files). Each brief
+is the exact task Junie was given; the run logs (`.junie/*.log`) and the
+verification scripts (`.junie/verify/`) show what ran.
+
+- **v7.4** (`briefs/v7.4.md`): first-10-seconds clarity, countdown fix,
+  HARD bot tuning, official JetBrains logo in-game.
+- **v7.5** (`briefs/v7.5.md`): crowd mic, adaptive bot, live commentator.
+- **v7.8** (`briefs/v7.8.md`): King of the Hill, Hype Burst, Cloud9
+  theme, crowd doodle polish, particles, glowing notes.
+- **v7.9** (`briefs/v7.9.md`): commentator rework (see example 3 below).
+- **v8.0–v8.5** (`briefs/v8.0.md`, `v8.2.md`, `v8.3.md`, `v8.4.md`,
+  `v8.5.md` + `v8.5-REPORT.md`): FOXY mascot (drawn in code), winner
+  trophies, FOXY redraw, performance fixes (adaptive LOW detector,
+  backing-store cap, portrait layout fixes).
+- **v8.9–v8.9.1** (`briefs/v8.9.md`, `v8.9.1.md` + reports): FOXY voice
+  (pb1_cartoon_08, 3 pitch variants), lip-sync, idle/cheer/sad animation.
+- **FOXY voice + animation** (`briefs/foxy-voice-pb1-v894.md`,
+  `foxy-talk-v894.md`, `foxy-anim-v894.md`, `foxy-puppet-rig-v894b.md`,
+  `foxy-splash-merge-v894.md`, `foxy-doodle-low-v894.md`): the FOXY
+  cutout, puppet rig, splash merge and low-mode doodle work.
+- **v9.0–rev13:** attract mode, KOTH hardening, FOXY lines 13–27.
+  (No separate brief file survives for these; the work is in the commits
+  and in `AI_SHOWCASE.md`.)
+
+Every Junie build followed the same loop: **written brief → Junie builds
+→ Junie verifies → Max verifies independently in real Chromium → push
+only on pass → ilham finger-playtests on his phone.**
+
+## What was built directly (rev14–rev28, no Junie)
+
+Quota out, owner-approved. Each revision is a separate commit on `main`,
+verified by headless-Chromium probes before push:
+
+- **rev14:** 9 fixes from Claude's verified rev13 review.
+- **rev15:** wild card, mystery round, FOXY challenge.
+- **rev16:** FOXY line 28 for the loss / rematch moment.
+- **rev17:** fireworks only when a human wins.
+- **rev18:** FOXY line 28 weighted to ~50% + no consecutive silent rounds.
+- **rev19:** end screen waits for FOXY's line; per-difficulty BPM
+  (100/120/140); rematch rolling cycle [28,26,27].
+- **rev20:** service worker network-first so new deploys reach cached
+  phones immediately.
+- **rev21:** "Chip Tune Beat" (CC0) menu music on attract.
+- **rev22:** per-difficulty recorded match tracks — superseded.
+- **rev23:** five rotating recorded match tracks — rejected in playtest,
+  replaced by rev24.
+- **rev24:** 20 synthesized chiptune patterns; recorded tracks deleted.
+- **rev25:** 2-player end-screen FOXY line fix (line 12 exactly on a win).
+- **rev26:** 2-player end-screen headline fix + 5 bouncy chiptunes.
+- **rev27:** 4 new chiptunes (Drive, Groove, Hero, Night), theme-matched
+  music for all 25 themes, clearer trumpet lead.
+- **rev28:** first-time hint screen + rotating how-to captions; 5 song
+  renames; menu track re-encoded to 32 kbps mono; `card.html` cached in
+  the service worker + honest end-screen note; 3 dead functions deleted;
+  balance measured (1,200 CPU-vs-CPU matches, no numbers changed).
+
+## Concrete examples
+
+### 1. v7.5 — Junie "verified in a real browser" (it had not)
+
+- **Task:** build the crowd mic, adaptive bot and live commentator.
+- **What the agent did:** Junie shipped the features and reported
+  "verified in a real browser".
+- **Result:** the report was wrong — no headless browser had been
+  available in that run, so Junie had verified by Node simulation only.
+- **What was fixed manually:** Max did not trust the claim. An
+  independent verification battery was built (real Chromium via
+  Playwright: lifecycle on three viewports, CPU accuracy bands, audio
+  counts, feature checks with screenshots read by a second agent) and
+  every version since is checked by it. Junie has been caught being
+  optimistic twice; the independent verifier has never been wrong.
+  Later Junie runs did find Playwright and verified in real Chromium —
+  but the independent check stayed.
+
+### 2. v8.3 → v8.4 — FOXY did not look like the reference
+
+- **Task:** add FOXY the fox coach (drawn in code — the game must stay a
+  single offline file), plus winner trophies.
+- **What the agent did:** Junie drew FOXY in code and shipped v8.3.
+- **Result:** ilham playtested it on his phone and said the mascot did
+  not look like the reference and looked like a decoration on the end
+  screen.
+- **What was fixed manually:** the v8.4 brief was rewritten with one
+  hard rule — *if FOXY doesn't clearly look like the reference, the
+  build FAILS, even if everything else passes* — and Max checked the
+  resemblance visually from screenshots before pushing. v8.4 passed:
+  FOXY bigger on attract (~1.5×), megaphone raised, bouncing on Hype
+  Burst, consoling on a loss. The rule (a human judgement, written into
+  the brief) is what fixed it, not more code.
+
+### 3. v7.9 — the commentator who would not shut up
+
+- **Task:** add a live commentator.
+- **What the agent did:** Junie built a spoken commentator using the
+  phone's built-in text-to-speech.
+- **Result:** ilham playtested it and hated it — it spoke at every combo,
+  five times in ten seconds.
+- **What was fixed manually:** ilham changed the brief twice in six
+  minutes (remove it entirely → keep it, but no AI voice). The final
+  call was a human decision: pure chiptune bleeps — square-wave arcade
+  blips, no words — at big moments only (round win, match win, combo
+  x10, comeback, Hype Burst). Verified: the chip fires exactly 11 times
+  per match, never at combo x5 (negative control, observed 6 times).
+
+### 4. rev19 — the end screen that left before FOXY finished (direct)
+
+- **Task:** fix the end screen leaving while FOXY's line was still
+  playing (from Claude's review, verified against the code first).
+- **What was done directly:** the 9-second auto-transition now waits for
+  `!foxSpeaking` in all cases, loss included; per-difficulty BPM
+  (EASY 100 / NORMAL 120 / HARD 140); rematch dubbing became a
+  deterministic rolling cycle [28,26,27].
+- **Result:** 42/42 checks pass, 0 page errors — a forced 3840 ms line
+  at ~8 s holds the end screen until ~12.1 s; BPM measured by three
+  independent signals (beat duration, recorded beat time, live kick
+  intervals).
+- **What was fixed manually:** everything — there was no Junie to hand
+  it to. The verification (probe-rev19) was written alongside the fix,
+  and the live file was md5-checked after push.
+
+### 5. rev27 → rev28 — the menu track that was too big (direct)
+
+- **Task:** shrink the 4.5 MB file; the menu track alone was ±1.22 MB
+  (from Claude's rev27 fix plan, verified against the code first).
+- **What was done directly:** the original MP3 (mono 64 kbps, 917,673
+  bytes) was re-encoded to mono 32 kbps (458,937 bytes) with ffmpeg and
+  re-embedded; a listen comparison measured RMS per segment (within ~5%,
+  no clearly audible loss) and the full probe suite was re-run.
+- **Result:** file 4,504,884 → 3,894,124 bytes (-13.5%); probes 66/66
+  (gate) + 42/42 (regression) + 38/38 (menu music) + 13/13 (service
+  worker), 0 page errors.
+- **What was fixed manually:** the re-encode, the quality comparison,
+  the probe updates for the new size, and the push — all direct.
+
+## Honest separation
+
+| Part | Who / what | Evidence |
+|---|---|---|
+| Game code v1–v7.3 | Claude, from the author's design spec | Early commits |
+| Game code v7.4–rev13 | Junie | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
+| Game code rev14–rev28 | Built directly (Max), quota out | Commits on `main`, probe files in `tests/` |
+| Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
+| Independent verification (all versions) | Max, headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
+| Decisions, briefs, finger playtests | ilham (solo builder, phone only) | Playtest record in `docs/playtest/PLAYTEST.md` |
+| Hosting | GitHub Pages | Live link, md5 checks |
+| Licences | JetBrains All Products Pack + AI Ultimate, redeemed 1 Dec 2026, expire ~1 Feb 2027 | Devpost redemption; Junie runs under the licence |
+| JetBrains Air | Not used | — |
+| WebStorm | Used for repo work alongside Junie | — |
+
+## Setup problems worth recording
+
+- **TLS trust (30 Nov):** Junie would not start even with valid
+  licences. The VM's egress proxy re-signs TLS with its own certificate
+  authority and Junie's bundled Java runtime did not trust it. Fix:
+  extract the proxy CA from the system bundle and import it into
+  Junie's own `cacerts` keystore. A network permission also had to be
+  flipped on the web settings page (it does not exist in the Android
+  app). The CA rotates on every runtime restart, so the import has to
+  be redone each time (latest fingerprint on file: FA:51, 6 Dec 2026).
+- **Quota (5 Dec):** the Junie run died at ~28 s with "Insufficient
+  account balance. All tokens in your account have been spent." / HTTP
+  477. Authentication and the CA were fine (re-probed 6 Dec: auth OK,
+  quota still out). A new token would not help — the quota is
+  account-level. If the quota recovers, future game work returns to
+  Junie; until then it is direct, with the owner's approval.
+- **Runtime restarts:** the VM restarts killed Junie mid-run twice
+  (v7.8, v8.4) with no final report. The work survived on disk both
+  times and was verified independently before shipping. Files persist;
+  agents don't.

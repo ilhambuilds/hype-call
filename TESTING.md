@@ -75,6 +75,43 @@ needs same-origin HTTP access.
   clears the queue on leaving it), which is why line 28 at 1-in-3 could go
   unheard across many fast-rematched losses; the live file is
   md5-verified.
+- **rev19 (end screen waits for FOXY's line + per-difficulty BPM +
+  rematch rolling cycle, 6 December 2026): 42/42 checks ALL PASS, 0 page
+  errors** — `tests/probe-rev19.mjs`: static 13/13 (9 s transition now
+  requires `!foxSpeaking` in all cases, old loss bypass gone, KOTH 3 s
+  guard intact, BPM array `[100,120,140][df]`, fast/speed = base +10,
+  no hardcoded 130 BPM, sudden death still 160 BPM, `REMATCH_CYCLE`
+  `[28,26,27]`, rematch pools `[26,27,28]` ×3, no weighted pool left,
+  rev17 celebrate guard + rev18 silent guard intact); loss end
+  (`cpu=true, wins=[0,3]`): rematch line 28 plays to completion (audio
+  3025/3060 ms, speaking window 3132 ms) before the end screen leaves
+  at 9066 ms; guard proof — a forced 3840 ms line at ~8 s holds the end
+  screen until 12088 ms (speaking through the 9 s mark, transition only
+  after the line finishes); win end (`cpu=true, wins=[3,0]`): win line 25
+  plays to completion (2614/2641 ms) before attract at 9125 ms; KOTH win
+  (new champion): champion line 21 completes before the NEXT CHALLENGER
+  countdown at 6183 ms; BPM measured three ways per difficulty (BD,
+  recorded beat time, live kick intervals — all agree): EASY 100 (BT
+  0.6), NORMAL 120 (BT 0.5), HARD 140 (BT 0.4286), fast twist NORMAL 130,
+  SPEED UP wild HARD 150 (faster than the HARD base 140) and EASY 110,
+  sudden death 160 (BT 0.375) in all modes; all note times sit on the
+  beat grid (0 off-grid of 19, max 9750 ms < 20 beats), so music and
+  notes stay in sync; rematch rolling over 9 patient losses: exactly
+  28,26,27,28,26,27,28,26,27 — first loss plays 28, then it rotates, 28
+  in 3/9, no line repeats twice in a row, none silent; forced
+  `foxSay(28)` audio plays (currentTime 0.7 s after 800 ms, bubble text
+  correct); win flow still celebrates (150 particles). Diagnosis: the
+  9 s end→attract transition had a loss-branch bypass
+  (`cpu&&champ==1||...`) that ignored `foxSpeaking` — any queueing delay
+  or phone audio latency could push FOXY's line past the 9 s wall and
+  `go()`'s `foxStop()` cut it mid-line; the win branch was already
+  guarded, the loss branch was not. The BPM was a single 120 BPM constant
+  in `startBeat()` (`BT=.5`, fast/speed hardcoded 130) for all
+  difficulties; it is now `BPM=[100,120,140][df]` with fast/speed as
+  base +10. The rematch rotation was random-weighted
+  (`[26,27,28,28]`, ~48% for 28) so 28 could still go unheard across a
+  short session; it is now a deterministic cycle starting at 28. The
+  live file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 
@@ -101,10 +138,13 @@ needs same-origin HTTP access.
   before any suite that drives the game from the attract screen.
 - Sudden death: `dc` is a `const` local inside `startBeat()` (and inside the
   draw function), not a global. The observable proof is `BD`: 7500 ms in
-  sudden death vs 10000 ms normally. Measured beat grid: 0.375 s per beat
-  in sudden death vs 0.5 s normally — the beat is genuinely faster, matching
-  the in-game "SUDDEN DEATH - FASTER BEAT!" banner and the README's
-  "a faster beat". The nominal song tempo stays 120 BPM; nothing was changed.
+  sudden death vs 10000 ms normally (NORMAL difficulty; EASY 12000 ms,
+  HARD 8571 ms). Measured beat grid: 0.375 s per beat in sudden death vs
+  0.5 s normally (NORMAL) — the beat is genuinely faster, matching the
+  in-game "SUDDEN DEATH - FASTER BEAT!" banner and the README's
+  "a faster beat". The base tempo is set by difficulty since rev19 (EASY
+  100, NORMAL 120, HARD 140 BPM); sudden death stays 160 BPM in all
+  modes.
 - The game requests `/favicon.ico` (404, harmless — the game ships no
   favicon). The test runner answers it with 204 to keep the console clean.
 - Timing windows are inclusive (`bd <= pw` / `bd <= gw` in `press()`):

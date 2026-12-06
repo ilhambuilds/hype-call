@@ -45,7 +45,8 @@ Each round has two phases:
      loser gets a **~25% denser note pattern**. No edge on a drawn call or
      in sudden death.
 2. **BEAT phase (10 seconds).** Notes travel down each coach's lane on a
-   120 BPM synth track. Tap the beat button exactly on the line:
+   synth track whose tempo follows the difficulty — EASY 100 BPM, NORMAL
+   120 BPM, HARD 140 BPM (sudden death 160 BPM). Tap the beat button exactly on the line:
    - **Perfect (±45 ms): 100 hype** (60 ms with the call edge)
    - **Good (±90 ms): 50 hype** (120 ms with the call edge)
    - **Miss:** breaks your combo. Combos multiply hype (x1 / x2 / x3).
@@ -62,7 +63,7 @@ seeded defaults.
 
 ## Features
 
-- **10 synth arrangements at the same 120 BPM tempo** (WebAudio, no audio files), shuffled at random
+- **10 synth arrangements, tempo set by difficulty (EASY 100 / NORMAL 120 / HARD 140 BPM)** (WebAudio, no audio files), shuffled at random
   each round (never the same song twice in a row) and selectable in the pause menu.
 - **AI coach** with three difficulty levels — EASY (~50%), NORMAL (~70%),
   HARD (~90%) — and it adapts: it learns your favourite call and shifts
@@ -99,7 +100,7 @@ seeded defaults.
   playing. Any tap goes straight to the name screen.
 - **Wild card (one per match)**: a card is drawn at match start and changes
   one rule for the whole match — DOUBLE HYPE (all hype x2, x4 with a
-  jackpot round), SPEED UP (130 BPM), GOLD FEVER (more gold notes),
+  jackpot round), SPEED UP (base difficulty +10 BPM), GOLD FEVER (more gold notes),
   SILENT NIGHT (no music), or HYPE STORM (hype x1.5). Shown as a banner
   at match start and a persistent HUD label.
 - **Mystery round**: one round per match hides its twist — the wheel shows
@@ -198,11 +199,12 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last five
+  Honest note: Junie's quota ran out on 5 December 2026, so the last six
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
   FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
   fireworks only when a human wins; rev18: FOXY line 28 weighted to ~50%
-  + no consecutive silent rounds) were built directly, without Junie. The Junie evidence
+  + no consecutive silent rounds; rev19: end screen waits for FOXY's line,
+  per-difficulty BPM, rematch rolling cycle) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -284,6 +286,22 @@ above). Numbers below are measured, not claimed:
   fast 34, silent 23, storm 28), silent rounds 25% (was 42.5%), 0
   consecutive silent-round pairs (was 23), SILENT NIGHT silences round 1
   only (7/7 matches '100'); win flow still celebrates (150 particles);
+  the live file is md5-verified. rev19 (end screen waits for FOXY's line
+  + per-difficulty BPM + rematch rolling cycle, same day): 42/42 checks
+  ALL PASS, 0 page errors — loss end: rematch line 28 plays to completion
+  (audio 3025/3060 ms) before the end screen leaves at ~9.1 s, and a
+  forced 3840 ms line at ~8 s holds the end screen until ~12.1 s (the 9 s
+  auto-transition now waits for `!foxSpeaking` in all cases, loss
+  included); win end: win line 25 plays to completion (2614/2641 ms)
+  before attract; KOTH champion line 21 completes before the NEXT
+  CHALLENGER countdown; BPM measured by three independent signals (BD,
+  recorded beat time, live kick intervals): EASY 100, NORMAL 120, HARD
+  140 BPM, fast twist / SPEED UP = base +10 (NORMAL 130, HARD 150,
+  EASY 110), sudden death still 160 BPM, and all note times sit on the
+  beat grid (music and notes in sync); rematch dubbing is now a
+  deterministic rolling cycle [28,26,27] starting at 28 — 9 losses
+  played exactly 28,26,27,28,26,27,28,26,27, line 28 in 3/9, no line
+  repeats, none silent; win flow still celebrates (150 particles);
   the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing

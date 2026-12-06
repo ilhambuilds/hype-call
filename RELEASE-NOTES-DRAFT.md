@@ -11,7 +11,8 @@ HYPE CALL v9.3.0 — Surprises in every match
 
 HYPE CALL is a 2-player esports beat duel built for the event floor: two
 coaches face off in short rounds of tactical calls (RUSH / FAKE / HOLD)
-and rhythm taps at 120 BPM. A full match lasts 60–100 seconds, resets
+and rhythm taps at a tempo set by difficulty (EASY 100, NORMAL 120, HARD
+140 BPM). A full match lasts 60–100 seconds, resets
 cleanly between players, and keeps a local leaderboard for the booth.
 
 Play it here, no install: https://ilhambuilds.github.io/hype-call/
@@ -19,7 +20,7 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
 ### What changed in v9.3.0
 
 - **A surprise in every match:** each match draws one wild card (DOUBLE
-  HYPE, SPEED UP 130 BPM, GOLD FEVER, SILENT NIGHT or HYPE STORM) that
+  HYPE, SPEED UP (base difficulty +10 BPM), GOLD FEVER, SILENT NIGHT or HYPE STORM) that
   changes one rule for the whole match, hides one round's twist as a
   mystery round (`???` until it starts), and gives FOXY one challenge
   in round 2 (5 perfects in a row, 10 notes with no miss, or 2 call
@@ -58,11 +59,32 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   0. The twist picker itself was already even (gold 35, fast 34, silent
   23, storm 28); the pile-up came from SILENT NIGHT whole-match silence
   stacking with twist-silent rounds.
+- **FOXY always finishes her line before the leaderboard** (rev19): the
+  end screen no longer auto-switches to attract after 9 seconds while
+  FOXY is still speaking — the loss branch used to bypass the
+  speaking guard, so her line could be cut mid-sentence; now the
+  transition waits for the line to finish, for loss lines, win lines and
+  champion lines alike. Measured: line 28 plays to completion
+  (3025/3060 ms) before the end screen leaves, and a forced 3840 ms
+  line at ~8 s holds the screen until ~12.1 s.
+- **Each difficulty has its own beat speed** (rev19): EASY 100 BPM,
+  NORMAL 120 BPM, HARD 140 BPM (sudden death stays 160 BPM) — the tempo
+  drives both the synth music and the note timing, so they stay in sync.
+  The fast twist and the SPEED UP wild card are now base difficulty +10
+  BPM (110 / 130 / 150), never slower than the HARD base. Measured three
+  ways (beat duration, recorded beat time, live kick intervals).
+- **The loss dare now rotates, starting with line 28** (rev19): the
+  rematch dubbing is a deterministic cycle [28, 26, 27] — the first loss
+  after this fix always plays line 28 ('Maybe you can try again for the
+  best'), then it rotates 26, 27, 28, 26, 27, 28, so all three come up
+  regularly and 28 keeps coming back. This replaces the rev18 random
+  weighting. Measured over 9 losses: exactly 28,26,27,28,26,27,28,26,27.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last five revisions were built directly, without Junie — rev14 (9
+  last six revisions were built directly, without Junie — rev14 (9
   review fixes), rev15 (the surprises above), rev16 (FOXY line 28), rev17
-  (fireworks only on a human win) and rev18 (FOXY line 28 weighted + no
-  consecutive silent rounds).
+  (fireworks only on a human win), rev18 (FOXY line 28 weighted + no
+  consecutive silent rounds) and rev19 (end screen waits for FOXY's
+  line, per-difficulty BPM, rematch rolling cycle).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
@@ -70,8 +92,10 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
   end-to-end 18 checks + 6 loss-flow checks); rev17 re-verified (25/25
   checks: loss end 0 particles, win end 150 particles); rev18 re-verified
-  (23/23 checks: line 28 12/25 losses, 0 consecutive silent rounds).
-  One file, about 3.3 MB.
+  (23/23 checks: line 28 12/25 losses, 0 consecutive silent rounds);
+  rev19 re-verified (42/42 checks: FOXY lines play to completion before
+  the leaderboard, EASY 100 / NORMAL 120 / HARD 140 BPM, rematch cycle
+  28,26,27). One file, about 3.3 MB.
 
 ### Links
 

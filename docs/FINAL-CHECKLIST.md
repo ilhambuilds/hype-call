@@ -24,7 +24,7 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
   how-to captions on attract (4 lines, every 3.5 s). Probe 7/7 PASS.
 - [x] **§2.3 Song renames:** 5 songs renamed to esports names (Practice
   Room, Warmup Rush, Lobby Loop, Clutch Time, After Party); index order
-  unchanged; all references updated (game + docs). "Bee Swarm" = 0
+  unchanged; all references updated (game + docs). Rival-game name = 0
   everywhere.
 - [x] **§2.4 Balance verification (measure only):** 1,200 CPU-vs-CPU
   matches (4,962 rounds) — rhythm 80.2% vs CALL 64.7% pooled; no numbers
@@ -61,7 +61,7 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
   raw.githubusercontent.com and on https://ilhambuilds.github.io/hype-call/
   after every push. Remote HEAD: `b2903883` (rev28).
 - [x] **No Riot / other-org names or assets** in the game, repo or
-  submission materials (grep-verified; "Bee Swarm" = 0).
+  submission materials (grep-verified; rival-game name = 0).
 - [x] **No secrets/keys** in the repo (single HTML file + docs; no
   credentials committed).
 

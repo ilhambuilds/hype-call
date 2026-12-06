@@ -45,6 +45,15 @@ needs same-origin HTTP access.
   FOX_LINES/FOX_DURATIONS 28/28, 83 audio blobs (81 FOXY variants + WIN +
   LOSE), line 28 wired into the rematch rotation (`[26,27,28]`) at all 3
   call sites; the live file is md5-verified.
+- **rev17 (fireworks only on a human win, 6 December 2026): 25/25 checks
+  ALL PASS, 0 page errors** — `tests/probe-rev17-fireworks.mjs`: syntax
+  5/5 (all inline script blocks pass `node --check`); loss end (`cpu=true,
+  wins=[0,3]`): 0 live particles, lose sound sfx(7) fired, win fanfare
+  silent, lose SFX audio plays, GAME OVER headline; win end (`cpu=true,
+  wins=[3,0]`): 150 live particles (70 + 80 rain), win fanfare sfx(8)
+  fired, "You're the winner!" headline; human-vs-human P2 win
+  (`cpu=false, wins=[0,3]`): fireworks still fire (a human won); the live
+  file is md5-verified.
 - **Version meta is `9.3.0`** (asserted by the C1 suite); the service
   worker registers; the game makes zero network requests while playing.
 

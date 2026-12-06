@@ -39,15 +39,22 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   zero network requests while playing).
 - **Coach card:** the end-screen QR now leads to a card in the pixel
   font (Press Start 2P) with PRINT and DOWNLOAD PNG buttons.
+- **Fireworks only when a human wins** (rev17): the end-match celebration
+  (70 particles + 80-particle rain) no longer fires when the CPU wins —
+  losing now shows GAME OVER with the lose sound and FOXY's sad
+  expression, and no fireworks. A human-vs-human win still celebrates.
 - **Honest note:** Junie's quota ran out during this release, so the
-  last three revisions were built directly, without Junie — rev14 (9
-  review fixes), rev15 (the surprises above) and rev16 (FOXY line 28).
+  last four revisions were built directly, without Junie — rev14 (9
+  review fixes), rev15 (the surprises above), rev16 (FOXY line 28) and
+  rev17 (fireworks only on a human win).
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   onward, all implementation went through Junie.
 - **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
   69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
-  end-to-end 18 checks + 6 loss-flow checks). One file, about 3.3 MB.
+  end-to-end 18 checks + 6 loss-flow checks); rev17 re-verified (25/25
+  checks: loss end 0 particles, win end 150 particles). One file, about
+  3.3 MB.
 
 ### Links
 

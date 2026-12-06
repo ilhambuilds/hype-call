@@ -198,10 +198,10 @@ seeded defaults.
   and FOXY lines 13–25, and the v9.3.0 line-3 replacement (lines 26–27)
   and line 28. Run under the
   hackathon's JetBrains AI Ultimate licence, redeemed 1 December 2026.
-  Honest note: Junie's quota ran out on 5 December 2026, so the last three
+  Honest note: Junie's quota ran out on 5 December 2026, so the last four
   revisions (rev14: 9 review fixes; rev15: wild card, mystery round,
-  FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment) were
-  built directly, without Junie. The Junie evidence
+  FOXY challenge; rev16: FOXY line 28 for the loss/rematch moment; rev17:
+  fireworks only when a human wins) were built directly, without Junie. The Junie evidence
   for v7.4–rev13 is preserved in `.junie/`.
 - **Claude (Anthropic)** — AI pair-programmer for the early builds
   (v1–v7.3): the game code was written with Claude from the author's
@@ -271,7 +271,11 @@ above). Numbers below are measured, not claimed:
   defaults remain — the board starts empty. rev16 (FOXY line 28, same day):
   syntax 5/5, logic 41/41, end-to-end 18 checks + 6 loss-flow checks ALL
   PASS, 0 page errors; FOX_LINES/FOX_DURATIONS 28/28, 83 audio blobs;
-  the live file is md5-verified.
+  the live file is md5-verified. rev17 (fireworks only on a human win,
+  same day): 25/25 checks ALL PASS, 0 page errors — loss end: 0 live
+  particles, lose sound sfx(7), GAME OVER headline; win end: 150 live
+  particles (70 + 80 rain), win fanfare sfx(8); human-vs-human P2 win
+  still celebrates; the live file is md5-verified.
 - **Tie-break (v8.9.9):** a round tied on hype and PERFECTs is a DRAW — no
   point is awarded and the round is replayed (verified headless by forcing
   the tie mid-beat; the match then finished normally 3-0, 0 page errors).

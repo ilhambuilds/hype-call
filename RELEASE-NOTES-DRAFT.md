@@ -44,6 +44,8 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   to any server. And each card has a photo frame — tap it to add your own
   photo from the camera or gallery; the photo stays only on your phone.
 - **Fix (rev31):** the deciding round no longer cuts FOXY's round-win line off — the end screen now waits until the line finishes (max 6 s), so the round-3 win dubbing plays out before the leaderboard appears. Non-deciding rounds are unaffected.
+- **Card back side (rev32):** every card now has a back that mirrors its front — same FOXY, same frame colour, same doodles and HYPE!/BOOM! words — with SCAN TO PLAY, a QR code to the game, and FOXY's challenge line. It prints as page 2, so the old blank second page is gone. Both footers now read CLOUD9 x JETBRAINS EVENT 2026, and the profile photo frame is bigger (140 px). The card stays a keepsake at about A5 size.
+- **Streak uncapped (rev33):** the card no longer caps the streak at 99 — whatever the streak is, the player still gets a card and the number shows (STREAK x99, x150, and beyond).
 - **Colorblind mode** (palette swap + shapes on the CALL buttons) and
   **offline play** (service worker + manifest; the single file makes
   zero network requests while playing).

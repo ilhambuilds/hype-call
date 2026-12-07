@@ -38,7 +38,7 @@
   .frame.easy .photo{border-color:#19d3ff}
   .frame.normal .photo{border-color:#ff2d95}
   .name{font-size:clamp(32px,9vw,48px);font-weight:bold;letter-spacing:4px;line-height:1;margin-top:2px;color:#fff;text-shadow:4px 4px 0 #ff2d95}
-  .frame.legendary .name{background:linear-gradient(180deg,#fff3b0 0%,#ffc93c 45%,#d4a017 70%,#ffe98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))}
+  .frame.legendary .name,.frame.champion .name{background:linear-gradient(180deg,#fff3b0 0%,#ffc93c 45%,#d4a017 70%,#ffe98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))}
   .streak{color:#19d3ff;font-size:clamp(15px,4.2vw,19px);font-weight:bold;letter-spacing:1px;margin-top:4px}
   .stats{margin:18px auto 0;width:100%;background:rgba(8,14,44,.88);border:3px dashed #ffc93c;border-radius:18px;padding:10px 18px}
   .frame.easy .stats{border-color:#19d3ff}
@@ -152,7 +152,8 @@
   var modes = ['EASY', 'NORMAL', 'HARD'], classes = ['easy', 'normal', 'hard'];
   var frame = document.getElementById('frame');
   frame.classList.remove('easy', 'normal', 'hard');
-  frame.classList.add(classes[mode]);
+  frame.classList.add(champ ? 'hard' : classes[mode]);
+  if (champ) frame.classList.add('champion');
   if (champ && mode === 2) frame.classList.add('legendary');
   var foxyImg=document.getElementById('foxyImg');
   var FOXY_LEGENDARY=foxyImg.src;

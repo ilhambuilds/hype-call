@@ -195,7 +195,7 @@
   var name = (q.get('n') || 'AAA').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'AAA';
   var wins = num('w', 12, 0, 9999), hype = num('h', 5500, 0, 999999),
       acc = num('a', 100, 0, 100), combo = num('b', 21, 0, 999),
-      streak = num('s', 3, 0, 99), wstreak = num('ws', 0, 0, 99),
+      streak = num('s', 3, 0, 9999), wstreak = num('ws', 0, 0, 9999),
       mode = num('m', 2, 0, 2),
       champ = num('c', 1, 0, 1) === 1;
   var modes = ['EASY', 'NORMAL', 'HARD'], classes = ['easy', 'normal', 'hard'];

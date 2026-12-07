@@ -695,7 +695,7 @@ function upd(){if(PZ)return;const n=now(),el=n-st;crowdTick(n);
   for(let p=0;p<2;p++){const gw=cw==p?120:90;for(const o of notes[p])if(!o.r&&a-T0-o.t>gw){if(o.x){o.r='X';o.at=n}else{o.r='M';o.at=n;brk(p);pop(p,'MISS','#ff5566')}}}
   if(t>=T0+BD)endBeat()}
  else if(S=='resolve'&&demo&&el>=900){const theme=th;stopDemo();go('attract');th=theme;attractPhase='champ';attractAt=now()}
- else if(S=='resolve'&&el>=2000)(wins[0]>=WT||wins[1]>=WT)?endMatch():startRound();
+ else if(S=='resolve'&&el>=2000){if(wins[0]>=WT||wins[1]>=WT){if(!foxSpeaking||el>=6000)endMatch();}else startRound();}
  else if(S=='end'&&demo){if(el>=3000){stopDemo();go('attract')}}
  else if(S=='end'&&(!BOOTH||hillNext&&hill.queue.length)){if(hillNext&&el>=3000&&!winWait&&!foxSpeaking){hillNext=false;if(hill.queue.length)go('kcount');else go('attract')}else if(!BOOTH&&el>9000&&!winWait&&!foxSpeaking)go('attract')}
  else if(S=='kcount'&&el>=3000){if(!hillPrepare())go('attract')}}

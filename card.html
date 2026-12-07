@@ -31,7 +31,7 @@
   .foxy{display:block;margin:4px auto 0;width:min(64%,300px);height:auto;filter:drop-shadow(0 0 22px rgba(255,201,60,.55))}
   .frame.easy .foxy{filter:drop-shadow(0 0 22px rgba(25,211,255,.55))}
   .frame.normal .foxy{filter:drop-shadow(0 0 22px rgba(255,45,149,.55))}
-  .photo{width:96px;height:96px;border-radius:12px;margin:12px auto 0;border:4px solid #ffc93c;box-shadow:0 0 0 3px #111c54,0 4px 12px rgba(0,0,0,.5);background:rgba(8,14,44,.72);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+  .photo{width:140px;height:140px;border-radius:12px;margin:12px auto 0;border:4px solid #ffc93c;box-shadow:0 0 0 3px #111c54,0 4px 12px rgba(0,0,0,.5);background:rgba(8,14,44,.72);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
   .photo.hasPhoto{border-style:solid}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
   .photo img[hidden]{display:none}
@@ -51,21 +51,33 @@
   .frame.easy .v.gold{color:#19d3ff}
   .frame.normal .v.gold{color:#ff2d95}
   .foot{margin-top:18px;color:#ff2d95;font-size:15px;font-weight:bold;letter-spacing:1px}
-  .foot small{display:block;color:#9fb2ff;font-size:10px;letter-spacing:0;margin-top:4px}
+  .foot small{display:block;color:#9fb2ff;font-size:clamp(8px,2.4vw,10px);letter-spacing:0;margin-top:4px}
   .actions{display:flex;gap:12px;justify-content:center;margin:16px auto 0;width:min(94vw,560px)}
   .actions button{flex:1;min-width:0;font-family:"Press Start 2P","Arial Black",Impact,sans-serif;font-size:11px;letter-spacing:1px;padding:12px 4px;border:3px solid #fff;border-radius:14px;cursor:pointer;color:#111c54;background:#ffc93c;box-shadow:0 4px 0 rgba(0,0,0,.4)}
   .actions button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
   .actions button.dl{background:#19d3ff}
+  .side-label{font-size:10px;letter-spacing:2px;color:#9fb2ff;margin:20px 0 8px;text-align:center}
+  .side-label:first-child{margin-top:0}
+  .back-foxy{width:min(56%,250px);margin-top:14px}
+  .back-title{color:#ffc93c;font-size:clamp(14px,4.5vw,18px);font-weight:bold;letter-spacing:2px;margin-top:24px}
+  .back-sub{color:#fff;font-size:clamp(9px,2.6vw,11px);letter-spacing:1px;margin-top:10px;line-height:1.7}
+  .qrbox{margin:18px auto 0;width:fit-content;background:#fff;border:4px solid #ffc93c;border-radius:18px;padding:12px;box-shadow:0 0 24px rgba(255,201,60,.35)}
+  .qrbox img{display:block;width:min(52vw,210px);height:auto}
+  .back-url{color:#9fb2ff;font-size:clamp(9px,2.6vw,11px);letter-spacing:1px;margin-top:12px}
+  .back-foot{margin-top:20px;font-size:clamp(8px,2.2vw,13px)}
   @media print{
     @page{margin:10mm}
     body{background:#fff!important;padding:0!important;display:block}
     .actions{display:none!important}
+    .side-label{display:none!important}
+    #backFrame{break-before:page;page-break-before:always}
     .frame{box-shadow:none!important;margin:0 auto}
     .frame,.card,.stats,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   }
 </style>
 </head>
 <body>
+  <div class="side-label">FRONT</div>
   <div class="frame hard" id="frame">
     <div class="card">
       <div class="doodles" aria-hidden="true">
@@ -110,7 +122,42 @@
           <div class="row"><span class="k">ACCURACY</span><span class="v" id="statAcc">100%</span></div>
           <div class="row"><span class="k">BEST COMBO</span><span class="v" id="statCombo">x21</span></div>
         </div>
-        <div class="foot">HYPE CALL<small>CLOUD9 x JETBRAINS &middot; PRINT OR DOWNLOAD TO KEEP IT</small></div>
+        <div class="foot">HYPE CALL<small>CLOUD9 x JETBRAINS EVENT 2026</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="side-label">BACK</div>
+  <div class="frame hard" id="backFrame">
+    <div class="card">
+      <div class="doodles" aria-hidden="true">
+        <i style="left:3%;top:4%;width:34px;height:34px"><svg viewBox="0 0 40 40"><path d="M20 3C22 14 26 18 37 20C26 22 22 26 20 37C18 26 14 22 3 20C14 18 18 14 20 3Z" fill="#ffc93c" stroke="#111c54" stroke-width="2"/></svg></i>
+        <i style="left:86%;top:3%;width:30px;height:30px"><svg viewBox="0 0 40 40"><path d="M20 34C4 22 6 8 14 8C18 8 20 12 20 12C20 12 22 8 26 8C34 8 36 22 20 34Z" fill="#ff2d95" stroke="#111c54" stroke-width="2"/></svg></i>
+        <i style="left:90%;top:34%;width:32px;height:32px"><svg viewBox="0 0 40 40"><path d="M22 3 L10 22 L18 22 L16 37 L30 16 L21 16 Z" fill="#19d3ff" stroke="#111c54" stroke-width="2" stroke-linejoin="round"/></svg></i>
+        <i style="left:2%;top:38%;width:36px;height:36px"><svg viewBox="0 0 40 40"><path d="M19 29V8l12 4v6" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/><ellipse cx="14" cy="30" rx="7" ry="5" fill="#ff2d95"/></svg></i>
+        <i style="left:6%;top:62%;width:44px;height:22px"><svg viewBox="0 0 40 20"><path d="M3 12q5-8 10 0t10 0t10 0" fill="none" stroke="#19d3ff" stroke-width="4" stroke-linecap="round"/></svg></i>
+        <i style="left:88%;top:64%;width:34px;height:20px"><svg viewBox="0 0 40 20"><path d="M4 16L12 4L20 16L28 4L36 16" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linejoin="round"/></svg></i>
+        <i style="left:44%;top:1.5%;width:32px;height:32px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#ffc93c" stroke="#111c54" stroke-width="2"/><path d="M20 2v5M20 33v5M2 20h5M33 20h5M7 7l3.5 3.5M29.5 29.5L33 33M33 7l-3.5 3.5M10.5 29.5L7 33" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg></i>
+        <i style="left:78%;top:24%;width:30px;height:30px"><svg viewBox="0 0 40 40"><path d="M20 3 L23 15 L35 15 L25 22 L29 34 L20 27 L11 34 L15 22 L5 15 L17 15 Z" fill="#ff2d95" stroke="#111c54" stroke-width="2" stroke-linejoin="round"/></svg></i>
+        <i style="left:12%;top:22%;width:28px;height:28px"><svg viewBox="0 0 40 40"><path d="M20 6 A14 14 0 1 0 20 34 A11 11 0 1 1 20 10" fill="none" stroke="#19d3ff" stroke-width="3" stroke-linecap="round"/></svg></i>
+        <i style="left:70%;top:52%;width:28px;height:28px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#ffc93c" stroke-width="3"/><circle cx="14" cy="17" r="2.5" fill="#ffc93c"/><circle cx="26" cy="17" r="2.5" fill="#ffc93c"/><path d="M12 25 Q20 32 28 25" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg></i>
+        <i style="left:16%;top:82%;width:30px;height:30px"><svg viewBox="0 0 40 40"><path d="M20 3C22 14 26 18 37 20C26 22 22 26 20 37C18 26 14 22 3 20C14 18 18 14 20 3Z" fill="#19d3ff" stroke="#111c54" stroke-width="2"/></svg></i>
+        <i style="left:74%;top:84%;width:30px;height:30px"><svg viewBox="0 0 40 40"><path d="M20 34C4 22 6 8 14 8C18 8 20 12 20 12C20 12 22 8 26 8C34 8 36 22 20 34Z" fill="#ffc93c" stroke="#111c54" stroke-width="2"/></svg></i>
+        <i style="left:38%;top:96%;width:26px;height:26px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#ff2d95" stroke-width="4"/></svg></i>
+        <i style="left:56%;top:96.5%;width:26px;height:26px"><svg viewBox="0 0 40 40"><path d="M6 20 H30 M30 20 L24 14 M30 20 L24 26" fill="none" stroke="#19d3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i style="left:2%;top:12%;width:22px;height:22px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="#ff2d95"/></svg></i>
+        <i style="left:92%;top:14%;width:22px;height:22px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="#19d3ff"/></svg></i>
+        <i style="left:8%;top:92%;width:22px;height:22px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="#ffc93c"/></svg></i>
+        <i style="left:90%;top:90%;width:22px;height:22px"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6" fill="#ff2d95"/></svg></i>
+      </div>
+            <span class="hypeword" style="left:4%;top:16%;font-size:22px;color:#ffc93c;transform:rotate(-12deg)">HYPE!</span>
+      <span class="hypeword" style="left:3%;top:56%;font-size:16px;color:#ff2d95;transform:rotate(10deg)">BOOM!</span>
+<div class="content">
+        <div class="back-title">SCAN TO PLAY</div>
+        <img class="foxy back-foxy" id="backFoxy" src="" alt="FOXY">
+        <div class="back-sub">THINK YOU CAN TOP THAT?<br>PROVE IT.</div>
+        <div class="qrbox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQMAAACffoKcAAAABlBMVEURHFT///+MLKyVAAABuklEQVR42u2cQW7DMAwEiXxA//+lf+AkqEwu5Zx8qPYwglGkiucSLJgRJSfOZ+MIQEBAQEBAQEBAwH8DI8eYk58Xn//ynnbDd/IVDwcg4MMxszrOfDHnj++V+dQbyCrg3qxWJo/Iivo3My8NLVkFNMnqmGKQhZSsAhpmNR2g/pJVQEtfnQuuS1bTBPBVQIusRltG/bjoAwB6ZHUZ2gfQqivNLj5VwH2+el3pAEtW6y2yCrjVAXJ3IB212lbR9gjIKuDmtdURWlf1e79WWPgqoIGvTkddOgARqxjgAIDbHaBvqmYhzcTOG6irgAa+GiF1VbauZkTxVUAHB9ADV6N8oEI7zr7m4lMF3Le20hVWlLIuBouvAm7PaprqvTlQDkBdBXRwADlelYktAdCmFlkFNKmruowSa9XjgmQV0KSu5u7VfR5fBfSpq/XVr92A6y2yCri5rvZDVj+WV3LcmqwCmpxfXU5YpawG/VVADwdojdYIlVh8FdDOV/UU61kPtOKrgJ5Zbd0qffwKXwW0rauXBrQaS1YBnXxVd6+aAOCrgE59gPtj15pV6irg3qzyw3SAgICAgICAgICW4BtBao+OH+bJWQAAAABJRU5ErkJggg==" alt="Scan to play HYPE CALL"></div>
+        <div class="back-url">ilhambuilds.github.io/hype-call</div>
+        <div class="foot back-foot">CLOUD9 x JETBRAINS EVENT 2026<small>HYPE CALL &middot; TWO COACHES. ONE BEAT.</small></div>
       </div>
     </div>
   </div>
@@ -157,6 +204,8 @@
   frame.classList.add(champ ? 'hard' : classes[mode]);
   if (champ) frame.classList.add('champion');
   if (champ && mode === 2) frame.classList.add('legendary');
+  var backFrame = document.getElementById('backFrame');
+  backFrame.className = frame.className;
   var foxyImg=document.getElementById('foxyImg');
   var FOXY_LEGENDARY=foxyImg.src;
   var foxyKind=champ?(mode===2?'legendary':(mode===0?'easy':(streak>=5?'streak5':streak>=3?'s3':streak===2?'s2':'s1'))):'winner';
@@ -168,6 +217,7 @@
   else if(foxyKind==='s3')foxyImg.src=FOXY_NORMAL_CHAMP;
   else if(foxyKind==='streak5')foxyImg.src=FOXY_NORMAL_CHAMP;
   else if(foxyKind==='legendary')foxyImg.src=FOXY_HARD_CHAMP;
+  document.getElementById('backFoxy').src = foxyImg.src;
 
   document.getElementById('modeBadge').textContent = modes[mode];
   document.getElementById('tierTitle').textContent = champ ? 'CHAMPION OF THE BOOTH' : 'WINNER OF THE BOOTH';

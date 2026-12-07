@@ -43,6 +43,7 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   private: your stats travel in the URL fragment, which browsers never send
   to any server. And each card has a photo frame — tap it to add your own
   photo from the camera or gallery; the photo stays only on your phone.
+- **Fix (rev31):** the deciding round no longer cuts FOXY's round-win line off — the end screen now waits until the line finishes (max 6 s), so the round-3 win dubbing plays out before the leaderboard appears. Non-deciding rounds are unaffected.
 - **Colorblind mode** (palette swap + shapes on the CALL buttons) and
   **offline play** (service worker + manifest; the single file makes
   zero network requests while playing).

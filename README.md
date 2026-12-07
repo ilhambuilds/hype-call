@@ -25,7 +25,7 @@ Event Mini Game**.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev34** — one self-contained HTML file, about
+Current version: **v9.3.0 rev35** — one self-contained HTML file, about
 **3.9 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
 Once loaded it needs no internet to play.
 

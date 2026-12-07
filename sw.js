@@ -1,16 +1,15 @@
-// HYPE CALL service worker — rev28 (fix-plan 2.7).
-// index.html is network-first so a new deploy lands immediately while online
-// (the old cache-first handler + a cache name pinned to the game version
-// string 9.3.0 kept serving stale builds forever: the SW never updated
-// because sw.js bytes never changed and the cache name never changed).
+// HYPE CALL service worker — rev34.
+// index.html AND card.html are network-first so a new deploy lands
+// immediately while online (card.html was cache-first with a cache name
+// pinned to rev28, so it kept serving a stale card — with the old crowned
+// FOXY — forever: the SW never updated because sw.js bytes never changed
+// and the cache name never changed. bumping CACHE_VERSION here forces the
+// SW to install, delete the old rev28 cache, and fetch fresh copies).
 // When offline, the cached copy is served so booth play still works.
-// card.html IS cached (added rev28): the end-screen QR encodes an absolute
-// URL with query params (?n=...&w=...), so the lookup uses ignoreSearch and
-// the stripped-URL key, letting card.html?n=... match the cached copy.
-// HONEST LIMIT: caching helps only if the player's phone has loaded the
-// card page before; the FIRST scan still needs internet on the player's own
-// phone — the booth SW cache cannot fix that.
-const CACHE_VERSION = 'rev28';
+// card.html is cached under its stripped URL (ignoreSearch) because the
+// end-screen QR encodes an absolute URL with query params (?n=...&w=...),
+// so card.html?n=... matches the cached copy.
+const CACHE_VERSION = 'rev34';
 const cachePrefix = `hype-call:${self.registration.scope}:`;
 const cacheName = cachePrefix + CACHE_VERSION + '-offline-game';
 const assets = ['index.html', 'card.html', 'manifest.webmanifest'];
@@ -43,22 +42,23 @@ self.addEventListener('fetch', event => {
   if (!assetURLs.includes(key)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    if (key === assetURLs[0]) {
-      // index.html: network-first. Revalidate with the server so updates
-      // land on the next navigation; fall back to the cache when offline.
+    if (key === assetURLs[0] || key === assetURLs[1]) {
+      // index.html + card.html: network-first. Revalidate with the server
+      // so updates land on the next navigation; fall back to the cache when
+      // offline. card.html is cached under its stripped URL key, so the
+      // ?n=...&w=... query params from the QR still match the cached copy.
       try {
         const fresh = await fetch(event.request, { cache: 'no-cache' });
         if (fresh && fresh.ok) {
           cache.put(key, fresh.clone());
           return fresh;
         }
-        return (await cache.match(key)) || fresh;
+        return (await cache.match(key, { ignoreSearch: true })) || fresh;
       } catch (e) {
-        return await cache.match(key);
+        return await cache.match(key, { ignoreSearch: true });
       }
     }
-    // card.html + manifest: cache-first (rarely change). ignoreSearch so
-    // card.html?n=...&w=... matches the cached card.html.
+    // manifest: cache-first (rarely changes).
     return (await cache.match(key, { ignoreSearch: true })) || fetch(event.request);
   })());
 });

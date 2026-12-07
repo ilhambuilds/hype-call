@@ -35,6 +35,14 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   Line 3 ('Play it now — if you dare') was retired and replaced by three
   alternating dare lines — the newest (line 28, 'Maybe you can try again
   for the best', added in rev16) plays at the loss / game-over moment.
+- **Coach cards, rebuilt (rev30):** every card type now has its own FOXY —
+  the winner holds the trophy with both hands, the EASY champion lifts a
+  small trophy with one hand, the NORMAL champion holds a big trophy with
+  eyes closed and smiling, the HARD champion lifts two trophies — no crowns
+  on any champion, and every champion card uses the gold frame. The QR link is now
+  private: your stats travel in the URL fragment, which browsers never send
+  to any server. And each card has a photo frame — tap it to add your own
+  photo from the camera or gallery; the photo stays only on your phone.
 - **Colorblind mode** (palette swap + shapes on the CALL buttons) and
   **offline play** (service worker + manifest; the single file makes
   zero network requests while playing).

@@ -25,9 +25,9 @@ Event Mini Game**.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev28** — one self-contained HTML file, about
-**3.9 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html`. Once
-loaded it needs no internet to play.
+Current version: **v9.3.0 rev30** — one self-contained HTML file, about
+**3.9 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
+Once loaded it needs no internet to play.
 
 ## How to play
 
@@ -84,10 +84,19 @@ itself while nobody is playing.
   coaches can join the queue from the name screen; when the champion wins,
   a 3-second NEXT CHALLENGER countdown brings the next player in. The
   champion's streak is tracked.
-- **Coach card (`card.html`):** after a match, the end screen shows a QR
-  code linking to a shareable coach card with your match stats — a winner
-  card for every winner, a champion card with crown and streak for King of
-  the Hill only. The card has PRINT and DOWNLOAD PNG buttons.
+- **Coach card (`card.html`, ~485 KB, self-contained):** after a match, the
+  end screen shows a QR code linking to a shareable coach card with your
+  match stats — a winner card for every winner, a gold champion card for
+  the King of the Hill champion, a legendary card for a HARD-mode champion.
+  No crowns anywhere: the EASY champion lifts a small trophy with one hand
+  (eyes open), the NORMAL champion holds a big trophy with both hands (eyes
+  closed, smiling), the HARD champion lifts two trophies (eyes open). The
+  winner holds the trophy with both hands (eyes open) and keeps the mode
+  colour frame (cyan EASY, pink NORMAL, gold HARD). The card has PRINT and
+  DOWNLOAD PNG buttons, plus a photo
+  frame — tap it to add your photo from the camera or gallery; the photo
+  is downscaled to 200x200 and stored only in localStorage on your own
+  phone, never uploaded and never put in the QR link.
 - **Surprises in every match:** a wild card (one per match — DOUBLE HYPE,
   SPEED UP, GOLD FEVER, SILENT NIGHT, HYPE STORM), a mystery round (twist
   hidden until the round starts), and a FOXY challenge in round 2 (bonus
@@ -144,7 +153,9 @@ itself while nobody is playing.
 - **Service worker:** `index.html` is network-first (a new deploy lands on
   the next navigation while online, cached copy served offline);
   `card.html` and the manifest are cache-first with `ignoreSearch`, so
-  `card.html?n=...&w=...` matches the cached card. Cache version `rev28`.
+  `card.html` matches the cached card with any query string — and with any
+  `#c=...` fragment too (fragments are never sent to the server or the
+  cache). Cache version `rev28`.
 - **LOW mode:** automatic on weak devices (fewer particles, lighter
   audio) — the beat grid and timing windows never change.
 
@@ -238,7 +249,10 @@ install chromium`) and point the import at your install — see
   player's own phone — not on the booth device. The booth service worker
   caches `card.html`, which helps only if that phone has loaded the card
   before. The end screen says so under the QR ("NEEDS INTERNET ON YOUR
-  PHONE"). The game itself plays fully offline.
+  PHONE"). The game itself plays fully offline. The card data itself is
+  private: it travels in the URL fragment (`#c=...`, rev30), which the
+  browser never sends to any server — only the page is fetched, never
+  your stats.
 - **The attract screen is silent until the first tap.** Browsers block
   audio before any user gesture; once tapped, the menu music starts.
   Every web game works this way — it is not a bug.

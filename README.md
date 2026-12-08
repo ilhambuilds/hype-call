@@ -10,11 +10,15 @@ players, and keeps a local leaderboard for the booth.
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3,
 Event Mini Game**.
 
+![HYPE CALL — title screen with FOXY](docs/screenshots/hype-call-title.png)
+
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
 
-| ![Attract screen, CLOUD9 theme](docs/screenshots/01-menu.png) | ![CALL and BEAT phases](docs/screenshots/02-call-beat.png) | ![End screen and leaderboard](docs/screenshots/03-result.png) |
+| ![Attract screen, CLOUD9 theme](docs/screenshots/hype-call-attract.png) | ![CALL and BEAT phases](docs/screenshots/hype-call-gameplay.png) | ![End screen and leaderboard](docs/screenshots/hype-call-end.png) |
 |---|---|---|
 | Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
+
+Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — attract, a Round 1 beat phase with the PERFECT ONLY mystery wild active, and a 3-0 win with the Top 5 leaderboard and card QR.
 
 ## Play in under 10 seconds
 
@@ -25,8 +29,8 @@ Event Mini Game**.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev35** — one self-contained HTML file, about
-**3.9 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
+Current version: **v9.3.0 rev79** — one self-contained HTML file, about
+**4.0 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
 Once loaded it needs no internet to play.
 
 ## How to play
@@ -142,8 +146,10 @@ itself while nobody is playing.
   (attract → hint → name → call → beat → resolve → end) and the canvas
   renderer; notes are scheduled on `AudioContext.currentTime` and hits are
   judged with `performance.now()`.
-- **Audio:** match music is synthesized live (10 chiptune patterns, square
-  lead + bass + drums, scheduled in 20-beat chunks at the difficulty BPM);
+- **Audio:** match music is synthesized live (25 chiptune songs — 5 EASY,
+  5 NORMAL, 5 HARD and 9 esports, plus the ORIGINAL track for sudden
+  death — square lead + bass + beatbox drums, scheduled in 20-beat
+  chunks at the difficulty BPM);
   the menu track is the one embedded recording (CC0, see `CREDITS.md`);
   FOXY's lines are embedded voice clips (83 blobs + menu track); all sound
   effects are synthesized. No audio files are fetched at runtime.
@@ -155,7 +161,7 @@ itself while nobody is playing.
   `card.html` and the manifest are cache-first with `ignoreSearch`, so
   `card.html` matches the cached card with any query string — and with any
   `#c=...` fragment too (fragments are never sent to the server or the
-  cache). Cache version `rev28`.
+  cache). Cache version `rev79`.
 - **LOW mode:** automatic on weak devices (fewer particles, lighter
   audio) — the beat grid and timing windows never change.
 

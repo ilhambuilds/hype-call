@@ -48,6 +48,12 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
 - **Streak uncapped (rev33):** the card no longer caps the streak at 99 — whatever the streak is, the player still gets a card and the number shows (STREAK x99, x150, and beyond).
 - **Hype-burst overlap fixed (rev34):** during a hype burst the banner, speech bubble and combo popup no longer cover the CALL EDGE labels, and the burst label sits below FOXY instead of over his feet. The service worker now fetches card.html fresh from the network (it was cache-first on a cache pinned to rev28, so phones that had opened the card before kept seeing the old crowned FOXY even after the crown was removed).
 - **Render flash fixed (rev35):** the card's FOXY image had a stale pre-rev30 picture baked in as its starting image, and the crown was only hidden by JavaScript after the page loaded — so during rendering the old crowned FOXY flashed on screen (the same pattern as PolyGlance). The starting image is now a transparent placeholder and the crown is hidden in the HTML itself, so nothing old ever shows.
+- **Code crowd, polished (rev44):** the Cloud9 crowd is drawn in code — nine human esports players in blue-white numbered jerseys — and the other 24 themes use generic code crowds. Code beats images here: the crowd can change expression and pose, which a static image cannot.
+- **The crowd cheers when you win the round (rev57):** the winning side raises its arms in a V, bounces and smiles for 2.6 seconds on the resolve screen; the losing side goes dim and slumps. The cheer is triggered by the real round-win path, and the crowd is capped at exactly 9 fans — no duplicate coach. The head no longer lifts off the neck in cheer frames (a 2 px gap that used to read as a broken neck on the muscular and skinny characters is fixed).
+- **Crowd redrawn by Claude, verified and merged (rev59):** the Cloud9 crowd is redrawn as round pixel humans with jersey numbers back (1–9, all different) and real size variation (the kid is short, the big fan is widest, the coach is tall and thin). All 24 other themes are redrawn as object mascots — BEACH is a sandcastle, surfboard, umbrella, sunscreen bottle, starfish, watermelon, surfer and coconut, and every theme has its own 9-piece cast. Stage lights and a rim light (SHOWTIME) frame the crowd. The cheer from rev57 is merged in, so the new crowd cheers too. Verified: 0 JS errors, 25/25 themes load, 9 fans per theme.
+- **Esports chiptunes + beatbox drums (rev60):** the 9 EASY/NORMAL songs are replaced by new esports chiptunes — all minor-key, driving and anthemic, one per vibe group — and every one of them now runs on a beatbox drum kit (punchier kick, crisper snare, sharper hats) built to cut through a noisy event floor. The old EASY/NORMAL songs are gone, and the ORIGINAL track can no longer come up at random on EASY/NORMAL. Sudden death and HARD are untouched and sample-identical. The service worker cache is bumped to rev60 so phones that played before get the new build.
+- **Booth polish + warmer sound (rev61–rev75):** the game-over whistle becomes a classic chiptune whistle (C6→E6→G6) and weak phones get a performance pass (smoother sprites, cached backgrounds, pre-warmed sprites — full quality restored on PC/laptop); the chiptune melody is warmed with a 1200 Hz lowpass on all songs; the end screen no longer auto-advances so players have unlimited time to screenshot their QR; the combo-fire effect and the initials countdown are removed; the crowd flags are removed; the theme can no longer be changed mid-match (T key locked); the KOTH button and captions are moved clear of each other and the KOTH queue is locked so an empty queue can no longer start a match; the queue panel is moved below the Cloud9 logo; a miss always costs −60 hype; and the HARD rhythm gets syncopated patterns (off-beat notes) so it is no longer predictable.
+- **15 new rolling chiptunes, echo twist, 9 wild cards (rev76–rev79):** every difficulty now rolls its own 5 songs — EASY gets 5 bright major-key chiptunes (Sunny, Breeze, Meadow, Picnic, Playtime, 100 BPM), NORMAL gets 5 energetic ones (Highway, Citylight, Stadium, Neon, Voltage, 120 BPM), HARD gets 5 driving minor-key ones (Rampage, Dreadnought, Champion, Swagger, Stalker, 140 BPM) — each deck shuffles and reshuffles when exhausted, so no song repeats twice in a row; sudden death still plays the ORIGINAL track and the 9 esports songs stay available from the SONG picker. The SILENT twist is removed and replaced by **ECHO** (every PERFECT hit earns +50% bonus hype, with an ECHO +50 pop). The mystery wheel now holds 9 wild cards — Double, Speed, Gold, Storm, plus **Blind Beat** (ghost notes, faintly visible until 150 ms before the hit), **Combo Rush** (combo +2 per hit), **Double Notes** (denser pattern), **Slow Mo** (BPM −20) and **Perfect Only** (only PERFECT earns hype) — all active only in the mystery round. Verified: 0 JS errors, all 15 new songs play in their difficulty, sudden death still ORIGINAL, all 9 wild cards appear. The service worker cache is bumped to rev79. Live commit `af28c850`, index.html 4.022.453 byte, md5 `ddc956cb2f7762dad4c3634adfc19fd7`.
 - **Colorblind mode** (palette swap + shapes on the CALL buttons) and
   **offline play** (service worker + manifest; the single file makes
   zero network requests while playing).
@@ -241,8 +247,10 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   The Junie evidence for v7.4–rev13 is preserved in `.junie/`. Early
   prototypes (v1–v7.3) were built with Claude's assistance; from v7.4
   through rev13, implementation went through Junie — after that Junie's
-  quota ran out, so rev14–rev28 were built directly (see the honest note
-  above).
+  quota ran out, so rev14–rev44 were built directly (see the honest note
+  above). The rev59 crowd was drawn by Claude and verified line by line
+  against the real code before merging; the rev57 cheer and the rev60
+  music work were built directly on top of it.
 - **Verified:** logic suite 41/41, end-to-end 52/52 plus an independent
   69/69 probe, 0 page errors; rev16 re-verified (syntax 5/5, logic 41/41,
   end-to-end 18 checks + 6 loss-flow checks); rev17 re-verified (25/25
@@ -282,7 +290,14 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
   theme's group, HARD + sudden death play music1, SONG picks override
   difficulty, trumpet lead clearly audible but balanced in the offline
   render, no rival-game name in the game or the docs).
-  One file, about 3.9 MB (rev28).
+  rev57 re-verified (cheer triggers on the real round-win path, 2.6 s,
+  9 fans, coach once, 0 neck gaps across all cheer frames, 0 page errors);
+  rev59 re-verified (Claude crowd merged with the rev57 cheer: 0 JS errors,
+  25/25 themes load, jersey numbers 1–9 all different, 9 fans per theme);
+  rev60 re-verified (9 new esports songs play with beatbox drums, sudden
+  death + HARD sample-identical to rev59, ORIGINAL never picked on
+  EASY/NORMAL over 1,000 simulated picks, cheer still works, 0 page errors).
+  One file, about 4.0 MB (rev60).
 
 ### Links
 

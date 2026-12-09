@@ -1,6 +1,8 @@
 # HYPE CALL — AI Workflow Story (a comic in words)
 
-*How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 12 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
+*How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
+
+> **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–28 (5–6 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
 
 ---
 
@@ -97,59 +99,13 @@
 
 ---
 
-## PANEL 9 — "THE LAG HUNT"
-
-**Scene:** ILHAM's phone, stuttering. The beat phase crawls. The career pill is clipped off the edge of the screen.
-
-**ILHAM:** "Lancar sih, tapi masih nge-lag di desktop mode. Dan tombolnya kepotong."
-**MAX (narrating):** "He said 'lancar' — and then, in the same breath, told us where it still hurt. The probe reproduced it in minutes: the beat phase was the heaviest, the desktop-tall canvas was painting 4.41 megapixels per frame, and the LOW mode detector had a bug — it never switched on when frames ran over 100 milliseconds. The safety net had a hole in it."
-
-**What happened:** Junie rebuilt the LOW detector from scratch, capped the backing store at 1.5 megapixels, strengthened LOW mode, cached the gradients and Path2D shapes, and fixed the career pill and initials logo in portrait. Paired verification against v8.4: desktop-tall ran 4.1–4.5× faster, LOW mode 100% against 0% before. The push was paused by a security notice on the fresh clone — Ilham chose to continue in the same clone, and it went through. Then the finger test: **"lancar" — smooth — and two players on one phone works.** The evidence for the two portrait fixes is in `.junie/screenshots/`.
-
-**Lesson:** The player found the bug. The probe proved it. The fix was measured, not hoped for.
-
----
-
 ## EPILOGUE — "THE WORKFLOW, IN ONE PANEL"
 
 **ILHAM** (holding his phone, the game live on it): "We built this from a phone. No PC. No team. Just us."
 **MAX:** "And a fox."
 
-**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Twelve Junie versions in one day — v7.4 to v8.5. Zero errors shipped. One fox, finally looking like himself.
-
-**After this story:** v8.6 (light esports branding — 15 new scenario cards, CLOUD9 as the default theme, booth theme cycling) was built by Claude, not Junie. It is in the README's honest tool history, not in this comic. The full build evidence — every brief, every verification script, the v8.5 screenshots — is in `.junie/`.
+**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
 
 **Tools used:** Junie (JetBrains AI Ultimate) for every build since v7.4, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*
-
----
-
-## AFTERWORD — v9.3.0 (6 December 2026)
-
-*The story did not end at v8.6. The game kept growing: attract mode, King
-of the Hill hardening, 13 new FOXY lines, a colorblind mode, an offline
-service worker — and then Junie's quota ran out on 5 December, mid-release.
-The last three revisions were built directly, without Junie: rev14 (9 fixes
-from an independent code review), rev15 (a wild card, a mystery round
-and a FOXY challenge in every match) and rev16 (one more FOXY line —
-see below). The old line 3 was retired and
-replaced by three new dare lines. v9.3.0 went live on 6 December, verified
-in a real browser like every version before it — and the Junie evidence
-for v7.4–rev13 is still in `.junie/`, untouched.*
-
-*One honest correction to this story: early prototypes (v1–v7.3) were
-built with Claude's assistance; from v7.4 onward, all implementation
-went through Junie. Junie built every major feature in this comic —
-the crowds, the audio system, attract mode, King of the Hill, FOXY —
-and the evidence for it is in `.junie/`. Claude's role after v7.4 was
-reviews only, never code edits.*
-
-*Then came rev16, the same day: one more FOXY line — "Maybe you can
-try again for the best" (line 28), spoken at the loss / game-over
-moment as a rematch dare, joining lines 26–27 in the rematch rotation.
-It was built directly, like rev14 and rev15, because Junie's quota
-was still out — and verified the same way in a real browser (syntax
-5/5, logic 41/41, end-to-end 18 checks + 6 loss-flow checks, 0 page
-errors). v9.3.0 now has 28 FOXY lines (83 voice clips) in one
-3,278,431-byte file, live and md5-verified.*

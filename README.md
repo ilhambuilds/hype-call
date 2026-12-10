@@ -29,7 +29,7 @@ Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — at
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev82** — one self-contained HTML file, about
+Current version: **v9.3.0 rev86** — one self-contained HTML file, about
 **4.0 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
 Once loaded it needs no internet to play.
 
@@ -92,6 +92,9 @@ itself while nobody is playing.
   end screen shows a QR code linking to a shareable coach card with your
   match stats — a winner card for every winner, a gold champion card for
   the King of the Hill champion, a legendary card for a HARD-mode champion.
+  Since rev86 the end screen also shows a per-player DEBRIEF: accuracy,
+  CALL win rate, a big S/A/B/C rank, PERFECT/GOOD/MISS counts, best combo
+  and total hype — all from the real match, no invented numbers.
   No crowns anywhere: the EASY champion lifts a small trophy with one hand
   (eyes open), the NORMAL champion holds a big trophy with both hands (eyes
   closed, smiling), the HARD champion lifts two trophies (eyes open). The
@@ -161,7 +164,7 @@ itself while nobody is playing.
   `card.html` and the manifest are cache-first with `ignoreSearch`, so
   `card.html` matches the cached card with any query string — and with any
   `#c=...` fragment too (fragments are never sent to the server or the
-  cache). Cache version `rev82`.
+  cache). Cache version `rev86`.
 - **LOW mode:** automatic on weak devices (fewer particles, lighter
   audio) — the beat grid and timing windows never change. Since rev82
   the doodles stay visible in LOW mode too (lightweight crowd doodles

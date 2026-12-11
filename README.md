@@ -29,7 +29,7 @@ Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — at
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev110** — one self-contained HTML file, about
+Current version: **v9.3.0 rev112** — one self-contained HTML file, about
 **3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
 Once loaded it needs no internet to play.
 
@@ -74,14 +74,15 @@ itself while nobody is playing.
   automatically.
 - **Two humans, one phone:** both coaches play on the same screen, each
   with their own lane and beat button.
-- **FOXY, the coach mascot:** 28 spoken lines (3 pitch variants each,
-  12 fps lip-sync), pixel trophies and medals on the end screen, and a
-  pixel-art crowd that reacts to the match.
-- **10 synthesized chiptune patterns** (WebAudio, no audio files), tempo
-  set by difficulty. EASY/NORMAL roll the patterns of the current theme's
-  vibe group from a shuffled deck (a different pattern each round); HARD
-  and sudden death keep the original pattern. The pause-menu SONG picker
-  (AUTO + 11 entries) overrides everything. Menu / attract music is the
+- **FOXY, the coach mascot:** 28 lines (27 active — line 3 retired),
+  3 pitch variants each, 81 clips + WIN/LOSE, 12 fps lip-sync, pixel
+  trophies and medals on the end screen, and a pixel-art crowd that
+  reacts to the match.
+- **25 synthesized chiptune patterns** (WebAudio, no audio files), tempo
+  set by difficulty. EASY, NORMAL and HARD each roll their own 5-song deck
+  from a shuffled deck (a different pattern each round); sudden death keeps
+  the ORIGINAL track. The pause-menu SONG picker (AUTO + 25 entries)
+  overrides everything. Menu / attract music is the
   CC0 track "Chip Tune Beat" — see `CREDITS.md`.
 - **King of the Hill:** the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor. Up to 8
@@ -104,8 +105,9 @@ itself while nobody is playing.
   frame — tap it to add your photo from the camera or gallery; the photo
   is downscaled to 200x200 and stored only in localStorage on your own
   phone, never uploaded and never put in the QR link.
-- **Surprises in every match:** a wild card (one per match — DOUBLE HYPE,
-  SPEED UP, GOLD FEVER, SILENT NIGHT, HYPE STORM), a mystery round (twist
+- **Surprises in every match:** a wild card (one per match — one of nine:
+  DOUBLE HYPE, SPEED UP, GOLD FEVER, HYPE STORM, BLIND BEAT, COMBO RUSH,
+  DOUBLE NOTES, SLOW MO, PERFECT ONLY), a mystery round (twist
   hidden until the round starts), and a FOXY challenge in round 2 (bonus
   hype for a streak goal).
 - **25 arena themes** (default CLOUD9) and **51 situation cards**; a theme
@@ -117,8 +119,9 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (rev28), so a previously opened card loads
-  offline; the first scan still needs internet on the player's phone (see
+  `card.html` is cached too (cache rev112; index.html + card.html are
+  network-first, the manifest cache-first), so a previously opened card
+  loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
@@ -161,10 +164,18 @@ itself while nobody is playing.
   account. Clearing site data wipes the booth leaderboard.
 - **Service worker:** `index.html` is network-first (a new deploy lands on
   the next navigation while online, cached copy served offline);
-  `card.html` and the manifest are cache-first with `ignoreSearch`, so
-  `card.html` matches the cached card with any query string — and with any
-  `#c=...` fragment too (fragments are never sent to the server or the
-  cache). Cache version `rev110`.
+  `card.html` is network-first too, cached under its stripped URL with
+  `ignoreSearch`, so `card.html` matches the cached card with any query
+  string — and with any `#c=...` fragment too (fragments are never sent to
+  the server or the cache). The manifest is cache-first. Cache version
+  `rev112`.
+- **Deploy check (runbook):** install uses `cache.addAll`
+  (all-or-nothing — if one asset 404s, the whole install fails silently
+  and the old worker keeps serving the old game), so after every push
+  verify all three URLs return 200:
+  `curl -I https://ilhambuilds.github.io/hype-call/index.html`,
+  `curl -I https://ilhambuilds.github.io/hype-call/card.html`,
+  `curl -I https://ilhambuilds.github.io/hype-call/manifest.webmanifest`.
 - **LOW mode:** automatic on weak devices (fewer particles, lighter
   audio) — the beat grid and timing windows never change. Since rev82
   the doodles stay visible in LOW mode too (lightweight crowd doodles
@@ -173,12 +184,34 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev28 (7 December 2026):
+ships. Latest numbers, rev110–rev112 (11 December 2026):
+
+- **rev112 (live):** **0 JS errors**; full NORMAL match won **3-0** through
+  to the debrief at 360×640 and 1280×720; SOLO without joining now records
+  the leaderboard and renders a decodable card QR (audit F-3); KOTH
+  auto-advances to the next challenger (~3 s, no tap); adaptive effects
+  measured — weak-device profile 0 particles even during HYPE BURST,
+  strong profile up to 150.
+- **rev110:** **0 JS errors** across load, attract, initials, demo, beat,
+  end screen and all toggles; full NORMAL match won **3-0** through to the
+  debrief at 360×640 (ACC 89%), end screen reached at 1280×720; attract
+  renders in CLOUD9/BRICK/SUNSET/ARCADE at both sizes.
+- **rev111 (attract first-paint fix):** **0 JS errors**; full NORMAL match
+  **3-0** to the debrief at 360×640 (ACC 99%) and 1280×720 (ACC 83%);
+  first paint already shows FOXY + title (empty-background phase 0 ms
+  headless, was 271–1,296 ms in rev110 under CPU throttling).
+- **Honest caveat:** sound and real-phone FPS for rev110–rev112 still
+  await the builder's finger playtest on a real phone. Headless numbers
+  do not prove phone performance, so no real-phone claim is made for
+  these revisions yet.
+
+Earlier gates, rev28 era (7 December 2026):
 
 - **Release gate, rev27:** **66/66 PASS**, 0 browser errors
   (`tests/probe-rev27.mjs`) — syntax 5/5, all 25 themes map to valid
   song indices, EASY/NORMAL roll the current theme's group, HARD + sudden
-  death play the original pattern.
+  death play the original pattern (true at rev27; HARD has rolled its own
+  5-song deck since rev90, sudden death keeps the ORIGINAL track).
 - **Regression, rev19:** **42/42 PASS** (`tests/probe-rev19.mjs`) —
   end screen waits for FOXY's line, per-difficulty BPM (100/120/140,
   sudden death 160), rematch cycle [28,26,27].
@@ -192,7 +225,8 @@ ships. Latest numbers, rev28 (7 December 2026):
 - **Service worker, rev28 §2.7:** **13/13 PASS**
   (`tests/probe-2-7.mjs`) — `card.html` cached, served offline with a
   different query string (`ignoreSearch`), end-screen note visible.
-- **Listen test, rev27:** all 10 songs render offline; RMS 0.0922–0.0945
+- **Listen test, rev27 (10 songs then — the game has 25 since rev90):**
+  all 10 render offline; RMS 0.0922–0.0945
   (spread 1.02×, comparable volumes); lead clearly audible (lead/rhythm
   RMS 0.240); peaks 1.017–1.158 with only 1–16 transient samples ≥0.999
   out of ~485k — no audible clipping.
@@ -274,9 +308,10 @@ install chromium`) and point the import at your install — see
 - **No real playtest data yet.** The Impact numbers in the Devpost
   write-up (matches per hour, rematch rate) are design targets until
   strangers play it at a real booth — see `docs/playtest/PLAYTEST.md`.
-- **Small-screen cosmetics:** at 360×640 the jackpot label can clip
-  (~30 px) and call-button labels can overflow slightly; the "CHAMPION
-  x1" badge can overlap MATCH STATS on desktop. Gameplay is unaffected.
+- **Small-screen cosmetics:** the 360×640 end screen, debrief and attract
+  cards were re-laid-out and screenshot-verified in rev112. (The old MATCH
+  STATS block was replaced by the DEBRIEF panel in rev86, so the old
+  "CHAMPION x1 overlaps MATCH STATS" desktop issue no longer applies.)
 - **Two-player vs CPU:** the end-screen headline and FOXY line differ by
   mode (rev25/rev26) — a 2-player win says "You're the winner!" with
   FOXY line 12; a CPU win keeps the [12,25] rotation.
@@ -301,7 +336,7 @@ code; the single recorded track is the CC0 menu song credited in
   performance fixes, attract mode, KOTH hardening and FOXY lines 13–27
   (line 28 came later, in rev16, built directly).
   The evidence (task briefs, logs, screenshots) is preserved in
-  `.junie/` — 20 briefs plus verification runs.
+  `.junie/` — 17 briefs + 3 build reports (20 files) plus verification runs.
 - **Honest note:** Junie's quota ran out on 5 December 2026, so revisions
   rev14–rev28 were built directly, without Junie, and verified the same
   way in a real browser. That includes the wild card / mystery round /
@@ -310,13 +345,25 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
+- **After rev28 (rev29–rev112):** the live game is rev112, built on a new
+  Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
+  (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
+  findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
+  particle effects device-adaptive. Junie's quota has stayed out since
+  5 December 2026 (~22:44 WIB), so rev29–rev112 were built directly by
+  Muse (my agent AI), with Claude reviewing and polishing the code — no
+  Junie build has run since rev13. In one line: Built with Claude and
+  JetBrains Junie — and finished with my agent AI, Muse.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
-  (v1–v7.3) and a reviewer afterwards — it never edits game code directly.
+  (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
+  whenever Junie's quota runs out.
 - **JetBrains IDEs:** WebStorm was used for the repo work alongside Junie.
   JetBrains Air was not used.
 - Every version is verified in a real browser (full match lifecycle, CPU
-  accuracy bands, live audio) and playtested on a real phone before it
-  ships. Everything else is vanilla: one HTML file, Canvas 2D, and
+  accuracy bands, live audio) before it ships; versions through rev28
+  were also playtested on a real phone, and the rev110–rev112 real-phone
+  finger playtest (sound + FPS) is still pending. Everything else is
+  vanilla: one HTML file, Canvas 2D, and
   WebAudio. No frameworks, no external assets, no copied code.
 
 ## What changed in rev28 (7 December 2026)
@@ -340,12 +387,17 @@ code; the single recorded track is the CC0 menu song credited in
   change.
 - **Balance rebalanced** (fix-plan 2.4, rev29): CALL bonus +200 → +400
   hype — see Tests above.
-- **HARD + sudden death still play the original pattern** — the fix-plan's
-  peak-moment song variety (§2.5) is waiting on the owner's choice of 2
-  songs.
+- **HARD now rolls its own 5-song deck** (rev90: Rampage, Dreadnought,
+  Champion, Swagger, Stalker); sudden death still plays the ORIGINAL
+  track.
 
 ## Revision history (short)
 
+- **rev29–rev112** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+  CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
+  Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
+  attract first-paint fix; rev112 audit fixes + device-adaptive effects.
+  Built directly by Muse; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain
   .07 → .12, same music1 lead sound).

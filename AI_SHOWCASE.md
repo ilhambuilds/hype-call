@@ -2,7 +2,7 @@
 
 *How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
-> **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–28 (5–6 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
+> **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–112 (5–11 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
 
 ---
 
@@ -93,7 +93,7 @@
 
 **VERIFIER:** "Resemblance: PASS. The v8.3 complaint is fixed."
 
-**What happened:** Junie redrew FOXY from the reference — bigger on the attract screen (about 1.5×), navy cap with light-blue brim, navy Cloud9 tracksuit, pink megaphone raised, big smile, sparkles, and it bounces. On a real Hype Burst it jumps above the banner. On the end screen after a win it's big and alive, confetti falling. After a loss it lowers the megaphone, ears droop, small frown — it consoles you. Then the runtime restarted and killed Junie mid-run again — no final report, second time. The file survived on disk, 125,251 bytes, and the independent verifier checked it anyway: **lifecycle 40/40, audio 19/19, CPU EASY 51% / NORMAL 69% / HARD 92%, frame time +0.7ms attract / +0.8ms beat, 0 errors, 0 external requests. Verdict: LOLOS. Safe to push.** Pushed and live on GitHub Pages the same evening, hash verified.
+**What happened:** Junie redrew FOXY from the reference — bigger on the attract screen (about 1.5×), pink cap with cyan brim, cyan-pink tracksuit, pink megaphone raised, big smile, sparkles, and it bounces. On a real Hype Burst it jumps above the banner. On the end screen after a win it's big and alive, confetti falling. After a loss it lowers the megaphone, ears droop, small frown — it consoles you. Then the runtime restarted and killed Junie mid-run again — no final report, second time. The file survived on disk, 125,251 bytes, and the independent verifier checked it anyway: **lifecycle 40/40, audio 19/19, CPU EASY 51% / NORMAL 69% / HARD 92%, frame time +0.7ms attract / +0.8ms beat, 0 errors, 0 external requests. Verdict: LOLOS. Safe to push.** Pushed and live on GitHub Pages the same evening, hash verified.
 
 **Lesson:** The agent died twice. The file didn't. The fox finally looks like himself — and Ilham's own phone playtest is still the final judge.
 
@@ -106,6 +106,6 @@
 
 **The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
 
-**Tools used:** Junie (JetBrains AI Ultimate) for every build since v7.4, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
+**Tools used:** Junie (JetBrains AI Ultimate) for the v7.4–rev13 builds, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. After Junie's quota ran out on 5 December 2026, rev14–rev112 were built directly by Muse, with Claude reviewing — including the live rev112, built on a Claude v10 base. Built with Claude and JetBrains Junie — and finished with my agent AI, Muse. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*

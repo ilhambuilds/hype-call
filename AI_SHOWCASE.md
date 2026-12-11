@@ -28,7 +28,7 @@
 
 **What happened:** The first successful Junie run ever on this machine: a test file, exit 0. Then the real work began. v7.4 polish, v7.5 three killer features (crowd mic, adaptive bot, live commentator), v7.8 six more (King of the Hill, Hype Burst, Cloud9 theme, crowd polish, particles, glowing notes). Every build followed the same loop: **brief → Junie builds → Junie verifies → Max verifies independently → push → Ilham finger-playtests on his phone.**
 
-**The rule that made it work:** Junie gets a fresh one-time token per run, read from stdin, never written to any file. The builder never pushes. Max re-verifies everything personally before anything goes live.
+**The rule that made it work:** Junie runs with a token supplied per run, never written to any file. The builder never pushes. Max re-verifies everything personally before anything goes live.
 
 ---
 
@@ -104,8 +104,10 @@
 **ILHAM** (holding his phone, the game live on it): "We built this from a phone. No PC. No team. Just us."
 **MAX:** "And a fox."
 
-**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
+**The workflow:** Ilham decides. A written brief decides the rest. Junie builds (a token supplied per run, never written to any file). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
 
 **Tools used:** Junie (JetBrains AI Ultimate) for the v7.4–rev13 builds, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. After Junie's quota ran out on 5 December 2026, rev14–rev118 were built directly by Muse, with Claude reviewing and polishing — including the live game rev116 (Claude v10 base at rev110, arena spectacle by Claude at rev113–rev114, verified before merging; rev116 clearer HOW TO PLAY screen) and the rev117–rev118 coach-card redesign (15-crowd group-selfie front, pixel trophy FOXY only for a top champion streak, rarity ladder up to a holographic legendary card, front and back the same size on screen and in A4 print). Built with Claude and JetBrains Junie — and finished with my agent AI, Muse. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*
+
+> Name note: "Max" in this file and the older `.junie/` briefs is Muse, Ilham's personal agent AI — the same agent, under the name it used in early December.

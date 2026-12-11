@@ -29,11 +29,14 @@ domain. Only one third-party asset is shipped in the game.
 
 ## Made by us (no third-party source)
 
-- **Match music:** all 10 chiptune patterns are synthesized live by code
-  in `index.html` (WebAudio oscillators, no audio files): the original
-  `music1` pattern plus 9 patterns written for this game (Practice Room,
-  Warmup Rush, Lobby Loop, Clutch Time, After Party, Drive, Groove, Hero,
-  Night). No recorded track is used in matches.
+- **Match music:** all 25 chiptune songs are synthesized live by code
+  in `index.html` (WebAudio oscillators, no audio files): 5 EASY songs,
+  5 NORMAL songs, 5 HARD beatbox songs (Rampage, Dreadnought, Champion,
+  Swagger, Stalker), 9 esports songs, and the ORIGINAL track kept for
+  sudden death. Earlier patterns (Practice Room, Warmup Rush, Lobby Loop,
+  Clutch Time, After Party, Drive, Groove, Hero, Night) were part of the
+  pre-rev90 set. No recorded track is used in matches; the menu track
+  above (CC0) is the only recorded audio in the game.
 - **FOXY mascot:** sprite drawn in-house (WebP, 386×480, embedded in
   `index.html`). FOXY's voice lines (28 lines, 3 pitch variants each) are
   generated voice clips, embedded as base64 blobs — no third-party

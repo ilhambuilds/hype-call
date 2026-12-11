@@ -1,7 +1,13 @@
 # HYPE CALL — Final checklist before submit (fix-plan §8)
 
 Target: everything done ≥3 days before the submit deadline **13 Jan 2027
-02:00 WIB**. Judging 27 Jan–3 Feb 2027, winners ~8 Feb 2027.
+02:00 WIB**. Judging 28 Jan–4 Feb 2027, winners 9 Feb 2027 03:00 WIB.
+
+> Status update 11 December 2026: game **rev116** + coach card **rev118**
+> are live and final; demo trailer (https://youtu.be/gigHS5oG594) and AI
+> Workflow Story (https://youtu.be/wOolnYhb4RA) are uploaded. The rev28
+> checklist below is the historical record; the Devpost submission can be
+> edited until the deadline.
 
 ## Done (rev28, 7 Dec 2026)
 
@@ -77,20 +83,17 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 - [ ] **§2.5 Peak-moment song variety:** HARD + sudden death still play
   the original pattern only. Needs ilham to choose the 2 songs — do not
   guess.
-- [ ] **§6 Demo video (≤3 min):** DEFERRED — trailer v5.3 retake is gated
-  on the FINAL game + ilham's finger playtest. Shot plan is in the fix
-  plan §6 (0:00–0:15 hook into a duel; 0:15–1:15 one full duel; 1:15–2:00
-  booth loop; 2:00–2:40 JetBrains evidence; 2:40–3:00 problem + audience).
-  [VIDEO LINK] in the write-up is still TBD.
+- [x] **§6 Demo video:** DONE 11 Dec 2026 — trailer v8 recorded from
+  rev116 and uploaded public: https://youtu.be/gigHS5oG594 ; AI Workflow
+  Story v15: https://youtu.be/wOolnYhb4RA
 - [ ] **§7 Playtest (10–20 strangers):** ilham's job — sheet is ready
   (`PLAYTEST-SHEET.md`). Results replace the Impact design targets in the
   write-up with real numbers.
 - [ ] **Ilham's finger playtest** of live rev29 on his phone (the gate
   for the trailer retake).
-- [ ] **Devpost submit:** draft 1333749 (only the demo video field is
-  filled — trailer v5.2). Swap in the v5.3 link when the retake is
-  uploaded, paste write-up REVISI 14, submit by **13 Jan 2027 02:00 WIB**
-  (target ≤10 Jan).
+- [ ] **Devpost submit:** draft 1333749 — final write-up prepared with
+  the new trailer + workflow links; submit by **13 Jan 2027 02:00 WIB**
+  (target ≤10 Jan), editable until the deadline.
 
 ## Not done on purpose
 

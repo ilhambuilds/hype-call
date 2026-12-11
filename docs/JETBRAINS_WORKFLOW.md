@@ -9,15 +9,19 @@ against a commit, a file in this repo, or a screenshot are written here.
 - **v1–v7.3:** built with Claude (Anthropic) from the author's design spec.
 - **v7.4–rev13:** built with **JetBrains Junie** (AI coding agent), under
   the All Products Pack + AI Ultimate licences redeemed 1 December 2026.
-  Evidence is preserved in `.junie/` (20 task briefs, run logs,
+  Evidence is preserved in `.junie/` (17 task briefs + 3 build reports, run logs,
   verification scripts, screenshots).
-- **rev14–rev28:** built **directly, without Junie** — Junie's quota ran
-  out on 5 December 2026 ("Insufficient account balance. All tokens in
-  your account have been spent."), and the owner approved direct work
-  while the quota is out. These revisions were verified the same way, in
-  real headless Chromium, and the live files are md5-verified.
-- **Claude after v7.4:** review and assessment only. Claude never edits
-  game code directly.
+- **rev14–rev116 (game) + rev117–rev118 (coach card):** built
+  **directly, without Junie** — Junie's quota ran out on 5 December 2026
+  ("Insufficient account balance. All tokens in your account have been
+  spent."), and the owner approved direct work while the quota is out.
+  These revisions were verified the same way, in real headless Chromium,
+  and the live files are md5-verified. Current live build (11 December
+  2026): game rev116 + coach card rev118.
+- **Claude after v7.4:** review and assessment, plus the arena spectacle
+  layer (rev113–rev114) built from a written brief and verified
+  independently before merging. Claude never edits game code outside a
+  briefed, verified merge.
 - **JetBrains Air:** not used.
 
 ## Timeline
@@ -31,12 +35,12 @@ against a commit, a file in this repo, or a screenshot are written here.
 | 1–4 Dec 2026 | v7.9–v8.9.x: commentator rework, FOXY redraws, voice + lip-sync, performance fixes | Junie |
 | 4–5 Dec 2026 | v9.0–v9.3.0, rev13: attract mode, KOTH hardening, FOXY lines 13–27 | Junie |
 | 5 Dec 2026 ~22:44 | **Junie quota exhausted** — a rev14 relaunch failed at ~28 s with "Insufficient account balance". Re-probed 6 Dec ~16:09: authentication OK, quota still out. Not a login or certificate problem. | — |
-| 5–7 Dec 2026 | rev14–rev28 built directly (see the list below), each verified by headless-Chromium probes and md5-checked on the live site | Direct (Max) |
-| 7 Dec 2026 | This file written; rev28 live | Direct (Max) |
+| 5–11 Dec 2026 | rev14–rev116 built directly (see the list below for the rev14–rev28 era), each verified by headless-Chromium probes and md5-checked on the live site; coach card rev117–rev118 on 11 Dec | Direct (Max/Muse) |
+| 7 Dec 2026 | This file written; rev28 live (updated 11 Dec 2026: rev116 game + rev118 card live) | Direct (Max) |
 
 ## What Junie actually did (v7.4–rev13)
 
-The task briefs are the evidence: `.junie/briefs/` (20 files). Each brief
+The task briefs are the evidence: `.junie/briefs/` (17 briefs + 3 build reports). Each brief
 is the exact task Junie was given; the run logs (`.junie/*.log`) and the
 verification scripts (`.junie/verify/`) show what ran.
 
@@ -176,7 +180,7 @@ verified by headless-Chromium probes before push:
 |---|---|---|
 | Game code v1–v7.3 | Claude, from the author's design spec | Early commits |
 | Game code v7.4–rev13 | Junie | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
-| Game code rev14–rev28 | Built directly (Max), quota out | Commits on `main`, probe files in `tests/` |
+| Game code rev14–rev116 + card rev117–rev118 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
 | Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
 | Independent verification (all versions) | Max, headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
 | Decisions, briefs, finger playtests | ilham (solo builder, phone only) | Playtest record in `docs/playtest/PLAYTEST.md` |

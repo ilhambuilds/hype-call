@@ -1,4 +1,10 @@
-# Testing — HYPE CALL (v9.3.0)
+# Testing — HYPE CALL (game rev116 + coach card rev118)
+
+> Current live build: game **v9.4.3 rev116** + coach card **rev118**
+> (11 December 2026). Sections below dated 3–7 December 2026 are the
+> historical record of the v9.3.0 / rev14–rev29 era and are kept as-is;
+> later revisions were verified with the same probe approach before each
+> push (0 JS errors, full matches to debrief, md5-matched live files).
 
 How the game is tested, what is covered, and the measured results. No mocks:
 every test drives the REAL game (`index.html`) in a real browser and calls

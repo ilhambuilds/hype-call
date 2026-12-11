@@ -10,6 +10,9 @@ players, and keeps a local leaderboard for the booth.
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3,
 Event Mini Game**.
 
+- ▶️ **Demo trailer:** https://youtu.be/gigHS5oG594
+- 🤖 **AI Workflow Story:** https://youtu.be/wOolnYhb4RA
+
 ![HYPE CALL — title screen with FOXY](docs/screenshots/hype-call-title.png)
 
 ![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
@@ -189,7 +192,8 @@ itself while nobody is playing.
   the menu track is the one embedded recording (CC0, see `CREDITS.md`);
   FOXY's lines are embedded voice clips (83 blobs + menu track); all sound
   effects are synthesized. No audio files are fetched at runtime.
-- **Data:** leaderboard, King of the Hill queue, daily board, settings and
+- **Data:** leaderboard, King of the Hill queue, the booth day board
+  (a same-day results board, not a Daily mode), settings and
   streaks live in `localStorage` on the booth device — no server, no
   account. Clearing site data wipes the booth leaderboard.
 - **Service worker:** `index.html` is network-first (a new deploy lands on

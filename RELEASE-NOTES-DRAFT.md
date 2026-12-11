@@ -305,6 +305,7 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
 ### Links
 
 - Play: https://ilhambuilds.github.io/hype-call/
-- Trailer: https://youtu.be/c_nHGclMyzo
+- Trailer: https://youtu.be/gigHS5oG594
+- AI Workflow Story: https://youtu.be/wOolnYhb4RA
 - Logic tests: `TESTING.md`
 - Design decisions: `docs/DESIGN_DECISIONS.md`

@@ -30,7 +30,7 @@ Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — at
 4. Win 3 rounds to become Coach of the Booth.
 
 Current version: **v9.3.0 rev112** — one self-contained HTML file, about
-**3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
+**3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~454 KB).
 Once loaded it needs no internet to play.
 
 ## How to play
@@ -89,7 +89,7 @@ itself while nobody is playing.
   coaches can join the queue from the name screen; when the champion wins,
   a 3-second NEXT CHALLENGER countdown brings the next player in. The
   champion's streak is tracked.
-- **Coach card (`card.html`, ~485 KB, self-contained):** after a match, the
+- **Coach card (`card.html`, ~454 KB, self-contained):** after a match, the
   end screen shows a QR code linking to a shareable coach card with your
   match stats — a winner card for every winner, a gold champion card for
   the King of the Hill champion, a legendary card for a HARD-mode champion.

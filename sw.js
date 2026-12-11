@@ -9,7 +9,7 @@
 // card.html is cached under its stripped URL (ignoreSearch) because the
 // end-screen QR encodes an absolute URL with query params (?n=...&w=...),
 // so card.html?n=... matches the cached copy.
-const CACHE_VERSION = 'rev116';
+const CACHE_VERSION = 'rev117';
 const cachePrefix = `hype-call:${self.registration.scope}:`;
 const cacheName = cachePrefix + CACHE_VERSION + '-offline-game';
 const assets = ['index.html', 'card.html', 'manifest.webmanifest'];

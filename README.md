@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev120** (game) + coach card **rev118** — one
+Current version: **v9.4.3 rev121** (game) + coach card **rev118** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -155,15 +155,16 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev120; index.html + card.html are
+  `card.html` is cached too (cache rev121; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
   lock. **Board mode** (`?board=1`): live Top 10 on a second monitor.
-- **CSV export** (`hypecall-booth.csv`) of booth results from the operator
-  panel.
+- **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
+  panel, with the event name in the filename, in metadata rows and in a
+  leading `event` column on both tables.
 - **Adaptive performance:** the game watches its own frame rate and drops
   to a light mode on weak devices, so the beat stays on time even on a
   low-end phone. A 4-tap calibration in Settings measures audio latency.
@@ -221,8 +222,20 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev120 (11 December 2026):
+ships. Latest numbers, rev110–rev121 (11 December 2026):
 
+- **rev121 (game):** CSV export now carries the operator EVENT NAME.
+  Before rev121 the event name was saved (`hc_event`) and shown on the
+  board screen and the card QR, but the CSV had no event column and a
+  fixed `hypecall-booth.csv` filename. Now the CSV starts with
+  `event`/`exported` metadata rows (so the event shows even with no
+  matches played yet), both tables gain a leading `event` column with
+  all previous columns unchanged after it, and the filename is
+  `hypecall-booth-<event>.csv` (sanitised slug; plain
+  `hypecall-booth.csv` when no event is set). Verified headless with a
+  real download: event CLOUD9 → `hypecall-booth-cloud9.csv` containing
+  `"event","CLOUD9"`, with and without match data, **0 JS errors**.
+  Service-worker cache bumped to rev121.
 - **rev120 (game):** the operator panel gains a dedicated **KOTH
   DIFFICULTY** control (EASY/NORMAL/HARD). Before rev120 the only
   difficulty select was labelled CPU DIFFICULTY and was disabled while
@@ -377,7 +390,7 @@ install chromium`) and point the import at your install — see
    CPU difficulty, King of the Hill on/off, and the booth controls.
 5. **Reset the champion:** only from the operator panel (deliberate — the
    public screen has no delete button, so a visitor cannot wipe the hill).
-6. **Export results:** the operator panel downloads `hypecall-booth.csv`
+6. **Export results:** the operator panel downloads `hypecall-booth-<event>.csv`
    (initials, wins, best combo).
 7. That is it. Matches auto-reset to the attract screen, so the next
    players can walk up and press PLAY. **Do not clear site data on the
@@ -441,7 +454,7 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev120):** the live game is rev120, built on a new
+- **After rev28 (rev29–rev121):** the live game is rev121, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -454,7 +467,7 @@ code; the single recorded track is the CC0 menu song credited in
   from the KOTH end/leaderboard/QR screen; rev120 added the operator
   KOTH DIFFICULTY control.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev120 were built directly by Muse (my agent AI), with Claude
+  rev29–rev121 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -497,7 +510,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev120** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev121** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;

@@ -1,6 +1,6 @@
-# Testing — HYPE CALL (game rev120 + coach card rev118)
+# Testing — HYPE CALL (game rev121 + coach card rev118)
 
-> Current live build: game **v9.4.3 rev120** + coach card **rev118**
+> Current live build: game **v9.4.3 rev121** + coach card **rev118**
 > (11 December 2026). Sections below dated 3–7 December 2026 are the
 > historical record of the v9.3.0 / rev14–rev29 era and are kept as-is;
 > later revisions were verified with the same probe approach before each

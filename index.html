@@ -4,7 +4,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>HYPE CALL</title>
-<meta name="version" content="9.4.3-rev120">
+<meta name="version" content="9.4.3-rev121">
 <!-- rev59: merge sorak rev57 (startCheer) ke file Claude d3qj; live tetap rev35, file ini preview only -->
 <!-- rev60: integrasi musik esports (9 lagu EASY/NORMAL baru + drum beatbox, HEROIC=[7,7], music/ORIGINAL tidak disentuh); live tetap rev35, preview only -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -660,8 +660,9 @@ function pruneMatches(matches){return Array.isArray(matches)?matches.filter(m=>m
 function matches(){return pruneMatches(readArray('hc_matches'))}
 function logMatch(){const l=matches();l.push({timestamp:new Date().toISOString(),winner:nmS(champ),rounds:wins.join('-'),duration:Math.max(0,Math.round((now()-matchStarted)/1000)),mode:hillMatch?'KOTH':cpu?'CPU':'2 PLAYER'});try{localStorage.setItem('hc_matches',JSON.stringify(pruneMatches(l)))}catch(e){}}
 function csvCell(value){const s=String(value??'');return '"'+s.replace(/"/g,'""')+'"'}
-function csvExportText(){const row=a=>a.map(csvCell).join(',');return [row(['initials','wins','best combo','best accuracy','perfects','date']),...lb().map(e=>row([e.n,e.w,e.combo??'',e.a,e.perfect??'',e.date??''])), '',row(['timestamp','winner','rounds','duration','mode']),...matches().map(m=>row([m.timestamp,m.winner,m.rounds,m.duration,m.mode]))].join('\r\n')+'\r\n'}
-function exportCSV(){const url=URL.createObjectURL(new Blob([csvExportText()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='hypecall-booth.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+/* rev121: event name operator masuk CSV (kolom event di kedua tabel) + filename; kolom lama tetap utuh sesudahnya */
+function csvExportText(){const row=a=>a.map(csvCell).join(',');return [row(['event',eventName]),row(['exported',new Date().toISOString()]),'',row(['event','initials','wins','best combo','best accuracy','perfects','date']),...lb().map(e=>row([eventName,e.n,e.w,e.combo??'',e.a,e.perfect??'',e.date??''])), '',row(['event','timestamp','winner','rounds','duration','mode']),...matches().map(m=>row([eventName,m.timestamp,m.winner,m.rounds,m.duration,m.mode]))].join('\r\n')+'\r\n'}
+function exportCSV(){const slug=eventName.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40),url=URL.createObjectURL(new Blob([csvExportText()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='hypecall-booth'+(slug?'-'+slug:'')+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let matchPerfect=[0,0];
 function np(){let t=S=='name'?'NEW CHALLENGERS ENTERING INITIALS':['wheel','call','reveal','ready','beat','resolve'].includes(S)?nmS(0)+' VS '+nmS(1)+' - ROUND '+round+' - '+wins[0]+':'+wins[1]:S=='end'?nmS(champ)+' IS COACH OF THE BOOTH':'WAITING FOR CHALLENGERS';try{localStorage.setItem('hc_now',t)}catch(e){}publishBoard()}
 /* Queue identities remain separate from initials. */

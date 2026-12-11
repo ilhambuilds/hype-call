@@ -41,7 +41,7 @@ domain. Only one third-party asset is shipped in the game.
   `index.html`). FOXY's voice lines (28 lines, 3 pitch variants each) are
   generated voice clips, embedded as base64 blobs — no third-party
   recording.
-- **Situation cards (51), arena themes (25), crowd, sound effects:**
+- **Situation cards (56), arena themes (26), crowd, sound effects:**
   all written / drawn / synthesized for this game.
 - **Coach card (`card.html`) and QR code:** generated in code from the
   match result; no external service.

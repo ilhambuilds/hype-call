@@ -60,7 +60,7 @@
   .qrbox{margin:18px auto 0;width:fit-content;background:#fff;border:4px solid #ffc93c;border-radius:18px;padding:12px;box-shadow:0 0 24px rgba(255,201,60,.35)}
   .qrbox img{display:block;width:min(52vw,210px);height:auto}
   .back-url{color:#9fb2ff;font-size:clamp(9px,2.6vw,11px);letter-spacing:1px;margin-top:12px}
-  .back-foot{margin-top:20px;font-size:clamp(8px,2.2vw,13px)}
+  .back-foot{margin-top:20px;font-size:clamp(6px,1.85vw,11px);letter-spacing:0;white-space:nowrap}
 
   /* ===== rev118 front: crowd design + rarity ladder (ilham-approved mockup) ===== */
   .card.front-card{background:linear-gradient(180deg,#0d1440 0%,#0a1030 55%,#101a52 100%);border:3px solid #ff2d95;padding:24px 18px 14px}
@@ -90,7 +90,9 @@
   .front-stats .v{font-size:clamp(14px,4.4vw,19px)}
   .crowd-wrap{margin:18px -18px 0;line-height:0}
   .crowd-wrap img{width:100%;height:auto;display:block;image-rendering:pixelated}
-  .front-foot{margin-top:12px;color:#9fb2ff;font-size:clamp(7px,2.4vw,11px);letter-spacing:1px;line-height:1.8;white-space:nowrap}
+  .front-foot{margin-top:12px;color:#9fb2ff;font-size:clamp(6px,2vw,10.5px);letter-spacing:.5px;line-height:2.06;white-space:nowrap}
+  /* rev124: Cloud9 booth edition pill, absolute so card height is unchanged */
+  .booth-pill{position:absolute;top:5px;right:10px;z-index:5;font-size:6.5px;letter-spacing:.08em;color:#00aeef;border:2px solid #00aeef;border-radius:999px;padding:3px 6px;background:rgba(10,22,40,.88);white-space:nowrap}
   .front-foot b{color:#ff2d95;font-weight:normal}
   /* ===== rev118 back: pixel style + rarity accents (ilham correction) ===== */
   .card.back-card{background:linear-gradient(180deg,#0d1440 0%,#0a1030 55%,#101a52 100%);border:3px solid #ff2d95;padding:24px 18px 18px}
@@ -167,6 +169,7 @@
   <div class="frame hard" id="frame">
     <div class="card front-card">
       <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+      <div class="booth-pill">CLOUD9 BOOTH EDITION</div>
       <div class="content">
         <div class="front-title">HYPE CALL</div>
         <div class="front-sub">COACH CARD</div>
@@ -174,7 +177,7 @@
           <img class="foxy-small" id="foxyImg" alt="FOXY">
           <div class="name-wrap"><svg class="pixel-crown" id="pixelCrown" viewBox="0 0 58 36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffd700" d="M4 30h50v6H4zM6 14h8v16H6zM25 6h8v24h-8zM44 14h8v16h-8zM10 8h6v8h-6zM42 8h6v8h-6zM26 0h6v8h-6z"/><path fill="#fff3b0" d="M8 16h4v12H8zM27 8h4v20h-4zM46 16h4v12h-4zM6 30h46v3H6z"/><path fill="#ff2d95" d="M26 18h6v6h-6z"/><path fill="#19d3ff" d="M11 21h4v4h-4zM43 21h4v4h-4z"/></svg><div class="front-name" id="playerName">AAA</div></div>
         </div>
-        <div class="tier-label" id="tierLabel">CHAMPION - NORMAL</div>
+        <div class="tier-label" id="tierLabel">BOOTH CHAMPION</div>
         <div class="front-streak hidden" id="streakLine">STREAK x3</div>
         <div class="mid-row">
           <div class="photo-box">
@@ -190,7 +193,7 @@
           </div>
         </div>
         <div class="crowd-wrap"><img id="crowdImg" alt="HYPE CALL crowd"></div>
-        <div class="front-foot"><b>ilhambuilds.github.io/hype-call</b><br><span id="frontEvent">CLOUD9 x JETBRAINS EVENT 2026</span></div>
+        <div class="front-foot"><b>ilhambuilds.github.io/hype-call</b><br><span id="frontEvent">CLOUD9 BOOTH EDITION &middot; JETBRAINS 2026</span></div>
       </div>
     </div>
   </div>
@@ -204,7 +207,7 @@
         <div class="back-sub">THINK YOU CAN TOP THAT?<br>PROVE IT.</div>
         <div class="qrbox"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbwAAAG8AQMAAACffoKcAAAABlBMVEURHFT///+MLKyVAAABuklEQVR42u2cQW7DMAwEiXxA//+lf+AkqEwu5Zx8qPYwglGkiucSLJgRJSfOZ+MIQEBAQEBAQEBAwH8DI8eYk58Xn//ynnbDd/IVDwcg4MMxszrOfDHnj++V+dQbyCrg3qxWJo/Iivo3My8NLVkFNMnqmGKQhZSsAhpmNR2g/pJVQEtfnQuuS1bTBPBVQIusRltG/bjoAwB6ZHUZ2gfQqivNLj5VwH2+el3pAEtW6y2yCrjVAXJ3IB212lbR9gjIKuDmtdURWlf1e79WWPgqoIGvTkddOgARqxjgAIDbHaBvqmYhzcTOG6irgAa+GiF1VbauZkTxVUAHB9ADV6N8oEI7zr7m4lMF3Le20hVWlLIuBouvAm7PaprqvTlQDkBdBXRwADlelYktAdCmFlkFNKmruowSa9XjgmQV0KSu5u7VfR5fBfSpq/XVr92A6y2yCri5rvZDVj+WV3LcmqwCmpxfXU5YpawG/VVADwdojdYIlVh8FdDOV/UU61kPtOKrgJ5Zbd0qffwKXwW0rauXBrQaS1YBnXxVd6+aAOCrgE59gPtj15pV6irg3qzyw3SAgICAgICAgICW4BtBao+OH+bJWQAAAABJRU5ErkJggg==" alt="Scan to play HYPE CALL"></div>
         <div class="back-url">ilhambuilds.github.io/hype-call</div>
-        <div class="foot back-foot">CLOUD9 x JETBRAINS EVENT 2026<small>HYPE CALL &middot; TWO COACHES. ONE BEAT.</small></div>
+        <div class="foot back-foot">CLOUD9 BOOTH EDITION &middot; TWO COACHES. ONE BEAT.</div>
       </div>
     </div>
   </div>
@@ -267,10 +270,9 @@
   foxyImg.dataset.kind = topStreak ? foxyKind : 'megaphone';
   document.getElementById('backFoxy').src = trophySrc;
 
-  document.getElementById('tierLabel').textContent =
-    (rarity === 'legendary' ? 'LEGENDARY' : rarity === 'top-streak' ? 'TOP CHAMPION' : champ ? 'CHAMPION' : 'WINNER') + ' - ' + modes[mode];
-  var evName = (q.get('e') || '').slice(0, 40);
-  if (evName) document.getElementById('frontEvent').textContent = evName.toUpperCase();
+  /* rev124: esports display titles per rarity (display only; payload keys unchanged) */
+  var rarityTitles = {'winner-easy':'ROOKIE CALLER','winner-normal':'TACTICAL COACH','winner-hard':'CLUTCH MASTER','champion':'BOOTH CHAMPION','top-streak':'UNSTOPPABLE STREAK','legendary':'CLOUD NINE LEGEND'};
+  document.getElementById('tierLabel').textContent = rarityTitles[rarity] || 'TACTICAL COACH';
   document.getElementById('playerName').textContent = name;
   var st = document.getElementById('streakLine');
   var showStreak = champ || wstreak >= 2;

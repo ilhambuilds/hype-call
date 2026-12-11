@@ -3,8 +3,8 @@
 Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 02:00 WIB**. Judging 28 Jan–4 Feb 2027, winners 9 Feb 2027 03:00 WIB.
 
-> Status update 12 December 2026: game **rev126** + coach card **rev125**
-> are live and final; demo trailer (https://youtu.be/gigHS5oG594) and AI
+> Status update 12 December 2026: game **rev127** + coach card **rev125**
+> are live and final; demo trailer (https://youtu.be/rPvB1E7mz8Q) and AI
 > Workflow Story (https://youtu.be/wOolnYhb4RA) are uploaded. The rev28
 > checklist below is the historical record; the Devpost submission can be
 > edited until the deadline.
@@ -84,7 +84,7 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
   the original pattern only. Needs ilham to choose the 2 songs — do not
   guess.
 - [x] **§6 Demo video:** DONE 11 Dec 2026 — trailer v8 recorded from
-  rev116 and uploaded public: https://youtu.be/gigHS5oG594 ; AI Workflow
+  rev116 and uploaded public: https://youtu.be/rPvB1E7mz8Q ; AI Workflow
   Story v15: https://youtu.be/wOolnYhb4RA
 - [x] **§7 Validation (solo, no stranger playtest):** builder two-thumb
   playtests plus automated audits — 1,200 simulated matches and the

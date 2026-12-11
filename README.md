@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev119** (game) + coach card **rev118** — one
+Current version: **v9.4.3 rev120** (game) + coach card **rev118** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -107,9 +107,11 @@ itself while nobody is playing.
   (leaderboard, debrief, card QR — no timer, tap CONTINUE when ready),
   a 3-second NEXT CHALLENGER countdown brings the next player in. The
   champion's streak is tracked. KOTH matches are human vs human only
-  (no CPU fill-in), so while KOTH is on, the CPU difficulty control is
-  locked in both the operator panel and Settings — it unlocks when KOTH
-  is switched off.
+  (no CPU fill-in). The champion cannot change difficulty from the
+  player Settings screen while KOTH is on; the booth operator sets the
+  **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
+  operator panel, it is saved on the booth device and applies from the
+  next KOTH match.
 - **Coach card (`card.html`, ~362 KB, self-contained, rev118):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats — a winner card for every winner, a gold champion
@@ -153,7 +155,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev119; index.html + card.html are
+  `card.html` is cached too (cache rev120; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -203,7 +205,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev119`.
+  `rev120`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -219,9 +221,20 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev119 (11 December 2026):
+ships. Latest numbers, rev110–rev120 (11 December 2026):
 
-- **rev119 (live, game):** the KOTH end screen (Top 5 leaderboard,
+- **rev120 (game):** the operator panel gains a dedicated **KOTH
+  DIFFICULTY** control (EASY/NORMAL/HARD). Before rev120 the only
+  difficulty select was labelled CPU DIFFICULTY and was disabled while
+  KOTH was on, so the operator could not set the KOTH match difficulty
+  without switching KOTH off first. The new control is always available
+  to the operator, is saved (`hc_df`), and applies from the next KOTH
+  match; the champion still cannot change it from player Settings.
+  Verified headless with KOTH on and a reigning champion: operator set
+  HARD → KOTH beat phase at 140 BPM, set EASY → 100 BPM, choice
+  persisted across reload, player Settings CPU control stayed disabled,
+  **0 JS errors**. Service-worker cache bumped to rev120.
+- **rev119 (game):** the KOTH end screen (Top 5 leaderboard,
   debrief and card QR) no longer auto-advances on a timer — it stays
   until the player taps CONTINUE, so there is always time to scan the
   card QR (found in finger playtest: the old ~3 s auto-advance skipped
@@ -359,8 +372,9 @@ install chromium`) and point the import at your install — see
 3. For the event floor, use `?booth=1`: first to 2 rounds, auto-reset
    between visitors.
 4. **Operator panel:** tap the top-left corner 5 times quickly. It holds
-   CPU difficulty (locked while King of the Hill is on — KOTH is human
-   vs human only), King of the Hill on/off, and the booth controls.
+   KOTH DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
+   operator-only — the champion cannot change it from player Settings),
+   CPU difficulty, King of the Hill on/off, and the booth controls.
 5. **Reset the champion:** only from the operator panel (deliberate — the
    public screen has no delete button, so a visitor cannot wipe the hill).
 6. **Export results:** the operator panel downloads `hypecall-booth.csv`
@@ -427,7 +441,7 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev116):** the live game is rev116, built on a new
+- **After rev28 (rev29–rev120):** the live game is rev120, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -436,9 +450,11 @@ code; the single recorded track is the CC0 menu song credited in
   independently before merging); rev115 locked the CPU difficulty control
   while KOTH is on and nudged FOXY clear of the JetBrains flag on desktop;
   rev116 rewrote the HOW TO PLAY screen as four numbered English lines so
-  booth spectators get the loop in seconds.
+  booth spectators get the loop in seconds; rev119 removed the timer
+  from the KOTH end/leaderboard/QR screen; rev120 added the operator
+  KOTH DIFFICULTY control.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev116 were built directly by Muse (my agent AI), with Claude
+  rev29–rev120 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -481,13 +497,15 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev116** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev120** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
   rev113–rev114 arena spectacle (Claude, verified before merging);
   rev115 KOTH CPU-difficulty lock + FOXY desktop fix; rev116 clearer
-  HOW TO PLAY screen. Built directly by
+  HOW TO PLAY screen; rev117–rev118 coach-card redesign + rarity;
+  rev119 KOTH end screen without a timer; rev120 operator KOTH
+  DIFFICULTY control. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

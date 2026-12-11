@@ -3,7 +3,7 @@
 Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 02:00 WIB**. Judging 28 Jan–4 Feb 2027, winners 9 Feb 2027 03:00 WIB.
 
-> Status update 11 December 2026: game **rev116** + coach card **rev118**
+> Status update 11 December 2026: game **rev120** + coach card **rev118**
 > are live and final; demo trailer (https://youtu.be/gigHS5oG594) and AI
 > Workflow Story (https://youtu.be/wOolnYhb4RA) are uploaded. The rev28
 > checklist below is the historical record; the Devpost submission can be
@@ -91,9 +91,9 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
   write-up with real numbers.
 - [ ] **Ilham's finger playtest** of live rev29 on his phone (the gate
   for the trailer retake).
-- [ ] **Devpost submit:** draft 1333749 — final write-up prepared with
-  the new trailer + workflow links; submit by **13 Jan 2027 02:00 WIB**
-  (target ≤10 Jan), editable until the deadline.
+- [x] **Devpost submit:** submitted 11 Dec 2026 —
+  https://devpost.com/software/hype-call (Category 3, AI Workflow bonus),
+  editable until the deadline **13 Jan 2027 02:00 WIB**.
 
 ## Not done on purpose
 

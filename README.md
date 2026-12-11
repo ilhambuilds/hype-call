@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev124** (game) + coach card **rev124** — one
+Current version: **v9.4.3 rev125** (game) + coach card **rev125** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -112,7 +112,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev124):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev125):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats — a winner card for every winner, a gold champion
   card for the King of the Hill champion, a legendary card for a HARD-mode
@@ -131,7 +131,7 @@ itself while nobody is playing.
   crown above the initials and a special gradient background; the back
   follows the same rarity accents. Front and back are exactly the same
   size on screen, and print at the same 170 x 266.8 mm on A4, one card
-  centred per page. The rev124 card carries a sky-blue **CLOUD9 BOOTH
+  centred per page. The rev125 card carries a sky-blue **CLOUD9 BOOTH
   EDITION** pill badge and esports rarity titles (ROOKIE CALLER /
   TACTICAL COACH / CLUTCH MASTER / BOOTH CHAMPION / UNSTOPPABLE STREAK /
   CLOUD NINE LEGEND); payload, QR and print size are unchanged.
@@ -158,7 +158,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev124; index.html + card.html are
+  `card.html` is cached too (cache rev125; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -215,7 +215,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev124`.
+  `rev125`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -231,8 +231,26 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev124 + card rev124 (11 December 2026):
+ships. Latest numbers, rev110–rev125 + card rev125 (11 December 2026):
 
+- **rev125 (game + card):** audit-fix release — booth canvas/pad tap
+  starts QUICK DUEL, one tap wakes the attract demo back to attract
+  only, solo CPU BEAT pad locked, mystery-only wild labels only show
+  in the mystery round, honest BPM labels (+10 BPM, sudden death 160),
+  reveal hype counts storm/double/jackpot modifiers, keyboard R =
+  REMATCH on the end screen (other keys still do nothing there),
+  CONTINUE shows a waiting state during its 1.5 s guard, QUICK DUEL
+  button cannot overflow a 375 px phone, KOTH queue attract no longer
+  falls into the demo, booth steps read FIRST TO 2 (QUICK), and
+  HUD/end/board/name overlaps got dark backing pills (emblem hidden
+  during gameplay/end/board). Card: an invalid or empty card link now
+  shows CARD LINK INVALID instead of a demo legendary card; valid
+  payloads unchanged. Desktop end screen: the card QR sits beside
+  CONTINUE (right column, clear of the JetBrains flag); phones keep
+  the previous QR position. The Cloud9 logo is back inside the
+  centre attract emblem on the CLOUD9 ARENA booth theme. Verified
+  headless, **0 JS errors**; see `rev125-verify.mjs` results in the
+  worktree report.
 - **rev124 (game):** booth QUICK DUEL 1-tap start (first-to-2,
   COACH SKY vs COACH CLOUD) with ENTER NAMES / KOTH QUEUE keeping
   first-to-3; WT is dynamic so quick-duel rounds never leak into
@@ -507,8 +525,8 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev124):** the live game is rev124 with coach
-  card rev124, built on a new
+- **After rev28 (rev29–rev125):** the live game is rev125 with coach
+  card rev125, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -526,9 +544,11 @@ code; the single recorded track is the CC0 menu song credited in
   coach card its CLOUD9 BOOTH EDITION badge and esports rarity titles;
   rev124 added the booth QUICK DUEL 1-tap start (COACH SKY vs COACH
   CLOUD, first-to-2; names/KOTH stay first-to-3) and made the end
-  screen leave only via CONTINUE or REMATCH.
+  screen leave only via CONTINUE or REMATCH; rev125 fixed every
+  medium/low finding from the rev124 full audit (booth tap flow, demo
+  wake tap, invalid card payload, CPU pad lock, HUD overlaps).
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev124 were built directly by Muse (my agent AI), with Claude
+  rev29–rev125 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -571,7 +591,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev124 + card rev124** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev125 + card rev125** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
@@ -582,8 +602,9 @@ code; the single recorded track is the CC0 menu song credited in
   DIFFICULTY control; rev121 CSV event name; rev122 initials/KOTH
   OK → PLAY → READY! button; rev123 CALL counter-triangle + CLOUD9
   ARENA booth theme + 5 Cloud9 cards; rev124 booth QUICK DUEL 1-tap
-  start + end screen CONTINUE/REMATCH only; card rev124 coach-card
-  CLOUD9 BOOTH EDITION badge + esports rarity titles. Built directly by
+  start + end screen CONTINUE/REMATCH only; rev125 audit fixes;
+  card rev124 CLOUD9 BOOTH EDITION badge + esports rarity titles;
+  card rev125 invalid-link error screen. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

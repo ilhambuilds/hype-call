@@ -18,7 +18,7 @@ Event Mini Game**.
 |---|---|---|
 | Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
 
-Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — attract, a Round 1 beat phase with the PERFECT ONLY mystery wild active, and a 3-0 win with the Top 5 leaderboard and card QR.
+Screenshots above are real gameplay from rev115 (11 December 2026) — the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, and a 3-0 win with the Top 5 leaderboard, debrief and card QR. The GIF is Round 1 of the same build (READY countdown into the beat).
 
 ## Play in under 10 seconds
 
@@ -29,7 +29,7 @@ Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — at
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev112** — one self-contained HTML file, about
+Current version: **v9.4.2 rev115** — one self-contained HTML file, about
 **3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~454 KB).
 Once loaded it needs no internet to play.
 
@@ -78,6 +78,14 @@ itself while nobody is playing.
   3 pitch variants each, 81 clips + WIN/LOSE, 12 fps lip-sync, pixel
   trophies and medals on the end screen, and a pixel-art crowd that
   reacts to the match.
+- **Arena spectacle (rev113–rev115):** the attract screen works like a
+  booth billboard — giant title, rotating sunburst, sweeping spotlights,
+  a lightstick wave over the crowd and a highlight ring for FOXY — and
+  the big moments (CALL reveal, HYPE BURST, round win, sudden death,
+  champion) get winner-coloured spotlights, shock rings and confetti.
+  Every effect is gated by the adaptive performance tiers below: weak
+  devices in LOW/POTATO mode get zero particles and zero spotlight
+  sprites, so the beat stays smooth on a low-end phone.
 - **25 synthesized chiptune patterns** (WebAudio, no audio files), tempo
   set by difficulty. EASY, NORMAL and HARD each roll their own 5-song deck
   from a shuffled deck (a different pattern each round); sudden death keeps
@@ -88,7 +96,10 @@ itself while nobody is playing.
   by the next challenger in the queue — built for the event floor. Up to 8
   coaches can join the queue from the name screen; when the champion wins,
   a 3-second NEXT CHALLENGER countdown brings the next player in. The
-  champion's streak is tracked.
+  champion's streak is tracked. KOTH matches are human vs human only
+  (no CPU fill-in), so while KOTH is on, the CPU difficulty control is
+  locked in both the operator panel and Settings — it unlocks when KOTH
+  is switched off.
 - **Coach card (`card.html`, ~454 KB, self-contained):** after a match, the
   end screen shows a QR code linking to a shareable coach card with your
   match stats — a winner card for every winner, a gold champion card for
@@ -119,7 +130,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev112; index.html + card.html are
+  `card.html` is cached too (cache rev115; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -168,7 +179,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev112`.
+  `rev115`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -184,9 +195,19 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev112 (11 December 2026):
+ships. Latest numbers, rev110–rev115 (11 December 2026):
 
-- **rev112 (live):** **0 JS errors**; full NORMAL match won **3-0** through
+- **rev115 (live):** spectacle attract/arena effects (Claude rev113–rev114,
+  verified before merging) plus the KOTH CPU-difficulty lock and a FOXY
+  desktop position fix. **0 JS errors**; full NORMAL match won **3-0**
+  through to the debrief at 360×640 and 1280×720; LOW/POTATO tiers
+  measured **0 particles and 0 spotlight sprites** even through HYPE
+  BURST; the difficulty lock was interaction-tested (locked in the
+  operator panel and Settings while KOTH is on, unlocks and saves when
+  KOTH is off). The builder finger-playtested the rev115 preview on his
+  phone and approved the push.
+
+- **rev112:** **0 JS errors**; full NORMAL match won **3-0** through
   to the debrief at 360×640 and 1280×720; SOLO without joining now records
   the leaderboard and renders a decodable card QR (audit F-3); KOTH
   auto-advances to the next challenger (~3 s, no tap); adaptive effects
@@ -200,10 +221,12 @@ ships. Latest numbers, rev110–rev112 (11 December 2026):
   **3-0** to the debrief at 360×640 (ACC 99%) and 1280×720 (ACC 83%);
   first paint already shows FOXY + title (empty-background phase 0 ms
   headless, was 271–1,296 ms in rev110 under CPU throttling).
-- **Honest caveat:** sound and real-phone FPS for rev110–rev112 still
-  await the builder's finger playtest on a real phone. Headless numbers
-  do not prove phone performance, so no real-phone claim is made for
-  these revisions yet.
+- **Honest caveat:** the spectacle effects cost frame time on strong
+  devices (headless FULL-tier FPS measured ~24% lower than rev112;
+  weak devices drop to LOW/POTATO and pay nothing). Headless numbers do
+  not prove phone performance — the builder's finger playtest of the
+  rev115 preview on his phone is the real-phone gate that approved this
+  push, and a longer real-phone session is still the honest next check.
 
 Earlier gates, rev28 era (7 December 2026):
 
@@ -278,7 +301,8 @@ install chromium`) and point the import at your install — see
 3. For the event floor, use `?booth=1`: first to 2 rounds, auto-reset
    between visitors.
 4. **Operator panel:** tap the top-left corner 5 times quickly. It holds
-   CPU difficulty, King of the Hill on/off, and the booth controls.
+   CPU difficulty (locked while King of the Hill is on — KOTH is human
+   vs human only), King of the Hill on/off, and the booth controls.
 5. **Reset the champion:** only from the operator panel (deliberate — the
    public screen has no delete button, so a visitor cannot wipe the hill).
 6. **Export results:** the operator panel downloads `hypecall-booth.csv`
@@ -345,15 +369,19 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev112):** the live game is rev112, built on a new
+- **After rev28 (rev29–rev115):** the live game is rev115, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
-  particle effects device-adaptive. Junie's quota has stayed out since
-  5 December 2026 (~22:44 WIB), so rev29–rev112 were built directly by
-  Muse (my agent AI), with Claude reviewing and polishing the code — no
-  Junie build has run since rev13. In one line: Built with Claude and
-  JetBrains Junie — and finished with my agent AI, Muse.
+  particle effects device-adaptive; rev113–rev114 added the arena
+  spectacle layer (built by Claude from a written brief, verified
+  independently before merging); rev115 locked the CPU difficulty control
+  while KOTH is on and nudged FOXY clear of the JetBrains flag on desktop.
+  Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
+  rev29–rev115 were built directly by Muse (my agent AI), with Claude
+  reviewing and polishing the code — no Junie build has run since rev13.
+  In one line: Built with Claude and JetBrains Junie — and finished with
+  my agent AI, Muse.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
   whenever Junie's quota runs out.
@@ -361,8 +389,8 @@ code; the single recorded track is the CC0 menu song credited in
   JetBrains Air was not used.
 - Every version is verified in a real browser (full match lifecycle, CPU
   accuracy bands, live audio) before it ships; versions through rev28
-  were also playtested on a real phone, and the rev110–rev112 real-phone
-  finger playtest (sound + FPS) is still pending. Everything else is
+  were also playtested on a real phone, and the builder
+  finger-playtested the rev115 preview on his phone before this push. Everything else is
   vanilla: one HTML file, Canvas 2D, and
   WebAudio. No frameworks, no external assets, no copied code.
 
@@ -393,11 +421,13 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev112** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev115** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
-  attract first-paint fix; rev112 audit fixes + device-adaptive effects.
-  Built directly by Muse; Junie quota out throughout.
+  attract first-paint fix; rev112 audit fixes + device-adaptive effects;
+  rev113–rev114 arena spectacle (Claude, verified before merging);
+  rev115 KOTH CPU-difficulty lock + FOXY desktop fix. Built directly by
+  Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain
   .07 → .12, same music1 lead sound).

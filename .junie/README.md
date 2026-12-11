@@ -58,10 +58,13 @@ Eight of those Junie versions (v7.4–v8.4) were built in a single day,
   `AI_SHOWCASE.md` for the full story, told as a comic.
 - After rev13 Junie built nothing: its quota ran out on 5 December 2026
   (~22:44 WIB, "Insufficient account balance") and has stayed out.
-  Rev14–rev28 and rev29–rev111 — including the live rev110, built on a
+  Rev14–rev28 and rev29–rev115 — including the live rev115, built on a
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code
-  removed — were built directly by Muse (Ilham's agent AI), with Claude
-  reviewing and polishing the code. In one line: "Built with Claude and
+  removed (rev110), audit fixes and device-adaptive effects (rev112),
+  the arena spectacle layer (rev113–rev114, built by Claude from a
+  written brief and verified independently before merging) and the KOTH
+  CPU-difficulty lock (rev115) — were built directly by Muse (Ilham's
+  agent AI), with Claude reviewing and polishing the code. In one line: "Built with Claude and
   JetBrains Junie — and finished with my agent AI, Muse."
 - No Junie session tokens or credentials are stored anywhere in this
   repo, or in this folder.

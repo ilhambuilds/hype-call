@@ -2,7 +2,7 @@
 
 *How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
-> **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–112 (5–11 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
+> **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–115 (5–11 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
 
 ---
 
@@ -106,6 +106,6 @@
 
 **The workflow:** Ilham decides. A written brief decides the rest. Junie builds (one token, one run). An independent verifier checks in a real browser. Max pushes only on LOLOS. Ilham playtests with his fingers and his word is the gate. Eight versions in one day. Zero errors shipped. One fox, finally looking like himself.
 
-**Tools used:** Junie (JetBrains AI Ultimate) for the v7.4–rev13 builds, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. After Junie's quota ran out on 5 December 2026, rev14–rev112 were built directly by Muse, with Claude reviewing — including the live rev112, built on a Claude v10 base. Built with Claude and JetBrains Junie — and finished with my agent AI, Muse. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
+**Tools used:** Junie (JetBrains AI Ultimate) for the v7.4–rev13 builds, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. After Junie's quota ran out on 5 December 2026, rev14–rev115 were built directly by Muse, with Claude reviewing and polishing — including the live rev115 (Claude v10 base at rev110, arena spectacle by Claude at rev113–rev114, verified before merging). Built with Claude and JetBrains Junie — and finished with my agent AI, Muse. Verification in real Chromium via Playwright. Hosting: GitHub Pages, one offline HTML file.
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*

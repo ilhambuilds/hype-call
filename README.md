@@ -29,9 +29,9 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev116** (game) + coach card **rev117** — one
+Current version: **v9.4.3 rev116** (game) + coach card **rev118** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
-`manifest.webmanifest` and `card.html` (~355 KB).
+`manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
 
 ## How to play
@@ -106,11 +106,11 @@ itself while nobody is playing.
   (no CPU fill-in), so while KOTH is on, the CPU difficulty control is
   locked in both the operator panel and Settings — it unlocks when KOTH
   is switched off.
-- **Coach card (`card.html`, ~355 KB, self-contained, rev117):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev118):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats — a winner card for every winner, a gold champion
   card for the King of the Hill champion, a legendary card for a HARD-mode
-  champion. The rev117 front is a pixel group-selfie: all 15 crowd
+  champion. The rev118 front is a pixel group-selfie: all 15 crowd
   characters packed shoulder to shoulder in two stacked rows (drawn with
   the game's own crowd code, same designs as in the arena), a small FOXY
   beside your initials, a photo frame and your stats on a navy
@@ -118,12 +118,19 @@ itself while nobody is playing.
   cards; only a top champion streak (champion streak of 3+, or a HARD
   champion) gets the short pixel FOXY holding the trophy. The back is
   pixel too: SCAN TO PLAY, the short pixel trophy FOXY and a QR code back
-  to the game.
+  to the game. Rarity is readable at a glance (rev118): winner borders
+  follow the difficulty (cyan EASY, pink NORMAL, orange HARD), champion
+  is gold, a top champion streak gets a strong gold glow, and legendary
+  is the most luxurious — holographic animated gold border, a pixel
+  crown above the initials and a special gradient background; the back
+  follows the same rarity accents. Front and back are exactly the same
+  size on screen, and print at the same 170 x 266.8 mm on A4, one card
+  centred per page.
   Since rev86 the end screen also shows a per-player DEBRIEF: accuracy,
   CALL win rate, a big S/A/B/C rank, PERFECT/GOOD/MISS counts, best combo
   and total hype — all from the real match, no invented numbers.
-  No crowns anywhere. The frame keeps the mode colour (cyan EASY, pink
-  NORMAL, gold champion/legendary). The card has PRINT and DOWNLOAD PNG
+  The frame keeps the rarity colour (cyan EASY, pink NORMAL, orange
+  HARD, gold champion, holographic gold legendary). The card has PRINT and DOWNLOAD PNG
   buttons, plus the photo frame — tap it to add your photo from the
   camera or gallery; the photo is
   downscaled to 200x200 and stored only in localStorage on your own
@@ -142,7 +149,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev117; index.html + card.html are
+  `card.html` is cached too (cache rev118; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -191,7 +198,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev117`.
+  `rev118`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -207,9 +214,19 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev117 (11 December 2026):
+ships. Latest numbers, rev110–rev118 (11 December 2026):
 
-- **rev117 (live, coach card only; game stays rev116):** new card front —
+- **rev118 (live, coach card only; game stays rev116):** rarity ladder
+  on the rev117 card — winner borders cyan/pink/orange by difficulty,
+  champion gold, top champion streak strong gold glow + pixel trophy
+  FOXY, legendary holographic animated gold border + pixel crown +
+  gradient background; back follows the rarity accents. Front and back
+  exactly the same size on screen (DOM-measured identical at 480px and
+  360px across all six rarities) and in print (A4, 170 x 266.8 mm each,
+  one centred card per page, PDF bounding boxes identical). Six rarity
+  variants rendered headless with **0 JS errors**; reduced-motion turns
+  the legendary animation off. Service-worker cache bumped to rev118.
+- **rev117 (coach card only; game stays rev116):** new card front —
   15 crowd characters packed group-selfie style in two stacked rows drawn
   with the game's own crowd code, small FOXY beside the initials
   (megaphone normally, short pixel trophy FOXY only for a top champion

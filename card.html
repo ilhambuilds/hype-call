@@ -62,7 +62,7 @@
   .back-url{color:#9fb2ff;font-size:clamp(9px,2.6vw,11px);letter-spacing:1px;margin-top:12px}
   .back-foot{margin-top:20px;font-size:clamp(8px,2.2vw,13px)}
 
-  /* ===== rev117 front: crowd design (ilham-approved mockup) ===== */
+  /* ===== rev118 front: crowd design + rarity ladder (ilham-approved mockup) ===== */
   .card.front-card{background:linear-gradient(180deg,#0d1440 0%,#0a1030 55%,#101a52 100%);border:3px solid #ff2d95;padding:24px 18px 14px}
   .frame.easy .card.front-card{border-color:#19d3ff}
   .sparkles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -92,11 +92,48 @@
   .crowd-wrap img{width:100%;height:auto;display:block;image-rendering:pixelated}
   .front-foot{margin-top:12px;color:#9fb2ff;font-size:clamp(7px,2.4vw,11px);letter-spacing:1px;line-height:1.8;white-space:nowrap}
   .front-foot b{color:#ff2d95;font-weight:normal}
-  /* ===== rev117 back: pixel style (ilham correction) ===== */
+  /* ===== rev118 back: pixel style + rarity accents (ilham correction) ===== */
   .card.back-card{background:linear-gradient(180deg,#0d1440 0%,#0a1030 55%,#101a52 100%);border:3px solid #ff2d95;padding:24px 18px 18px}
   .frame.easy .card.back-card{border-color:#19d3ff}
   .back-card .back-title{margin-top:6px}
   .back-card .back-foxy{width:clamp(64px,18vw,92px);margin:14px auto 0;image-rendering:pixelated;filter:none}
+  /* rev118 back-size correction (ilham): on screen the back frame is synced to the
+     front frame's exact height (see syncBackHeight), so both cards are identical
+     in size at every viewport/rarity; content spreads out instead of stretching */
+  .card.back-card{height:100%}
+  .back-card .content{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+  .back-card .content>*{flex:none}
+
+  /* ===== rev118 rarity ladder (ilham request) ===== */
+  .frame{--rarity:#ffc93c;--rarity-soft:rgba(255,201,60,.35)}
+  .frame.rarity-winner-easy{--rarity:#19d3ff;--rarity-soft:rgba(25,211,255,.34);background:linear-gradient(135deg,#d9fbff,#19d3ff 38%,#087ca3 72%,#b8f4ff);box-shadow:0 0 34px rgba(25,211,255,.38)}
+  .frame.rarity-winner-normal{--rarity:#ff2d95;--rarity-soft:rgba(255,45,149,.34);background:linear-gradient(135deg,#ffd3ea,#ff2d95 38%,#9c0f57 72%,#ffc2e2);box-shadow:0 0 34px rgba(255,45,149,.38)}
+  .frame.rarity-winner-hard{--rarity:#ff6a00;--rarity-soft:rgba(255,77,46,.42);background:linear-gradient(135deg,#ffe0a3,#ff8a00 30%,#ff3d2e 62%,#8f160f 82%,#ffb347);box-shadow:0 0 42px rgba(255,77,46,.48)}
+  .frame.rarity-champion{--rarity:#ffc93c;--rarity-soft:rgba(255,201,60,.42);background:linear-gradient(135deg,#fff3b0,#ffc93c 28%,#b8860b 52%,#ffe98a 72%,#d4a017);box-shadow:0 0 48px rgba(255,201,60,.46)}
+  .frame.rarity-top-streak{--rarity:#ffd700;--rarity-soft:rgba(255,215,0,.58);background:linear-gradient(135deg,#fffbd1,#ffd700 24%,#ff9d00 48%,#fff0a6 68%,#b8860b 86%,#fff3b0);box-shadow:0 0 34px rgba(255,215,0,.95),0 0 78px rgba(255,157,0,.58)}
+  .frame.rarity-legendary{--rarity:#ffe45e;--rarity-soft:rgba(255,228,94,.68);position:relative;overflow:hidden;background:linear-gradient(115deg,#8a5a00,#fff3b0 18%,#ffc93c 34%,#ff2d95 50%,#19d3ff 66%,#ffe98a 82%,#8a5a00);background-size:240% 240%;box-shadow:0 0 38px rgba(255,215,0,.95),0 0 92px rgba(255,45,149,.46),0 0 120px rgba(25,211,255,.34);animation:rarityHolo 5.5s ease-in-out infinite}
+  .frame.rarity-legendary::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.08)42%,rgba(255,255,255,.34)48%,rgba(25,211,255,.20)53%,rgba(255,45,149,.20)58%,transparent 68%);transform:translateX(-125%);animation:rarityShine 3.8s ease-in-out infinite}
+  @keyframes rarityHolo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes rarityShine{0%,28%{transform:translateX(-125%)}72%,100%{transform:translateX(125%)}}
+  .frame[class*="rarity-"] .card.front-card,.frame[class*="rarity-"] .card.back-card{border-color:var(--rarity)}
+  .frame.rarity-top-streak .card.front-card,.frame.rarity-top-streak .card.back-card{box-shadow:inset 0 0 0 2px rgba(255,243,176,.75),inset 0 0 34px rgba(255,215,0,.24)}
+  .frame.rarity-legendary .card.front-card,.frame.rarity-legendary .card.back-card{background:radial-gradient(circle at 50% -8%,rgba(255,228,94,.42),transparent 34%),radial-gradient(circle at 8% 72%,rgba(255,45,149,.30),transparent 38%),radial-gradient(circle at 94% 66%,rgba(25,211,255,.30),transparent 40%),linear-gradient(180deg,#24104d 0%,#0d1440 48%,#07102e 100%);box-shadow:inset 0 0 0 2px rgba(255,243,176,.9),inset 0 0 42px rgba(255,215,0,.28)}
+  .frame[class*="rarity-"] .tier-label{color:var(--rarity)}
+  .frame[class*="rarity-"] .photo-box .photo{border-color:var(--rarity);box-shadow:0 0 0 3px #111c54,0 0 18px var(--rarity-soft)}
+  .frame[class*="rarity-"] .front-stats .v.gold{color:var(--rarity)}
+  .frame[class*="rarity-"] .front-name{text-shadow:4px 4px 0 var(--rarity)}
+  .frame.rarity-champion .front-name,.frame.rarity-top-streak .front-name,.frame.rarity-legendary .front-name{background:linear-gradient(180deg,#fffbd1 0%,#ffd700 45%,#b8860b 72%,#fff0a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.5))}
+  .frame.rarity-top-streak .foxy-small,.frame.rarity-legendary .foxy-small,.frame.rarity-top-streak .back-foxy,.frame.rarity-legendary .back-foxy{filter:drop-shadow(0 0 13px rgba(255,215,0,.9))}
+  .frame[class*="rarity-"] .back-title{color:var(--rarity)}
+  .frame[class*="rarity-"] .qrbox{border-color:var(--rarity);box-shadow:0 0 26px var(--rarity-soft)}
+  .name-wrap{position:relative;display:inline-flex;align-items:center}
+  .pixel-crown{position:absolute;left:50%;top:-39px;width:58px;height:36px;transform:translateX(-50%);display:none;image-rendering:pixelated;filter:drop-shadow(0 0 9px rgba(255,215,0,.95));z-index:3}
+  .frame.rarity-legendary .name-row{margin-top:38px}
+  .frame.rarity-legendary .pixel-crown{display:block}
+  @media (prefers-reduced-motion:reduce){
+    .frame.rarity-legendary{animation:none;background-position:50% 50%}
+    .frame.rarity-legendary::after{animation:none;transform:none;opacity:.42}
+  }
   @media (max-width:420px){
     .mid-row{gap:10px}
     .photo-box{flex-basis:32%}
@@ -107,13 +144,21 @@
     .photo-cap{font-size:8px}
   }
   @media print{
-    @page{margin:10mm}
-    body{background:#fff!important;padding:0!important;display:block}
+    @page{size:A4 portrait;margin:15mm 10mm}
+    html,body{width:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;display:block!important}
     .actions{display:none!important}
     .side-label{display:none!important}
+    /* rev118 print correction: front and back are the exact same physical size,
+       one centered card per A4 page (170mm x 266.8mm inside 15mm top/bottom page margins) */
+    #frame,#backFrame{width:170mm!important;height:266.8mm!important;max-width:none!important;margin:0 auto!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
     #backFrame{break-before:page;page-break-before:always}
-    .frame{box-shadow:none!important;margin:0 auto}
-    .frame,.card,.stats,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .frame .card{height:100%!important}
+    .frame .content{height:100%;display:flex;flex-direction:column}
+    .back-card .content{justify-content:flex-start}
+    .front-foot,.back-foot{margin-top:auto!important}
+    .frame.rarity-legendary{animation:none!important}
+    .frame.rarity-legendary::after{animation:none!important;transform:none!important;opacity:.35}
+    .frame,.frame *,.card,.stats,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   }
 </style>
 </head>
@@ -127,7 +172,7 @@
         <div class="front-sub">COACH CARD</div>
         <div class="name-row">
           <img class="foxy-small" id="foxyImg" alt="FOXY">
-          <div class="front-name" id="playerName">AAA</div>
+          <div class="name-wrap"><svg class="pixel-crown" id="pixelCrown" viewBox="0 0 58 36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#ffd700" d="M4 30h50v6H4zM6 14h8v16H6zM25 6h8v24h-8zM44 14h8v16h-8zM10 8h6v8h-6zM42 8h6v8h-6zM26 0h6v8h-6z"/><path fill="#fff3b0" d="M8 16h4v12H8zM27 8h4v20h-4zM46 16h4v12h-4zM6 30h46v3H6z"/><path fill="#ff2d95" d="M26 18h6v6h-6z"/><path fill="#19d3ff" d="M11 21h4v4h-4zM43 21h4v4h-4z"/></svg><div class="front-name" id="playerName">AAA</div></div>
         </div>
         <div class="tier-label" id="tierLabel">CHAMPION - NORMAL</div>
         <div class="front-streak hidden" id="streakLine">STREAK x3</div>
@@ -197,11 +242,16 @@
       mode = num('m', 2, 0, 2),
       champ = num('c', 1, 0, 1) === 1;
   var modes = ['EASY', 'NORMAL', 'HARD'], classes = ['easy', 'normal', 'hard'];
+  /* rev118 rarity ladder: legendary > top champion streak > champion > winner by mode */
+  var rarity = champ && mode === 2 ? 'legendary' :
+    champ && streak >= 3 ? 'top-streak' :
+    champ ? 'champion' : 'winner-' + classes[mode];
   var frame = document.getElementById('frame');
-  frame.classList.remove('easy', 'normal', 'hard');
-  frame.classList.add(champ ? 'hard' : classes[mode]);
+  frame.classList.remove('easy', 'normal', 'hard', 'champion', 'legendary');
+  frame.classList.add(classes[mode], 'rarity-' + rarity);
   if (champ) frame.classList.add('champion');
-  if (champ && mode === 2) frame.classList.add('legendary');
+  if (rarity === 'legendary') frame.classList.add('legendary');
+  frame.dataset.rarity = rarity;
   var backFrame = document.getElementById('backFrame');
   backFrame.className = frame.className;
   var foxyImg=document.getElementById('foxyImg');
@@ -209,16 +259,16 @@
   var foxyKind=champ?(mode===2?'legendary':(mode===0?'easy':(streak>=5?'streak5':streak===2?'s2':'s1'))):'winner';
   /* pixel trophy FOXY assets (ilham correction): champion / winner variants */
   var trophySrc = champ ? FOXY_CHAMPION : FOXY_WINNER;
-  /* rev117: front FOXY = megaphone (current game asset) by default;
+  /* rev118: front FOXY = megaphone (current game asset) by default;
      pixel trophy FOXY only for top champion streak: champ && streak>=3, or legendary (champ HARD);
      back FOXY = same short pixel trophy FOXY */
-  var topStreak = champ && (streak>=3 || mode===2);
+  var topStreak = rarity === 'top-streak' || rarity === 'legendary';
   foxyImg.src = topStreak ? trophySrc : FOXY_MEGA;
   foxyImg.dataset.kind = topStreak ? foxyKind : 'megaphone';
   document.getElementById('backFoxy').src = trophySrc;
 
   document.getElementById('tierLabel').textContent =
-    (champ && mode===2 ? 'LEGENDARY' : champ ? 'CHAMPION' : 'WINNER') + ' - ' + modes[mode];
+    (rarity === 'legendary' ? 'LEGENDARY' : rarity === 'top-streak' ? 'TOP CHAMPION' : champ ? 'CHAMPION' : 'WINNER') + ' - ' + modes[mode];
   var evName = (q.get('e') || '').slice(0, 40);
   if (evName) document.getElementById('frontEvent').textContent = evName.toUpperCase();
   document.getElementById('playerName').textContent = name;
@@ -452,15 +502,17 @@ function spr(i,fr,st,t,bl){const key=i+'|'+fr+'|'+st+'|'+t+'|'+bl+'|'+COL[t]+'|'
   })();
   (function sparkles(){
     var cols=['#00E5FF','#FF2E9A','#FFC93C','#ffffff','#788CFF'];
+    var sparkleCounts = {'winner-easy':[36,28],'winner-normal':[36,28],'winner-hard':[36,28],champion:[58,44],'top-streak':[80,60],legendary:[106,78]};
+    var sparkleCount = sparkleCounts[rarity] || [36,28];
     function fill(id, seed){
       var box=document.getElementById(id); if(!box) return;
       var rnd=function(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
       var html='';
-      for(var i=0;i<52;i++){
+      for(var i=0;i<sparkleCount[0];i++){
         var x=(rnd()*96+2).toFixed(1), y=(rnd()*96+2).toFixed(1), s=[7,9,12][i%3], c=cols[i%5];
         html+='<i style="left:'+x+'%;top:'+y+'%;width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 12 12"><path d="M5 0h2v5h5v2H7v5H5V7H0V5h5z" fill="'+c+'"/></svg></i>';
       }
-      for(var j=0;j<42;j++){
+      for(var j=0;j<sparkleCount[1];j++){
         var x2=(rnd()*96+2).toFixed(1), y2=(rnd()*96+2).toFixed(1);
         html+='<i style="left:'+x2+'%;top:'+y2+'%;width:4px;height:4px;background:'+cols[j%5]+'"></i>';
       }
@@ -523,6 +575,23 @@ function spr(i,fr,st,t,bl){const key=i+'|'+fr+'|'+st+'|'+t+'|'+bl+'|'+COL[t]+'|'
     img.onerror = function(){ downloadHTML(); };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
+  /* Back card = exact same on-screen size as front card (ilham correction).
+     Front height is content-driven (viewport + rarity), so mirror it onto the
+     back frame and keep mirroring on resize/font load. Print CSS overrides the
+     inline height with !important (170mm x 266.8mm), so print is unchanged. */
+  (function syncBackHeight(){
+    var front=document.getElementById('frame'), back=document.getElementById('backFrame');
+    if(!front||!back) return;
+    function sync(){
+      var h=front.getBoundingClientRect().height;
+      if(h>0) back.style.height=h+'px';
+    }
+    sync();
+    if(window.ResizeObserver) new ResizeObserver(sync).observe(front);
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+  })();
   document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
   document.getElementById('btnDownload').addEventListener('click', function(){
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(downloadPNG);

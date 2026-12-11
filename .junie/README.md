@@ -58,14 +58,14 @@ Eight of those Junie versions (v7.4–v8.4) were built in a single day,
   `AI_SHOWCASE.md` for the full story, told as a comic.
 - After rev13 Junie built nothing: its quota ran out on 5 December 2026
   (~22:44 WIB, "Insufficient account balance") and has stayed out.
-  Rev14–rev28 and rev29–rev117 — including the live game rev116 and the
-  rev117 coach card, built on a
+  Rev14–rev28 and rev29–rev118 — including the live game rev116 and the
+  rev118 coach card, built on a
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code
   removed (rev110), audit fixes and device-adaptive effects (rev112),
   the arena spectacle layer (rev113–rev114, built by Claude from a
   written brief and verified independently before merging) and the KOTH
   CPU-difficulty lock (rev115), the clearer HOW TO PLAY screen
-  (rev116) and the coach-card redesign (rev117) — were built directly
+  (rev116) and the coach-card redesign (rev117–rev118) — were built directly
   by Muse (Ilham's
   agent AI), with Claude reviewing and polishing the code. In one line: "Built with Claude and
   JetBrains Junie — and finished with my agent AI, Muse."

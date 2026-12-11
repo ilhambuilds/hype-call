@@ -29,8 +29,8 @@ Screenshots above are real gameplay from rev79 (warnet PC, December 2026) — at
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.3.0 rev86** — one self-contained HTML file, about
-**4.0 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
+Current version: **v9.3.0 rev110** — one self-contained HTML file, about
+**3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~485 KB).
 Once loaded it needs no internet to play.
 
 ## How to play
@@ -164,7 +164,7 @@ itself while nobody is playing.
   `card.html` and the manifest are cache-first with `ignoreSearch`, so
   `card.html` matches the cached card with any query string — and with any
   `#c=...` fragment too (fragments are never sent to the server or the
-  cache). Cache version `rev86`.
+  cache). Cache version `rev110`.
 - **LOW mode:** automatic on weak devices (fewer particles, lighter
   audio) — the beat grid and timing windows never change. Since rev82
   the doodles stay visible in LOW mode too (lightweight crowd doodles

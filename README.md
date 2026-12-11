@@ -18,7 +18,7 @@ Event Mini Game**.
 |---|---|---|
 | Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
 
-Screenshots above are real gameplay from rev115 (11 December 2026) — the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, and a 3-0 win with the Top 5 leaderboard, debrief and card QR. The GIF is Round 1 of the same build (READY countdown into the beat).
+Screenshots above are real gameplay from rev115 (11 December 2026; attract, gameplay and end screens unchanged in rev116) — the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, and a 3-0 win with the Top 5 leaderboard, debrief and card QR. The GIF is Round 1 of the same build (READY countdown into the beat).
 
 ## Play in under 10 seconds
 
@@ -29,7 +29,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026) — the spect
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.2 rev115** — one self-contained HTML file, about
+Current version: **v9.4.3 rev116** — one self-contained HTML file, about
 **3.8 MB**, plus `sw.js`, `manifest.webmanifest` and `card.html` (~454 KB).
 Once loaded it needs no internet to play.
 
@@ -86,6 +86,11 @@ itself while nobody is playing.
   Every effect is gated by the adaptive performance tiers below: weak
   devices in LOW/POTATO mode get zero particles and zero spotlight
   sprites, so the beat stays smooth on a low-end phone.
+- **How to play (rev116):** the in-game HOW TO PLAY screen explains the
+  whole loop in four numbered English lines for booth spectators — CALL
+  is rock-paper-scissors (RUSH > FAKE > HOLD > RUSH, win the call =
+  +hype and gold notes), BEAT timing on the yellow line, the HYPE meter
+  into HYPE BURST, and first to 3 rounds with sudden death at 2-2.
 - **25 synthesized chiptune patterns** (WebAudio, no audio files), tempo
   set by difficulty. EASY, NORMAL and HARD each roll their own 5-song deck
   from a shuffled deck (a different pattern each round); sudden death keeps
@@ -130,7 +135,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev115; index.html + card.html are
+  `card.html` is cached too (cache rev116; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -179,7 +184,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev115`.
+  `rev116`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -195,9 +200,15 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev115 (11 December 2026):
+ships. Latest numbers, rev110–rev116 (11 December 2026):
 
-- **rev115 (live):** spectacle attract/arena effects (Claude rev113–rev114,
+- **rev116 (live):** clearer HOW TO PLAY screen — four numbered English
+  lines (CALL rock-paper-scissors, BEAT, HYPE, WIN) readable at 360×640
+  and 1280×720, screenshot-verified with nothing clipped. **0 JS
+  errors**; full NORMAL match won **3-0** through to the debrief at both
+  sizes; LOW tier **0 particles and 0 spotlight sprites**; the diff vs
+  rev115 is the HOW TO PLAY screen and the version string only.
+- **rev115:** spectacle attract/arena effects (Claude rev113–rev114,
   verified before merging) plus the KOTH CPU-difficulty lock and a FOXY
   desktop position fix. **0 JS errors**; full NORMAL match won **3-0**
   through to the debrief at 360×640 and 1280×720; LOW/POTATO tiers
@@ -225,8 +236,9 @@ ships. Latest numbers, rev110–rev115 (11 December 2026):
   devices (headless FULL-tier FPS measured ~24% lower than rev112;
   weak devices drop to LOW/POTATO and pay nothing). Headless numbers do
   not prove phone performance — the builder's finger playtest of the
-  rev115 preview on his phone is the real-phone gate that approved this
-  push, and a longer real-phone session is still the honest next check.
+  rev115 preview on his phone is the real-phone gate that approved the
+  rev115 push (rev116 changes only the HOW TO PLAY screen), and a longer
+  real-phone session is still the honest next check.
 
 Earlier gates, rev28 era (7 December 2026):
 
@@ -369,16 +381,18 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev115):** the live game is rev115, built on a new
+- **After rev28 (rev29–rev116):** the live game is rev116, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
   particle effects device-adaptive; rev113–rev114 added the arena
   spectacle layer (built by Claude from a written brief, verified
   independently before merging); rev115 locked the CPU difficulty control
-  while KOTH is on and nudged FOXY clear of the JetBrains flag on desktop.
+  while KOTH is on and nudged FOXY clear of the JetBrains flag on desktop;
+  rev116 rewrote the HOW TO PLAY screen as four numbered English lines so
+  booth spectators get the loop in seconds.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev115 were built directly by Muse (my agent AI), with Claude
+  rev29–rev116 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -390,7 +404,7 @@ code; the single recorded track is the CC0 menu song credited in
 - Every version is verified in a real browser (full match lifecycle, CPU
   accuracy bands, live audio) before it ships; versions through rev28
   were also playtested on a real phone, and the builder
-  finger-playtested the rev115 preview on his phone before this push. Everything else is
+  finger-playtested the rev115 preview on his phone before that push. Everything else is
   vanilla: one HTML file, Canvas 2D, and
   WebAudio. No frameworks, no external assets, no copied code.
 
@@ -421,12 +435,13 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev115** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev116** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
   rev113–rev114 arena spectacle (Claude, verified before merging);
-  rev115 KOTH CPU-difficulty lock + FOXY desktop fix. Built directly by
+  rev115 KOTH CPU-difficulty lock + FOXY desktop fix; rev116 clearer
+  HOW TO PLAY screen. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

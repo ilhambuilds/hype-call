@@ -240,6 +240,16 @@ ships. Latest numbers, rev110–rev124 + card rev124 (11 December 2026):
   Verified headless: quick WT=2, names/normal WT=3, end screen
   unchanged after random taps/keys/pads, CONTINUE and REMATCH work,
   **0 JS errors**.
+- **rev124 multi-touch stress audit (solo two-thumb, automated):**
+  144 simultaneous P1+P2 touch pairs injected in one CDP touch batch
+  each (390x844, 12 px touch radius, offsets across each button) —
+  CALL **72/72 exact picks** (all 9 combos, handler delta median
+  0.3 ms), rhythm BEAT **60/60 both players registered** (58/60
+  pairs graded on both lanes; delta median 1.0 ms), dead-gap touches
+  12/12 snap to the single nearest button and never register both
+  players. CALL target 56.7 px min, BEAT 182 x 90.5 px. No stranger
+  playtest is claimed; see `VERIFICATION.md` for method and numbers,
+  **0 JS errors**.
 - **card rev124 (coach card):** sky-blue CLOUD9 BOOTH
   EDITION pill badge, front/back footers fixed to one clean line each,
   and esports rarity titles (ROOKIE CALLER, TACTICAL COACH, CLUTCH

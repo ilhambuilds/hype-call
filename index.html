@@ -4,7 +4,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>HYPE CALL</title>
-<meta name="version" content="9.4.3-rev116">
+<meta name="version" content="9.4.3-rev119">
 <!-- rev59: merge sorak rev57 (startCheer) ke file Claude d3qj; live tetap rev35, file ini preview only -->
 <!-- rev60: integrasi musik esports (9 lagu EASY/NORMAL baru + drum beatbox, HEROIC=[7,7], music/ORIGINAL tidak disentuh); live tetap rev35, preview only -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -893,7 +893,7 @@ function upd(){if(PZ)return;const n=now(),el=n-st;crowdTick(n);
  else if(S=='resolve'&&demo&&el>=900){const theme=th;stopDemo();go('attract');th=theme;attractPhase='champ';attractAt=now()}
  else if(S=='resolve'&&el>=2000){if(wins[0]>=WT||wins[1]>=WT){if(!foxSpeaking||el>=6000)endMatch();}else startRound();}
  else if(S=='end'&&demo){if(el>=3000){stopDemo();go('attract')}}
-  else if(S=='end'&&hillNext&&((!foxSpeaking&&el>=3000)||el>=9000)){hillNext=false;if(hill.queue.length)go('kcount');else go('attract')} /* rev112 M-14: KOTH lanjut sendiri ~3 dtk setelah end (logika sama seperti skip()); kalau foxSpeaking masih jalan, tunggu sampai selesai, cap 9 dtk. End non-KOTH tetap manual. */
+  /* rev119: KOTH end/leaderboard/QR TIDAK diwaktuin sama sekali (ilham 11 Des: jangan diwaktuin) — layar end bertahan sampai tap CONTINUE/skip manual; queue lanjut ke kcount sesudah tap. Berlaku semua mode termasuk booth (?booth=1, boothLim end sudah Infinity). */
  
  else if(S=='kcount'&&el>=3000){if(!hillPrepare())go('attract')}}
 /* ---------- input ---------- */

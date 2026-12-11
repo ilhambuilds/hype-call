@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev116** (game) + coach card **rev118** — one
+Current version: **v9.4.3 rev119** (game) + coach card **rev118** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -103,7 +103,8 @@ itself while nobody is playing.
   CC0 track "Chip Tune Beat" — see `CREDITS.md`.
 - **King of the Hill:** the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor. Up to 8
-  coaches can join the queue from the name screen; when the champion wins,
+  coaches can join the queue from the name screen; after the end screen
+  (leaderboard, debrief, card QR — no timer, tap CONTINUE when ready),
   a 3-second NEXT CHALLENGER countdown brings the next player in. The
   champion's streak is tracked. KOTH matches are human vs human only
   (no CPU fill-in), so while KOTH is on, the CPU difficulty control is
@@ -152,7 +153,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev118; index.html + card.html are
+  `card.html` is cached too (cache rev119; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -202,7 +203,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev118`.
+  `rev119`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -218,9 +219,16 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev118 (11 December 2026):
+ships. Latest numbers, rev110–rev119 (11 December 2026):
 
-- **rev118 (live, coach card only; game stays rev116):** rarity ladder
+- **rev119 (live, game):** the KOTH end screen (Top 5 leaderboard,
+  debrief and card QR) no longer auto-advances on a timer — it stays
+  until the player taps CONTINUE, so there is always time to scan the
+  card QR (found in finger playtest: the old ~3 s auto-advance skipped
+  past the QR). Verified headless: end screen held past 62 s in KOTH,
+  normal and booth modes, tap CONTINUE advances correctly with and
+  without a queue, **0 JS errors**. Service-worker cache bumped to rev119.
+- **rev118 (coach card only; game stayed rev116):** rarity ladder
   on the rev117 card — winner borders cyan/pink/orange by difficulty,
   champion gold, top champion streak strong gold glow + pixel trophy
   FOXY, legendary holographic animated gold border + pixel crown +

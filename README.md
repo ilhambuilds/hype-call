@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev124** (game) + coach card **rev124** — one
+Current version: **v9.4.3 rev123** (game) + coach card **rev124** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -164,13 +164,8 @@ itself while nobody is playing.
   Honest limits).
 - **Booth mode** (`?booth=1`): first to 2 rounds, auto-reset for the event
   floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
-  lock. The attract screen leads with **QUICK DUEL (1-TAP START)** —
-  two human coaches (COACH SKY vs COACH CLOUD, initials SKY/CLD on the
-  leaderboard and QR card) start a NORMAL first-to-2 match on the
-  CLOUD9 ARENA theme in one tap, no name entry; **ENTER NAMES / KOTH
-  QUEUE** keeps the initials and King of the Hill queue flow. The end
-  screen is never timed; **REMATCH / NEXT DUEL (1-TAP)** starts the
-  next pair manually. **Board mode** (`?board=1`): live Top 10 on a second monitor.
+  lock, starting on the CLOUD9 ARENA theme. The end screen is never
+  timed. **Board mode** (`?board=1`): live Top 10 on a second monitor.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
   panel, with the event name in the filename, in metadata rows and in a
   leading `event` column on both tables.
@@ -231,17 +226,9 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev124 (11 December 2026):
+ships. Latest numbers, rev110–rev123 + card rev124 (11 December 2026):
 
-- **rev124 (game + coach card):** booth attract now leads with
-  **QUICK DUEL (1-TAP START)** (2 human coaches, NORMAL, first to 2,
-  CLOUD9 ARENA start theme, COACH SKY vs COACH CLOUD with SKY/CLD
-  initials on leaderboard/QR, 300 ms input debounce) plus
-  **ENTER NAMES / KOTH QUEUE**; end screen stays untimed with
-  **REMATCH / NEXT DUEL (1-TAP)**. Verified headless desktop +
-  375px mobile, full quick match + rematch to end, QR payload
-  checksum valid, KOTH queue and normal mode unchanged, **0 JS
-  errors**. Coach card: sky-blue CLOUD9 BOOTH
+- **card rev124 (coach card):** sky-blue CLOUD9 BOOTH
   EDITION pill badge, front/back footers fixed to one clean line each,
   and esports rarity titles (ROOKIE CALLER, TACTICAL COACH, CLUTCH
   MASTER, BOOTH CHAMPION, UNSTOPPABLE STREAK, CLOUD NINE LEGEND).
@@ -495,7 +482,7 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev124):** the live game is rev124 with coach
+- **After rev28 (rev29–rev123):** the live game is rev123 with coach
   card rev124, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
@@ -510,10 +497,10 @@ code; the single recorded track is the CC0 menu song credited in
   KOTH DIFFICULTY control; rev121 put the event name into the CSV export;
   rev122 made the initials/KOTH button read OK → PLAY → READY!; rev123
   added the CALL counter-triangle, the CLOUD9 ARENA booth theme (26
-  themes) and 5 Cloud9 situation cards (56 total); rev124 added the booth QUICK DUEL 1-tap start and gave the
+  themes) and 5 Cloud9 situation cards (56 total); card rev124 gave the
   coach card its CLOUD9 BOOTH EDITION badge and esports rarity titles.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev124 were built directly by Muse (my agent AI), with Claude
+  rev29–rev123 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -556,7 +543,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev124** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev123 + card rev124** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
@@ -566,7 +553,7 @@ code; the single recorded track is the CC0 menu song credited in
   rev119 KOTH end screen without a timer; rev120 operator KOTH
   DIFFICULTY control; rev121 CSV event name; rev122 initials/KOTH
   OK → PLAY → READY! button; rev123 CALL counter-triangle + CLOUD9
-  ARENA booth theme + 5 Cloud9 cards; rev124 booth QUICK DUEL 1-tap start + coach-card CLOUD9 BOOTH
+  ARENA booth theme + 5 Cloud9 cards; card rev124 coach-card CLOUD9 BOOTH
   EDITION badge + esports rarity titles. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),

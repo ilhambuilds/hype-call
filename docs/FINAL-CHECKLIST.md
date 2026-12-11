@@ -86,11 +86,13 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 - [x] **§6 Demo video:** DONE 11 Dec 2026 — trailer v8 recorded from
   rev116 and uploaded public: https://youtu.be/gigHS5oG594 ; AI Workflow
   Story v15: https://youtu.be/wOolnYhb4RA
-- [ ] **§7 Playtest (10–20 strangers):** ilham's job — sheet is ready
-  (`PLAYTEST-SHEET.md`). Results replace the Impact design targets in the
-  write-up with real numbers.
-- [ ] **Ilham's finger playtest** of live rev29 on his phone (the gate
-  for the trailer retake).
+- [x] **§7 Validation (solo, no stranger playtest):** builder two-thumb
+  playtests plus automated audits — 1,200 simulated matches and the
+  rev124 multi-touch stress audit (144/144, `VERIFICATION.md`). No
+  stranger/booth playtest is claimed; Impact numbers stay labelled
+  design targets.
+- [x] **Ilham's finger playtest** of live rev124 on his phone
+  (11 Dec 2026 — QUICK DUEL, CSV export, end-screen CONTINUE/REMATCH).
 - [x] **Devpost submit:** submitted 11 Dec 2026 —
   https://devpost.com/software/hype-call (Category 3, AI Workflow bonus),
   editable until the deadline **13 Jan 2027 02:00 WIB**.

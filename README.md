@@ -165,9 +165,10 @@ itself while nobody is playing.
 - **Booth mode** (`?booth=1`): **QUICK DUEL (1-TAP START)** on the
   attract screen starts a first-to-2 two-player duel instantly
   (COACH SKY vs COACH CLOUD, no name entry); **ENTER NAMES / KOTH
-  QUEUE** keeps the normal first-to-3 match. Auto-reset for the event
-  floor with a "STILL THERE? RESET IN n" warning, fullscreen and wake
-  lock, starting on the CLOUD9 ARENA theme. The end screen is never
+  QUEUE** keeps the normal first-to-3 match. Idle how-to/calibration
+  screens return to attract with a "STILL THERE? RESET IN n" warning;
+  the name-entry and end/leaderboard/QR screens are never timed.
+  Fullscreen and wake lock, starting on the CLOUD9 ARENA theme. The end screen is never
   timed and random taps/keys do nothing there — only the CONTINUE or
   REMATCH buttons leave it. **Board mode** (`?board=1`): live Top 10 on a second monitor.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
@@ -433,8 +434,7 @@ install chromium`) and point the import at your install — see
 2. On a second monitor, open the same page with `?board=1` in the address
    bar. It shows the live Top 10 leaderboard and the current match status.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
-   first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3,
-   auto-reset between visitors.
+   first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
 4. **Operator panel:** tap the top-left corner 5 times quickly. It holds
    KOTH DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
    operator-only — the champion cannot change it from player Settings),
@@ -443,8 +443,9 @@ install chromium`) and point the import at your install — see
    public screen has no delete button, so a visitor cannot wipe the hill).
 6. **Export results:** the operator panel downloads `hypecall-booth-<event>.csv`
    (initials, wins, best combo).
-7. That is it. Matches auto-reset to the attract screen, so the next
-   players can walk up and press PLAY. **Do not clear site data on the
+7. That is it. The end/leaderboard/QR screen stays until staff or
+   players tap CONTINUE (or REMATCH) — it is never timed, so there is
+   always time to scan the card QR before the next players walk up. **Do not clear site data on the
    booth device** — the KOTH leaderboard lives in localStorage.
 
 ## Honest limits
@@ -465,9 +466,10 @@ install chromium`) and point the import at your install — see
   follow the operating system's `prefers-reduced-motion` setting (a
   project decision); the player turns it on in pause / settings and the
   choice is saved.
-- **No real playtest data yet.** The Impact numbers in the Devpost
-  write-up (matches per hour, rematch rate) are design targets until
-  strangers play it at a real booth — see `docs/playtest/PLAYTEST.md`.
+- **No stranger-playtest claim.** Validation is solo two-thumb
+  playtesting by the builder plus automated audits (1,200 simulated
+  matches; rev124 multi-touch 144/144 in `VERIFICATION.md`). Impact
+  numbers in the Devpost write-up are labelled design targets.
 - **Small-screen cosmetics:** the 360×640 end screen, debrief and attract
   cards were re-laid-out and screenshot-verified in rev112. (The old MATCH
   STATS block was replaced by the DEBRIEF panel in rev86, so the old

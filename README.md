@@ -32,7 +32,7 @@ Screenshots above are real gameplay from rev115 (11 December 2026; attract, game
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev121** (game) + coach card **rev118** — one
+Current version: **v9.4.3 rev122** (game) + coach card **rev118** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -155,7 +155,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev121; index.html + card.html are
+  `card.html` is cached too (cache rev122; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -206,7 +206,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev120`.
+  `rev122`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -222,8 +222,15 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev121 (11 December 2026):
+ships. Latest numbers, rev110–rev122 (11 December 2026):
 
+- **rev122 (game):** initials/KOTH confirm button now reads the flow:
+  **OK** while entering initials, **PLAY** once the 3 initials are locked,
+  **READY!** after PLAY is pressed (both players, solo and KOTH; the KOTH
+  champion side starts at READY! and the challenger presses PLAY to join).
+  READY! stays on screen ~900 ms before the match starts. Verified
+  headless through the real buttons (2P + KOTH RID vs RAK), **0 JS
+  errors**. Service-worker cache bumped to rev122.
 - **rev121 (game):** CSV export now carries the operator EVENT NAME.
   Before rev121 the event name was saved (`hc_event`) and shown on the
   board screen and the card QR, but the CSV had no event column and a
@@ -454,7 +461,7 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev121):** the live game is rev121, built on a new
+- **After rev28 (rev29–rev122):** the live game is rev122, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -465,9 +472,10 @@ code; the single recorded track is the CC0 menu song credited in
   rev116 rewrote the HOW TO PLAY screen as four numbered English lines so
   booth spectators get the loop in seconds; rev119 removed the timer
   from the KOTH end/leaderboard/QR screen; rev120 added the operator
-  KOTH DIFFICULTY control.
+  KOTH DIFFICULTY control; rev121 put the event name into the CSV export;
+  rev122 made the initials/KOTH button read OK → PLAY → READY!.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev121 were built directly by Muse (my agent AI), with Claude
+  rev29–rev122 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -510,7 +518,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev121** (7–11 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev122** (7–11 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
@@ -518,7 +526,8 @@ code; the single recorded track is the CC0 menu song credited in
   rev115 KOTH CPU-difficulty lock + FOXY desktop fix; rev116 clearer
   HOW TO PLAY screen; rev117–rev118 coach-card redesign + rarity;
   rev119 KOTH end screen without a timer; rev120 operator KOTH
-  DIFFICULTY control. Built directly by
+  DIFFICULTY control; rev121 CSV event name; rev122 initials/KOTH
+  OK → PLAY → READY! button. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

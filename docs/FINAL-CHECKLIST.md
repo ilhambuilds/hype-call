@@ -3,7 +3,7 @@
 Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 02:00 WIB**. Judging 28 Jan–4 Feb 2027, winners 9 Feb 2027 03:00 WIB.
 
-> Status update 11 December 2026: game **rev121** + coach card **rev118**
+> Status update 11 December 2026: game **rev122** + coach card **rev118**
 > are live and final; demo trailer (https://youtu.be/gigHS5oG594) and AI
 > Workflow Story (https://youtu.be/wOolnYhb4RA) are uploaded. The rev28
 > checklist below is the historical record; the Devpost submission can be

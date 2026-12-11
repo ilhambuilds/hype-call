@@ -433,8 +433,8 @@ code; the single recorded track is the CC0 menu song credited in
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
   whenever Junie's quota runs out.
-- **JetBrains IDEs:** WebStorm was used for the repo work alongside Junie.
-  JetBrains Air was not used.
+- **JetBrains IDEs:** none — the JetBrains-side work ran through the
+  Junie CLI only. JetBrains Air was not used either.
 - Every version is verified in a real browser (full match lifecycle, CPU
   accuracy bands, live audio) before it ships; versions through rev28
   were also playtested on a real phone, and the builder

@@ -183,7 +183,7 @@ verified by headless-Chromium probes before push:
 | Hosting | GitHub Pages | Live link, md5 checks |
 | Licences | JetBrains All Products Pack + AI Ultimate, redeemed 1 Dec 2026, expire ~1 Feb 2027 | Devpost redemption; Junie runs under the licence |
 | JetBrains Air | Not used | — |
-| WebStorm | Used for repo work alongside Junie | — |
+| WebStorm | Not used (Junie CLI only) | — |
 
 ## Setup problems worth recording
 

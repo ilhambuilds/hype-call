@@ -23,8 +23,10 @@ Event Mini Game**.
 |---|---|---|
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
-Screenshots above are real gameplay captured from the live rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`): the booth
+Screenshots above are real gameplay captured from the rev127 build
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev128 keeps
+that look and adds the Card Dex, rarity gates and Quick Duel initials claim
+below: the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge on the CLOUD9 ARENA theme, the BEAT phase, and the second-monitor
 leaderboard. Earlier rev115 captures remain in `docs/` as history.
@@ -38,7 +40,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev127** (game) + coach card **rev125** — one
+Current version: **v9.4.3 rev128** (game) + coach card **rev128** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -118,17 +120,23 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev125):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev128):** after a
   match, the end screen shows a QR code linking to a shareable coach card
-  with your match stats — a winner card for every winner, a gold champion
-  card for the King of the Hill champion, a legendary card for a HARD-mode
-  champion. The front is a pixel group-selfie: all 15 crowd
+  with your match stats. Rarity gates (rev128, earned not given): ROOKIE
+  CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
+  BOOTH CHAMPION win King of the Hill (champion streak 1+; Quick Duel and
+  solo do not count), UNSTOPPABLE STREAK King of the Hill champion
+  streak 5+, and CLOUD NINE LEGEND only for a HARD champion who beats
+  7 challengers (champion streak 7+). A **CARD DEX** button on the attract
+  screen lists all 6 cards and their unlock rules, and the operator panel
+  has **PREVIEW CARDS (6 TIERS)** plus `card.html?demo=1` so judges can
+  inspect every tier without grinding. The front is a pixel group-selfie: all 15 crowd
   characters packed shoulder to shoulder in two stacked rows (drawn with
   the game's own crowd code, same designs as in the arena), a small FOXY
   beside your initials, a photo frame and your stats on a navy
   pixel-sparkle background. FOXY holds the megaphone on regular booth
-  cards; only a top champion streak (champion streak of 3+, or a HARD
-  champion) gets the short pixel FOXY holding the trophy. The back is
+  cards; only an UNSTOPPABLE STREAK (champion streak 5+) or CLOUD NINE LEGEND
+  (HARD champion streak 7+) gets the short pixel FOXY holding the trophy. The back is
   pixel too: SCAN TO PLAY, the short pixel trophy FOXY and a QR code back
   to the game. Rarity is readable at a glance: winner borders
   follow the difficulty (cyan EASY, pink NORMAL, orange HARD), champion
@@ -137,7 +145,7 @@ itself while nobody is playing.
   crown above the initials and a special gradient background; the back
   follows the same rarity accents. Front and back are exactly the same
   size on screen, and print at the same 170 x 266.8 mm on A4, one card
-  centred per page. The rev125 card carries a sky-blue **CLOUD9 BOOTH
+  centred per page. The rev128 card carries a sky-blue **CLOUD9 BOOTH
   EDITION** pill badge and esports rarity titles (ROOKIE CALLER /
   TACTICAL COACH / CLUTCH MASTER / BOOTH CHAMPION / UNSTOPPABLE STREAK /
   CLOUD NINE LEGEND); payload, QR and print size are unchanged.
@@ -164,13 +172,16 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev127; index.html + card.html are
+  `card.html` is cached too (cache rev128; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
 - **Booth mode** (`?booth=1`): **QUICK DUEL (1-TAP START)** on the
   attract screen starts a first-to-2 two-player duel instantly
-  (COACH SKY vs COACH CLOUD, no name entry); **ENTER NAMES / KOTH
+  (placeholder names, no name entry up front); when it ends the winner
+  claims their 3-letter initials before the QR appears, so the card,
+  leaderboard and per-person streak carry the real winner, never the
+  placeholder; **ENTER NAMES / KOTH
   QUEUE** keeps the normal first-to-3 match. Idle how-to/calibration
   screens return to attract with a "STILL THERE? RESET IN n" warning;
   the name-entry and end/leaderboard/QR screens are never timed.
@@ -221,7 +232,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev127`.
+  `rev128`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -237,8 +248,16 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev127 + card rev125 (12 December 2026):
+ships. Latest numbers, rev110–rev128 + card rev128 (12 December 2026):
 
+- **rev128 (game + card):** Quick Duel winner claims initials before the
+  QR (placeholder names never reach the leaderboard/card, streak is per
+  person); CARD DEX on attract; operator PREVIEW CARDS + `card.html?demo=1`
+  judge preview of all 6 tiers; rarity gates tightened — BOOTH CHAMPION
+  needs a KOTH win, UNSTOPPABLE STREAK streak 5+, CLOUD NINE LEGEND HARD
+  champion beating 7 challengers (streak 7+); BOOTH badge lettering fixed.
+  Verified headless (claim/streak, legend gates, Card Dex, preview cards,
+  print 170x266.8mm), **0 JS errors**.
 - **rev127 (game):** Cloud9 emblem behind the gameplay — the solid
   circle no longer draws over the wheel panel or covers the ROUND
   label; it sits in the background layer (smaller, raised), visible
@@ -551,8 +570,8 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev127):** the live game is rev127 with coach
-  card rev125, built on a new
+- **After rev28 (rev29–rev128):** the live game is rev128 with coach
+  card rev128, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -575,9 +594,12 @@ code; the single recorded track is the CC0 menu song credited in
   wake tap, invalid card payload, CPU pad lock, HUD overlaps); rev126 restored the
   Cloud9 centre emblem during gameplay and tidied the mobile HUD
   (pause, banners, CROWD/combo pills, initials spacing); rev127 moved
-  the emblem behind the gameplay panels so it never covers ROUND.
+  the emblem behind the gameplay panels so it never covers ROUND;
+  rev128 added the Quick Duel initials claim, Card Dex, judge card
+  preview and the tightened rarity gates (Legend = HARD champion,
+  7 challengers beaten).
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev127 were built directly by Muse (my agent AI), with Claude
+  rev29–rev128 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
@@ -620,7 +642,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev127 + card rev125** (7–12 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev128 + card rev128** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
@@ -635,7 +657,8 @@ code; the single recorded track is the CC0 menu song credited in
   card rev124 CLOUD9 BOOTH EDITION badge + esports rarity titles;
   card rev125 invalid-link error screen; rev126 Cloud9 centre
   emblem in game + mobile HUD tidy + initials Player 2 block
-  lowered; rev127 emblem behind gameplay panels, ROUND clear. Built directly by
+  lowered; rev127 emblem behind gameplay panels, ROUND clear; rev128 Quick Duel
+  initials claim + Card Dex + preview cards + rarity gates. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

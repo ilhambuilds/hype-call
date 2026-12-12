@@ -10,7 +10,7 @@ players, and keeps a local leaderboard for the booth.
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3,
 Event Mini Game**.
 
-- ▶️ **Demo trailer:** https://youtu.be/gigHS5oG594
+- ▶️ **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
 - 🤖 **AI Workflow Story:** https://youtu.be/wOolnYhb4RA
 
 ![HYPE CALL — title screen with FOXY](docs/screenshots/hype-call-title.png)
@@ -21,7 +21,7 @@ Event Mini Game**.
 |---|---|---|
 | Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
 
-Screenshots above are real gameplay from rev115 (11 December 2026; attract, gameplay and end screens unchanged in rev116) — the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, and a 3-0 win with the Top 5 leaderboard, debrief and card QR. The GIF is Round 1 of the same build (READY countdown into the beat).
+Screenshots and GIF above are real gameplay captured from rev115 (11 December 2026), not from the current live rev127 build (12 December 2026). They show the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, a 3-0 win with the Top 5 leaderboard, debrief and card QR, and a Round 1 GIF (READY countdown into the beat). Since rev115, rev127 has added the booth 1-tap QUICK DUEL, the CLOUD9 ARENA booth theme (26 themes), 5 Cloud9 situation cards (56 total), the CALL counter-triangle badge, a manual CONTINUE / REMATCH end screen with no timer, and the Cloud9 emblem behind the gameplay panels — so attract, gameplay and end-screen details in the live rev127 build differ from these captures.
 
 ## Play in under 10 seconds
 

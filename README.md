@@ -24,9 +24,9 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev129 keeps
-that look (rev128 added the Card Dex, rarity gates and Quick Duel initials
-claim; rev129 is a WebStorm-inspection fix pass, see Built with JetBrains)
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev133 keeps that look and adds the rev130-133 polish below (rev128 added
+the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
+WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge on the CLOUD9 ARENA theme, the BEAT phase, and the second-monitor
@@ -41,8 +41,8 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev129** (game) + coach card **rev129** — one
-self-contained HTML file, about **3.8 MB**, plus `sw.js`,
+Current version: **v9.4.3 rev133** (game) + coach card **rev129** — one
+self-contained HTML file, about **3.4 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
 
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev129; index.html + card.html are
+  `card.html` is cached too (cache rev133; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -233,7 +233,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev129`.
+  `rev133`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -249,8 +249,26 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev129 + card rev129 (12 December 2026):
+ships. Latest numbers, rev110–rev133 + card rev129 (12 December 2026):
 
+- **rev130–rev133 (game):** Sonic-style attract choreography (elastic
+  title drop, FOXY pop-up entrance, 120 BPM beat-synced pulse, speed
+  lines on FULL/MEDIUM only, 3-pose FOXY idle cycle, pixel-wipe demo
+  transition) and FOXY shouts "HYPE CALL!" on attract; all 27 active
+  FOXY lines rewritten punchier and re-voiced (81 clips, 3 pitch
+  variants, lip-sync re-measured); layered WebAudio SFX (combo pitch
+  escalation, crowd cheer/gasp, card/call/golden/countdown micro-SFX,
+  ±4% pitch jitter, music ducking under FOXY/HYPE BURST); expressive
+  chiptune playback for the 25 tracks (velocity accents, delayed
+  vibrato, stereo separation, 4-bar drum fills, groove swing — sudden
+  death track untouched); arcade atmosphere (CALL-phase low-pass +
+  tension tick, arena crowd murmur, coin-op start jingle, combo
+  milestones, UPSET COMEBACK callouts); glowing BEAT UI (hit-line
+  shockwaves, beveled arcade pads, lane equalizer, overdrive hype
+  meter); pixel-art fire during HYPE BURST (capped 60 blocks/frame);
+  CLOUD9 ARENA stage flags (Cloud9 x JetBrains, sharp full-res logos,
+  no overlap with lanes/crowd). LOW/POTATO and Reduced Motion bypass
+  the extra layers. Verified headless, **0 JS errors**.
 - **rev129 (game + card):** WebStorm 2026.3.1 inspection pass (see Built
   with JetBrains): fixed the valid findings — implicit globals in `tbl()`,
   invalid `font:900 <size> inherit` shorthand x4 (claim/queue font now

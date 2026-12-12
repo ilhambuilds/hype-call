@@ -10,18 +10,24 @@ players, and keeps a local leaderboard for the booth.
 Built for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 — Category 3,
 Event Mini Game**.
 
-- ▶️ **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
+- ▶️ **Play Standard Mode:** https://ilhambuilds.github.io/hype-call/
+- 🎪 **Play Booth Mode (1-tap QUICK DUEL):** https://ilhambuilds.github.io/hype-call/?booth=1
+- 📺 **Second-monitor leaderboard:** https://ilhambuilds.github.io/hype-call/?board=1
+- 🛠️ **Operator panel:** open Booth Mode, then tap the top-left corner 5 times quickly
+- 🎬 **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
 - 🤖 **AI Workflow Story:** https://youtu.be/wOolnYhb4RA
 
-![HYPE CALL — title screen with FOXY](docs/screenshots/hype-call-title.png)
+![HYPE CALL rev127 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev127-booth-attract.png)
 
-![HYPE CALL gameplay — one full round: CALL, BEAT, result](docs/gifs/gameplay-round1.gif)
-
-| ![Attract screen, CLOUD9 theme](docs/screenshots/hype-call-attract.png) | ![CALL and BEAT phases](docs/screenshots/hype-call-gameplay.png) | ![End screen and leaderboard](docs/screenshots/hype-call-end.png) |
+| ![rev127 CALL phase with counter-triangle badge](docs/screenshots/rev127-call.png) | ![rev127 BEAT phase](docs/screenshots/rev127-beat.png) | ![rev127 second-monitor leaderboard](docs/screenshots/rev127-board.png) |
 |---|---|---|
-| Attract screen (CLOUD9 theme) | CALL + BEAT | End screen + leaderboard |
+| CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
-Screenshots and GIF above are real gameplay captured from rev115 (11 December 2026), not from the current live rev127 build (12 December 2026). They show the spectacle attract screen, a Round 1 beat phase with gold notes and call-edge lanes, a 3-0 win with the Top 5 leaderboard, debrief and card QR, and a Round 1 GIF (READY countdown into the beat). Since rev115, rev127 has added the booth 1-tap QUICK DUEL, the CLOUD9 ARENA booth theme (26 themes), 5 Cloud9 situation cards (56 total), the CALL counter-triangle badge, a manual CONTINUE / REMATCH end screen with no timer, and the Cloud9 emblem behind the gameplay panels — so attract, gameplay and end-screen details in the live rev127 build differ from these captures.
+Screenshots above are real gameplay captured from the live rev127 build
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`): the booth
+attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
+badge on the CLOUD9 ARENA theme, the BEAT phase, and the second-monitor
+leaderboard. Earlier rev115 captures remain in `docs/` as history.
 
 ## Play in under 10 seconds
 

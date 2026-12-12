@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev133 keeps that look and adds the rev130-133 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev135 keeps that look and adds the rev130-135 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,7 +41,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev133** (game) + coach card **rev129** — one
+Current version: **v9.4.3 rev135** (game) + coach card **rev129** — one
 self-contained HTML file, about **3.4 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev133; index.html + card.html are
+  `card.html` is cached too (cache rev135; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -192,6 +192,23 @@ itself while nobody is playing.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
   panel, with the event name in the filename, in metadata rows and in a
   leading `event` column on both tables.
+- **One link, both modes (rev134):** Settings has a top
+  `MODE: STANDARD / MODE: BOOTH (EVENT)` switch — booth and standard
+  live in the same game file and the same link, switching live without
+  a reload (the choice is saved; `?booth=1` still works as a direct
+  link). Desktop screens (width >= 1024) always run full visual
+  performance — stage lights, beams and equalizer stay on instead of
+  being dropped by the adaptive tier on 4-core PCs (explicit
+  `?low=1` / `?potato=1` overrides are still honoured; phones stay
+  adaptive).
+- **Arrow Dance beat style (rev135, optional):** Settings
+  `BEAT STYLE: CLASSIC TAP / ARROW DANCE` (saved, or `?arrow=1`).
+  Classic Tap stays the default. In Arrow Dance the BEAT notes become
+  arrows (left / up / down / right) in four columns per lane with
+  receptors on the yellow line; both coaches get the identical arrow
+  chart, so it stays fair. PC: P1 WASD vs P2 arrow keys; phone: four
+  arrow pads per coach, multi-touch. A wrong arrow in the window is
+  WRONG (-60, combo breaks); golden notes stay golden.
 - **Adaptive performance:** the game watches its own frame rate and drops
   to a light mode on weak devices, so the beat stays on time even on a
   low-end phone. A 4-tap calibration in Settings measures audio latency.
@@ -204,6 +221,8 @@ itself while nobody is playing.
 | Player 2 (magenta) | J / K / L | H |
 
 - Touch: on-screen buttons (calls on top, big beat button below).
+- Arrow Dance style (rev135): P1 beat = W / A / S / D, P2 beat =
+  arrow keys; on touch, four arrow pads per coach.
 - `Space` / `Enter`: start, skip, continue.
 - `H`: how to play. `T`: change theme.
 
@@ -233,7 +252,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev133`.
+  `rev135`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -249,8 +268,18 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev133 + card rev129 (12 December 2026):
+ships. Latest numbers, rev110–rev135 + card rev129 (12 December 2026):
 
+- **rev134–rev135 (game):** PC full visual performance (desktop
+  width >= 1024 locked FULL, stage/hero/crowd lights persistent,
+  attract title + FOXY no longer clipped; phones stay adaptive,
+  `?low=1` override kept); Settings MODE switch booth/standard in one
+  link, live without reload and saved; optional Arrow Dance beat
+  style (identical arrow chart both lanes, WASD vs arrow keys on PC,
+  four touch pads per coach on phone, wrong arrow = WRONG -60,
+  Classic Tap default and regression-checked). Verified headless
+  desktop 1920/1366 + phone, **0 JS errors**. Service-worker cache
+  rev135.
 - **rev130–rev133 (game):** Sonic-style attract choreography (elastic
   title drop, FOXY pop-up entrance, 120 BPM beat-synced pulse, speed
   lines on FULL/MEDIUM only, 3-pose FOXY idle cycle, pixel-wipe demo
@@ -682,6 +711,13 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
+- **rev130–rev135 + card rev129** (12 Dec 2026): rev130 Sonic-style
+  attract + FOXY shout + 27 lines re-voiced; rev131 expressive
+  chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
+  fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
+  performance + Settings booth/standard switch in one link; rev135
+  optional Arrow Dance beat style (Classic Tap stays default).
+  Service-worker cache rev135.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

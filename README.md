@@ -15,7 +15,7 @@ Event Mini Game**.
 - 📺 **Second-monitor leaderboard:** https://ilhambuilds.github.io/hype-call/?board=1
 - 🛠️ **Operator panel:** open Booth Mode, then tap the top-left corner 5 times quickly
 - 🎬 **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
-- 🤖 **AI Workflow Story:** https://youtu.be/wOolnYhb4RA
+- 🤖 **AI Workflow Story:** https://youtu.be/iFzL-fE51-0
 
 ![HYPE CALL rev127 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev127-booth-attract.png)
 

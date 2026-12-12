@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- rev129: WebStorm inspection fixes (implicit globals col/al, invalid font shorthand, deprecated unescape, type coercion) -->
 <!-- rev61: P1/P3/P4/P5(already)/P6 perf (LOW-only visuals) + classic whistle C6-E6-G6 -->
 <!-- rev102 MERGE: rev101 base (rev86 debrief + YT themed back row) + rev92-96 perf + rev97-100 still-feet + rev88/88s/88s2 FOXY smart + rev90 chiptunes + Claude 6 objek + booth OPT-IN (?booth=1) -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>HYPE CALL</title>
-<meta name="version" content="9.4.3-rev128">
+<meta name="version" content="9.4.3-rev129">
 <!-- rev59: merge sorak rev57 (startCheer) ke file Claude d3qj; live tetap rev35, file ini preview only -->
 <!-- rev60: integrasi musik esports (9 lagu EASY/NORMAL baru + drum beatbox, HEROIC=[7,7], music/ORIGINAL tidak disentuh); live tetap rev35, preview only -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -88,9 +89,9 @@ body.end #menu button{font-size:clamp(10px,2.1vw,16px);padding:7px}
 #claim{display:none;position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);z-index:8;width:min(92vw,420px);box-sizing:border-box;padding:20px 16px;background:rgba(5,10,32,.97);border:3px solid #FFE14D;border-radius:18px;box-shadow:6px 6px 0 #12163a;color:#fff;text-align:center}
 #claim h2{margin:0 0 8px;color:#FFE14D;font-size:clamp(18px,5vw,26px);line-height:1.3}
 #claim p{margin:0 0 14px;line-height:1.5;font-size:14px}
-#claim input{width:160px;max-width:70vw;box-sizing:border-box;padding:10px;text-transform:uppercase;text-align:center;text-indent:8px;font:900 28px inherit;letter-spacing:8px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#claim input{width:160px;max-width:70vw;box-sizing:border-box;padding:10px;text-transform:uppercase;text-align:center;text-indent:8px;font-weight:900;font-size:28px;font-family:inherit;letter-spacing:8px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
 #claimBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-#claimBtns button{min-height:48px;padding:10px 16px;font:900 15px inherit;border-radius:12px;touch-action:manipulation;cursor:pointer}
+#claimBtns button{min-height:48px;padding:10px 16px;font-weight:900;font-size:15px;font-family:inherit;border-radius:12px;touch-action:manipulation;cursor:pointer}
 #claimOk{background:#FF2E9A;color:#fff;border:3px solid #12163a}
 #claimSkip{background:transparent;color:#cfe0ff;border:2px solid #5a6fd6}
 #claimErr{min-height:20px;color:#ff8fa3;font-weight:900;margin-top:8px}
@@ -112,14 +113,14 @@ body.att #credit,body.end #credit{display:flex}
 #credit svg{width:28px;height:28px}
 #credit strong{color:#fff;font-size:11px}
 #queue{display:none;position:fixed;left:50%;top:clamp(260px,36vh,335px);transform:translateX(-50%);z-index:4;width:min(92vw,480px);padding:8px;border:2px solid #00e5ff;border-radius:12px;background:rgba(5,10,32,.94);color:#fff;text-align:center;font-weight:900;font-size:14px}
-#queue input{width:72px;padding:7px;text-transform:uppercase;text-align:center;font:900 16px inherit;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#queue input{width:72px;padding:7px;text-transform:uppercase;text-align:center;font-weight:900;font-size:16px;font-family:inherit;user-select:text;-webkit-user-select:text;touch-action:manipulation}
 #queue button{padding:7px;border:2px solid #ffe14d;border-radius:8px;background:#ffe14d;color:#12163a;font-weight:900;touch-action:manipulation}
 #queueStatus{margin:5px 0;line-height:1.6}#queue .qdel{padding:0 5px;border:1px solid #ff5d7a;border-radius:6px;background:transparent;color:#ff5d7a;font-size:12px;line-height:1.4;margin-left:2px;vertical-align:middle}
 #qmodal{display:none;position:fixed;inset:0;z-index:10;background:rgba(3,6,20,.72);align-items:center;justify-content:center;padding:16px}
 #qmodalPanel{width:min(92vw,420px);padding:24px 20px 20px;background:rgba(5,10,32,.97);border:3px solid #FFE14D;border-radius:18px;box-shadow:6px 6px 0 #12163a;text-align:center;color:#fff}
 #qmodalText{font-size:clamp(18px,2.6vh,24px);font-weight:900;letter-spacing:1px;line-height:1.35;margin-bottom:20px}
 #qmodalBtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-#qmodalBtns button{min-width:120px;min-height:52px;padding:12px 26px;font:900 18px inherit;letter-spacing:2px;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;touch-action:manipulation;cursor:pointer}
+#qmodalBtns button{min-width:120px;min-height:52px;padding:12px 26px;font-weight:900;font-size:18px;font-family:inherit;letter-spacing:2px;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;touch-action:manipulation;cursor:pointer}
 #qmodalOk{background:#FFE14D;color:#12163a;border:3px solid #12163a;box-shadow:4px 4px 0 #12163a}
 #qmodalOk:active{transform:translate(3px,3px) scale(.97);box-shadow:1px 1px 0 #12163a}
 #qmodalCancel{background:rgba(8,14,40,.85);color:#FFE14D;border:2px solid #FFE14D;text-shadow:0 0 10px #FFE14D}
@@ -787,7 +788,7 @@ let jackpot=false,jackpotIdx=0,jackpotUsed=false,introMs=0,introPick=[50,50],int
 const WILD_CARDS=['double','speed','gold','storm','blind','combo','notes','slow','perfect'];
 const WILD_NAME={double:'DOUBLE HYPE',speed:'SPEED UP',gold:'GOLD FEVER',storm:'HYPE STORM',blind:'BLIND BEAT',combo:'COMBO RUSH',notes:'DOUBLE NOTES',slow:'SLOW MO',perfect:'PERFECT ONLY'};
 const WILD_DESC={double:'ALL HYPE x2 THIS MATCH',speed:'+10 BPM ALL MATCH (SD 160)',gold:'MORE GOLD NOTES EVERY ROUND',storm:'HYPE BUILDS 1.5x FASTER',blind:'GHOST NOTES IN MYSTERY ROUND',combo:'COMBO +2 PER HIT IN MYSTERY ROUND',notes:'DENSER RHYTHM IN MYSTERY ROUND',slow:'SLOWER BEAT IN MYSTERY ROUND',perfect:'ONLY PERFECT SCORES IN MYSTERY ROUND'}
-const WILD_COL={double:'#FF9A2E',speed:'#4DC3FF',gold:'#FFE14D',storm:'#ff5a3c',blind:'#B967FF',combo:'#FF5AD1',notes:'#00FFC8',slow:'#8FA3FF',perfect:'#E0AAFF'};;
+const WILD_COL={double:'#FF9A2E',speed:'#4DC3FF',gold:'#FFE14D',storm:'#ff5a3c',blind:'#B967FF',combo:'#FF5AD1',notes:'#00FFC8',slow:'#8FA3FF',perfect:'#E0AAFF'};
 let wild='none',mysteryIdx=-1,mystery=false;
 const CHALS=['perfect5','clean10','calls2'];
 const CHAL_TEXT={perfect5:'5 PERFECTS IN A ROW',clean10:'10 NOTES, NO MISS',calls2:'WIN 2 CALLS IN A ROW'};
@@ -1012,9 +1013,9 @@ function opsOpen(){if(BOARD)return;uiClick();if(PZ)pzX();if(['wheel','call','rev
 function opsClose(){ops.style.display='none';pzX();lastIn=now()}
 $('#opsEvent').addEventListener('input',e=>{eventName=e.target.value.slice(0,40);try{localStorage.setItem('hc_event',eventName)}catch(_){}publishBoard()});
 $('#opsSound').addEventListener('change',e=>{uiClick();vi=e.target.checked?0:3;sv();setVol();foxVolume()});
-$('#opsDifficulty').addEventListener('change',e=>{uiClick();df=+e.target.value;$('#opsKothDifficulty').value=df;sv();loadAdapt()});
-$('#opsKothDifficulty').addEventListener('change',e=>{uiClick();df=+e.target.value;$('#opsDifficulty').value=df;sv();loadAdapt()}); /* rev120: difficulty KOTH khusus operator, tersimpan hc_df, dipakai match KOTH berikutnya (BPM 100/120/140); champion tidak bisa ganti dari Settings pemain */
-$('#opsTimeout').addEventListener('change',e=>{uiClick();const t=Number(e.target.value);if(Number.isInteger(t)&&t>=5&&t<=120){joinTimeout=t;try{localStorage.setItem('hc_join_timeout',t)}catch(_){}}e.target.value=joinTimeout});
+$('#opsDifficulty').addEventListener('change',e=>{uiClick();df=Number(e.target.value);$('#opsKothDifficulty').value=String(df);sv();loadAdapt()});
+$('#opsKothDifficulty').addEventListener('change',e=>{uiClick();df=Number(e.target.value);$('#opsDifficulty').value=String(df);sv();loadAdapt()}); /* rev120: difficulty KOTH khusus operator, tersimpan hc_df, dipakai match KOTH berikutnya (BPM 100/120/140); champion tidak bisa ganti dari Settings pemain */
+$('#opsTimeout').addEventListener('change',e=>{uiClick();const t=Number(e.target.value);if(Number.isInteger(t)&&t>=5&&t<=120){joinTimeout=t;try{localStorage.setItem('hc_join_timeout',String(t))}catch(_){}}e.target.value=String(joinTimeout)});
 $('#opsKoth').addEventListener('change',e=>{uiClick();hill.enabled=e.target.checked;saveHill();$('#opsDifficulty').disabled=hill.enabled});
 $('#opsClearChamp').addEventListener('click',()=>{uiClick();if(hill.champion&&confirm('Clear champion '+hill.champion.name+'?')){hill.champion=null;foxChampion();saveHill()}});
 $('#opsClear').addEventListener('click',()=>{uiClick();if(confirm('Clear the leaderboard?')){try{localStorage.setItem('hc_lb','[]')}catch(_){}endList=[];publishBoard()}});
@@ -1959,7 +1960,7 @@ function popDraw(p,txt,c,age){if(age>700)return;const lw=Math.min(W*.4,220*u),cx
  if(age<520&&!LOW){const e=new Path2D,k=age/520,r=(26+60*k)*u;/* rev112 effect adaptif: doodle sekitar pop mati di LOW, teks pop tetap */for(let j=0;j<7;j++){const a=j*.9+(p?1:0),dx=Math.cos(a);DOO[j%2?0:3](e,cx+Math.sign(dx)*(edge+r+10*u)+dx*r*.35,cy+Math.sin(a)*r*.7,(5+3*(1-k))*u)}bk(e,txt=='PERFECT'?Y:'#fff',1.7,1-k)}}
 function banner(t,el){const k=ease(Math.min(1,el/350)),x=W/2+(1-k)*W;T(t,x,LT+40*u,fitName(t,48,W<560?W*.52:W*.92),'#fff','center',22); /* rev126 banner HP */g.fillStyle=Y;g.fillRect(x-36*u,LT+66*u,72*u,4*u)}
 function drawComboCall(n){const age=n-comboCallTime;if(S!='beat'||age<0||age>=1000||n<burstUntil)return;const fade=age<700?1:(1000-age)/300,scale=reduceMotion?1:.75+.25*ease(Math.min(1,age/160));g.save();g.globalAlpha=fade;g.translate(W/2,H*.27);g.scale(scale,scale);const w=Math.min(W*.88,410*u);g.fillStyle='rgba(5,10,32,.92)';rr(-w/2,-34*u,w,68*u,12*u);g.fill();g.strokeStyle=COL[comboCallPlayer];g.lineWidth=3*u;g.stroke();T('COMBO x10!',0,0,fitName('COMBO x10!',56,w-20*u),Y,'center',16);g.restore()}
-function tbl(list,cx,y,mw,rh,n,z){const x=cx-mw/2;g.fillStyle='rgba(5,10,32,.82)';rr(x-8*u,y-Math.min(rh*.6,16*u),mw+16*u,rh*(n+1)+Math.min(rh*.6,16*u),10*u);g.fill(); /* rev125 panel tabel */col=[.02,.14,.48,.80,.98],al=['left','left','right','right','right'];
+function tbl(list,cx,y,mw,rh,n,z){const x=cx-mw/2;g.fillStyle='rgba(5,10,32,.82)';rr(x-8*u,y-Math.min(rh*.6,16*u),mw+16*u,rh*(n+1)+Math.min(rh*.6,16*u),10*u);g.fill(); /* rev125 panel tabel */const col=[.02,.14,.48,.80,.98],al=['left','left','right','right','right'];
  ['#','COACH','WINS','BEST HYPE','ACC'].forEach((h,i)=>T(h,x+col[i]*mw,y,z*.5,'#8fa3ff',al[i]));
  for(let i=0;i<n;i++){const e=list[i],yy=y+rh*(i+1),c=i==0?Y:'#fff';g.fillStyle=i%2?'#0d1436':'#121b45';rr(x,yy-rh/2+2,mw,rh-4,8*u);g.fill();T(''+(i+1),x+col[0]*mw,yy,z,c,'left');
   if(e){if(i<3)award(g,x+mw*.095,yy,Math.min(rh*.8/20,mw*.045/22,u*.8),i+1);T(e.n,x+col[1]*mw,yy,z,c,'left');T(''+e.w,x+col[2]*mw,yy,z,c,'right');T(''+Math.round(e.h),x+col[3]*mw,yy,z,c,'right');T(e.a+'%',x+col[4]*mw,yy,z,c,'right')}else T('---',x+col[1]*mw,yy,z,'#44507f','left')}}
@@ -2025,7 +2026,7 @@ function dName(el){if(hillPending){T('KING OF THE HILL',W/2,105*u,fitName('KING 
   if(!e.j){g.fillStyle='rgba(5,10,32,.88)';rr(cx-W*.21,(383+ny)*u-36*u,W*.42,88*u,10*u);g.fill();wr('PRESS ANY BUTTON TO JOIN',cx,(383+ny)*u,W*.4,26,18,'#fff')} /* rev126 press pill, tidak ketutup awan */
   else{for(let i=0;i<3;i++){const bx=cx+(i-1)*52*u,cur=i==e.i&&!e.c&&!e.d;g.strokeStyle=c;g.lineWidth=cur?4:1.5;g.fillStyle='rgba(8,14,44,.8)';rr(bx-22*u,(358+ny)*u,44*u,56*u,8*u);g.fill();g.stroke();T(String.fromCharCode(65+e.l[i]),bx,(376+ny)*u,34,cur&&(reduceMotion||now()%600<400)?Y:'#fff')}
    T(e.d?'READY!':e.c?'PRESS PLAY!':p?'J/L CHANGE - K LOCKS':'A/D CHANGE - S LOCKS',cx,(443+ny)*u,15,e.d||e.c?c:'#9fb2ff')}}}
-function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64u(s){const b=new TextEncoder().encode(s);let bin='';for(const c of b)bin+=String.fromCharCode(c);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function fnv1a(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
 function drawQR(url,x,y,size){try{var q=qrcode(0,'M');q.addData(url);q.make();var n=q.getModuleCount(),cell=Math.max(2,Math.floor(size/n)),sz=cell*n,ox=x+(size-sz)/2,oy=y+(size-sz)/2;g.fillStyle='#fff';g.fillRect(ox-5,oy-5,sz+10,sz+10);g.fillStyle='#111c54';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(ox+c*cell,oy+r*cell,cell,cell)}catch(e){}}
 function dRank(p){const acc=hit[p]/Math.max(1,tot[p]),cwn=callWin[p][0]+callWin[p][1]+callWin[p][2],cmn=callCnt[p][0]+callCnt[p][1]+callCnt[p][2],cwr=cmn?cwn/cmn:0;return{acc,cwr,rk:acc>=.9&&cwr>=.6?'S':acc>=.8&&cwr>=.5?'A':acc>=.65&&cwr>=.4?'B':'C',cwn,cmn}}

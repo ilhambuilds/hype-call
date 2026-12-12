@@ -24,8 +24,9 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev128 keeps
-that look and adds the Card Dex, rarity gates and Quick Duel initials claim
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev129 keeps
+that look (rev128 added the Card Dex, rarity gates and Quick Duel initials
+claim; rev129 is a WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge on the CLOUD9 ARENA theme, the BEAT phase, and the second-monitor
@@ -40,7 +41,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev128** (game) + coach card **rev128** — one
+Current version: **v9.4.3 rev129** (game) + coach card **rev129** — one
 self-contained HTML file, about **3.8 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -120,7 +121,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev128):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev129):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats. Rarity gates (rev128, earned not given): ROOKIE
   CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
@@ -145,7 +146,7 @@ itself while nobody is playing.
   crown above the initials and a special gradient background; the back
   follows the same rarity accents. Front and back are exactly the same
   size on screen, and print at the same 170 x 266.8 mm on A4, one card
-  centred per page. The rev128 card carries a sky-blue **CLOUD9 BOOTH
+  centred per page. The rev129 card carries a sky-blue **CLOUD9 BOOTH
   EDITION** pill badge and esports rarity titles (ROOKIE CALLER /
   TACTICAL COACH / CLUTCH MASTER / BOOTH CHAMPION / UNSTOPPABLE STREAK /
   CLOUD NINE LEGEND); payload, QR and print size are unchanged.
@@ -172,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev128; index.html + card.html are
+  `card.html` is cached too (cache rev129; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -232,7 +233,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev128`.
+  `rev129`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -248,8 +249,17 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev128 + card rev128 (12 December 2026):
+ships. Latest numbers, rev110–rev129 + card rev129 (12 December 2026):
 
+- **rev129 (game + card):** WebStorm 2026.3.1 inspection pass (see Built
+  with JetBrains): fixed the valid findings — implicit globals in `tbl()`,
+  invalid `font:900 <size> inherit` shorthand x4 (claim/queue font now
+  actually applies, computed 900/28px), deprecated `escape`/`unescape`
+  replaced with TextEncoder/TextDecoder (QR payload byte-identical, old
+  QR codes still read), plus small type/semicolon/regex/CSS cleanups.
+  The 8 fixed inspection categories re-inspect at 0; mass style findings
+  (== coercion, unused globals, var) were left untouched. Verified
+  headless, **0 JS errors**.
 - **rev128 (game + card):** Quick Duel winner claims initials before the
   QR (placeholder names never reach the leaderboard/card, streak is per
   person); CARD DEX on attract; operator PREVIEW CARDS + `card.html?demo=1`
@@ -570,8 +580,8 @@ code; the single recorded track is the CC0 menu song credited in
   release (hint screen, song renames, menu-track re-encode, card caching,
   dead-code cleanup). See `docs/JETBRAINS_WORKFLOW.md` for the full
   timeline and concrete examples.
-- **After rev28 (rev29–rev128):** the live game is rev128 with coach
-  card rev128, built on a new
+- **After rev28 (rev29–rev129):** the live game is rev129 with coach
+  card rev129, built on a new
   Claude v10 base file (6,103 lines) with 4,048 lines of dead code removed
   (rev110); rev111 fixed the attract first paint; rev112 fixed the audit
   findings (SOLO leaderboard/QR, 360px layouts, KOTH auto-advance) and made
@@ -597,17 +607,29 @@ code; the single recorded track is the CC0 menu song credited in
   the emblem behind the gameplay panels so it never covers ROUND;
   rev128 added the Quick Duel initials claim, Card Dex, judge card
   preview and the tightened rarity gates (Legend = HARD champion,
-  7 challengers beaten).
+  7 challengers beaten); rev129 is the WebStorm inspection fix pass
+  described below.
   Junie's quota has stayed out since 5 December 2026 (~22:44 WIB), so
-  rev29–rev128 were built directly by Muse (my agent AI), with Claude
+  rev29–rev129 were built directly by Muse (my agent AI), with Claude
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
   whenever Junie's quota runs out.
-- **JetBrains IDEs:** none — the JetBrains-side work ran through the
-  Junie CLI only. JetBrains Air was not used either.
+- **JetBrains WebStorm (from rev129):** WebStorm 2026.3.1, activated
+  with the builder's All Products Pack licence, opened the rev128
+  project (the IDE-generated `.idea/` — `.gitignore`,
+  `hype-call-webstorm.iml`, `modules.xml`, no `workspace.xml` — is
+  committed in this repo). Its headless code inspection
+  (`inspect.sh`, Default profile; code-insight limit raised so the
+  3.86 MB single file is fully analysed) reported 2,501 findings on
+  rev128, mostly style. The valid ones were fixed as rev129 (implicit
+  globals, invalid font shorthand, deprecated escape/unescape, small
+  type cleanups — see Tests); the 8 fixed categories re-inspect at 0.
+  Honest scope: WebStorm was used for inspection + those fixes from
+  rev129 on; before that the JetBrains-side work ran through the Junie
+  CLI only. JetBrains Air was not used.
 - Every version is verified in a real browser (full match lifecycle, CPU
   accuracy bands, live audio) before it ships; versions through rev28
   were also playtested on a real phone, and the builder
@@ -642,7 +664,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev29–rev128 + card rev128** (7–12 Dec 2026): balance re-measured (rev29: 1,200
+- **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111
   attract first-paint fix; rev112 audit fixes + device-adaptive effects;
@@ -658,7 +680,8 @@ code; the single recorded track is the CC0 menu song credited in
   card rev125 invalid-link error screen; rev126 Cloud9 centre
   emblem in game + mobile HUD tidy + initials Player 2 block
   lowered; rev127 emblem behind gameplay panels, ROUND clear; rev128 Quick Duel
-  initials claim + Card Dex + preview cards + rarity gates. Built directly by
+  initials claim + Card Dex + preview cards + rarity gates; rev129
+  WebStorm inspection fixes + `.idea/` committed. Built directly by
   Muse with Claude polishing; Junie quota out throughout.
 - **rev27** (7 Dec 2026): 4 new chiptunes (Drive, Groove, Hero, Night),
   all 25 themes mapped to a vibe group, clearer trumpet lead (gain

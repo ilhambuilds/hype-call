@@ -115,7 +115,7 @@
   .frame.rarity-top-streak{--rarity:#ffd700;--rarity-soft:rgba(255,215,0,.58);background:linear-gradient(135deg,#fffbd1,#ffd700 24%,#ff9d00 48%,#fff0a6 68%,#b8860b 86%,#fff3b0);box-shadow:0 0 34px rgba(255,215,0,.95),0 0 78px rgba(255,157,0,.58)}
   .frame.rarity-legendary{--rarity:#ffe45e;--rarity-soft:rgba(255,228,94,.68);position:relative;overflow:hidden;background:linear-gradient(115deg,#8a5a00,#fff3b0 18%,#ffc93c 34%,#ff2d95 50%,#19d3ff 66%,#ffe98a 82%,#8a5a00);background-size:240% 240%;box-shadow:0 0 38px rgba(255,215,0,.95),0 0 92px rgba(255,45,149,.46),0 0 120px rgba(25,211,255,.34);animation:rarityHolo 5.5s ease-in-out infinite}
   .frame.rarity-legendary::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.08)42%,rgba(255,255,255,.34)48%,rgba(25,211,255,.20)53%,rgba(255,45,149,.20)58%,transparent 68%);transform:translateX(-125%);animation:rarityShine 3.8s ease-in-out infinite}
-  @keyframes rarityHolo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes rarityHolo{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
   @keyframes rarityShine{0%,28%{transform:translateX(-125%)}72%,100%{transform:translateX(125%)}}
   .frame[class*="rarity-"] .card.front-card,.frame[class*="rarity-"] .card.back-card{border-color:var(--rarity)}
   .frame.rarity-top-streak .card.front-card,.frame.rarity-top-streak .card.back-card{box-shadow:inset 0 0 0 2px rgba(255,243,176,.75),inset 0 0 34px rgba(255,215,0,.24)}
@@ -229,7 +229,7 @@
 <script>
 (function(){
   function fnv1a(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
-  function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+  function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
   /* rev128 CARD RARITY PREVIEW (?demo=1): sample 6 tier buat juri/operator.
      Precedence ketat: payload QR #c= valid = kartu asli TANPA bar; #c= invalid = tetap INVALID
      (demo tidak menyelamatkan link rusak); bar hanya muncul untuk sample demo tanpa #c=. */
@@ -594,7 +594,7 @@ function spr(i,fr,st,t,bl){const key=i+'|'+fr+'|'+st+'|'+t+'|'+bl+'|'+COL[t]+'|'
       }catch(e){}
     }
     var styleEl = document.querySelector('style');
-    var ff = styleEl && styleEl.textContent.match(/@font-face\{[^}]+\}/);
+    var ff = styleEl && styleEl.textContent.match(/@font-face\{[^}]+}/);
     if (ff) css = ff[0] + '\n' + css;
     var clone = frame.cloneNode(true);
     clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');

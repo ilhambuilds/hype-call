@@ -5,7 +5,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>HYPE CALL</title>
-<meta name="version" content="9.4.3-rev140">
+<meta name="version" content="9.4.3-rev141">
 <!-- rev59: merge sorak rev57 (startCheer) ke file Claude d3qj; live tetap rev35, file ini preview only -->
 <!-- rev60: integrasi musik esports (9 lagu EASY/NORMAL baru + drum beatbox, HEROIC=[7,7], music/ORIGINAL tidak disentuh); live tetap rev35, preview only -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -47,6 +47,13 @@ body.hidep #pads{display:none}
 #menu{position:fixed;top:8px;right:8px;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:96vw}
 body.hidep #menu button{padding:7px 14px;font-size:16px}
 body.hidep #menu{top:auto;bottom:2px;right:auto;left:50%;transform:translateX(-50%)}
+#padstat{order:-1;flex:1 1 100%;min-width:0;align-self:center;display:none;background:rgba(8,14,44,.88);border:2px solid #7dd3fc;border-radius:10px;padding:7px 10px;color:#fff;font-size:9px;line-height:1.5;white-space:normal;text-align:center;max-width:min(94vw,640px);letter-spacing:1px;pointer-events:none;text-shadow:0 0 6px #000} /* rev141 indikator kontrol otomatis */
+#padstat .p1{color:#00E5FF}#padstat .p2{color:#FF2E9A}#padstat .off{opacity:.38}
+#padtoast{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10001;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:max-content;max-width:94vw} /* rev141 popup stik: atas tengah kecil, tidak menutupi pad/QR */
+.padtoast-item{background:rgba(8,14,44,.94);border:2px solid #7dd3fc;border-radius:12px;padding:9px 14px;color:#fff;font-size:clamp(10px,2.6vw,14px);letter-spacing:1px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s;max-width:94vw}
+.padtoast-item.on{opacity:1;transform:none}.padtoast-item .p1{color:#00E5FF}.padtoast-item .p2{color:#FF2E9A}
+html.reduce-motion .padtoast-item{transition:none}
+body.name #padstat{max-width:min(92vw,480px)} /* rev141 bar hint name tidak melebar menutupi teks */
 #menu button{display:none;padding:8px 14px;font-size:14px;font-weight:900;font-family:inherit;letter-spacing:2px;color:#FFE14D;background:rgba(8,14,40,.85);border:2px solid #FFE14D;border-radius:12px;text-shadow:0 0 10px #FFE14D;touch-action:none}
 body.name #menu button{font-size:12px;letter-spacing:1px;padding:7px 10px}
 body.name #menu{top:auto;bottom:calc(var(--ph,140px) + 8px);left:50%;right:auto;transform:translateX(-50%);width:max-content}
@@ -737,7 +744,7 @@ window.__hcBrain=()=>({calls:adapt.calls.map(v=>+v.toFixed(2)),timing:adapt.timi
 /* ---------- flow ---------- */
 function go(s){if(s=='call'&&AC&&MF&&!demo){MF.frequency.setTargetAtTime(750,AC.currentTime,.08);for(let i=0;i<10;i++)tone(AC.currentTime+.25+i*.5,1500,.04,'square',.05,900,0,MF)} /* rev130 musik adaptif CALL lowpass+tick */if(S=='end'&&s!='end'){cancelMatchAudio();foxStop()}if(qmodal&&s!=='attract')qmodalHide();if(s=='resolve'&&S=='beat'&&!drawR)stinger('round');if((S=='attract'&&s!='attract'||s=='attract'&&S!='attract'||s=='kcount')&&foxSpeaking)foxStop();if(s=='attract'&&!hill.champion)foxChampion();if(s=='attract'&&S!='attract'){stopCrowdFox();if(hillMatch){hill.queue.unshift(hillMatch.challenger);if(hillMatch.newChampion)hill.queue.unshift(hillMatch.first);saveHill()}hillPending=null;hillMatch=null;hillNext=false;clearParticles();burstUntil=0;cheerUntil=0;cheerSide=-1}if(s=='attract'&&S!='attract'){if(BOOTH){th=25;manualTheme=0}else th=startTheme;roundPrepped=false;nextTh=-1;warmNQ.length=0;quick=false;claimPending=false;claimName='';{const cp=$('#claim');if(cp)cp.style.display='none'}WT=3;if(quickPrevDf!==null){df=quickPrevDf;quickPrevDf=null}} /* rev124 */S=s;st=now();if(s=='attract')st-=2100/* rev114: attract langsung utuh, tanpa tirai/judul jatuh */;lastIn=st;if(['attract','how'].includes(s)||demo)menuStart();else menuStop();$('#mp').style.display=['wheel','call','reveal','ready','beat','resolve'].includes(s)?'block':'none';lastN=-1;document.body.className=(arrowDance?'arrow ':'')+(s=='beat'?'beat ':'')+(s=='call'?'call ':'')+(s=='attract'?'att ':'')+(s=='end'?'end ':'')+(s=='name'?'name ':'')+(demo?'demo ':'')+(['attract','how','hint','end','kcount'].includes(s)?'hidep ':'');setL();
  const m=$('#m1');m.style.display=['attract','how','calib','name'].includes(s)&&!(s=='name'&&hillPending)&&!(BOOTH&&s=='attract')?'block':'none';m.textContent=s=='attract'?'TAP TO PLAY':s=='how'?'BACK':'SKIP';$('#m2').style.display=$('#m3').style.display=s=='attract'?'block':'none';const qb=$('#quickduel'),nb=$('#namesbtn');if(qb)qb.style.display=BOOTH&&s=='attract'&&!BOARD?'block':'none';if(nb)nb.style.display=BOOTH&&s=='attract'&&!BOARD?'block':'none';const cd=$('#carddex');if(cd)cd.style.display=s=='attract'&&!BOARD?'block':'none';$('#rematch').style.display=s=='end'&&!BOARD&&!claimPending&&!rematchBlocked()?'block':'none'; /* rev140 */$('#rematch').textContent=quick?'NEXT DUEL (1-TAP)':'REMATCH';const cb=$('#continue');if(cb){cb.style.display=s=='end'&&!BOARD&&!claimPending?'block':'none';cb.style.opacity=.45;cb.textContent='CONTINUE...'} /* rev125 indikator gate 1,5dtk */$('#solo').style.display=s=='name'&&!hillPending&&!BOARD?'block':'none';renderQueue();if(!BOARD)np()}
-function setL(){const K=[['A','S','D','F'],['J','K','L','H']],CK=[['A','S','D'],['\u2190','\u2191','\u2192']]; /* rev136 P2 CALL label panah */for(let p=0;p<2;p++)for(let i=0;i<4;i++){const b=$('#b'+p+i);b.style.opacity=(cpu&&p==1&&['call','beat'].includes(S))?.45:1; /* rev125 */if(S=='call'&&i<3)b.innerHTML='<span>'+CALLS[i]+'</span><small>['+CK[p][i]+']</small>';else if(S=='name'){const e=nm[p],lab=e.d?'READY!':e.c?'PLAY':'OK';b.textContent=['< PREV',lab,'NEXT >',lab][i]+' ['+K[p][i]+']'}else if(arrowDance&&S=='beat')b.innerHTML=ARROWS[i]+'<small>'+(p?['\u2190','\u2191','\u2193','\u2192'][i]:['A','W','S','D'][i])+'</small>';else b.textContent=i<3?CALLS[i]+' ['+CK[p][i]+']':'BEAT ['+K[p][3]+']'}} /* rev122: OK selama initials, PLAY sesudah initials selesai, READY! sesudah PLAY */
+function setL(){const K=[['A','S','D','F'],['J','K','L','H']],CK=[['A','S','D'],['\u2190','\u2191','\u2192']]; /* rev136 P2 CALL label panah */for(let p=0;p<2;p++)for(let i=0;i<4;i++){const b=$('#b'+p+i);b.style.opacity=(cpu&&p==1&&['call','beat'].includes(S))?.45:1; /* rev125 */const hint=window.__hcHint?window.__hcHint(p):{call:CK[p],beat:K[p][3],name:K[p],arrow:p?['\u2190','\u2191','\u2193','\u2192']:['A','W','S','D']}; /* rev141 label ikut input terakhir: ikon stik / keyboard / touch tanpa kurung */if(S=='call'&&i<3)b.innerHTML='<span>'+CALLS[i]+'</span>'+(hint.call[i]?'<small>['+hint.call[i]+']</small>':'');else if(S=='name'){const e=nm[p],lab=e.d?'READY!':e.c?'PLAY':'OK';b.textContent=['< PREV',lab,'NEXT >',lab][i]+(hint.name[i]?' ['+hint.name[i]+']':'')}else if(arrowDance&&S=='beat')b.innerHTML=ARROWS[i]+(hint.arrow[i]?'<small>'+hint.arrow[i]+'</small>':'');else b.textContent=i<3?CALLS[i]+(hint.call[i]?' ['+hint.call[i]+']':''):'BEAT'+(hint.beat?' ['+hint.beat+']':'')}} /* rev122: OK selama initials, PLAY sesudah initials selesai, READY! sesudah PLAY */
 function startCal(){go('calib');calD=[];calT=AC.currentTime+.6;for(let k=0;k<16;k++)tone(calT+k*.5,k%4?1200:1800,.05,'square',.25)}
 function tap(){const t=AT()-calT*1000,ph=((t%500)+500)%500,d=ph>250?ph-500:ph;if(t>-200&&calD.length<4){calD.push(d);sfx(1);if(calD.length==4)endCal()}}
 function endCal(){if(calD.length){off=Math.max(-150,Math.min(150,calD.reduce((a,b)=>a+b)/calD.length));try{localStorage.setItem('hc_off',off)}catch(e){}}calDone=true;if(hill.enabled){if(!hillPrepare())go('attract')}else toName()}
@@ -1028,6 +1035,112 @@ addEventListener('keydown',e=>{if(!BOARD&&e.ctrlKey&&e.shiftKey&&e.code=='KeyO')
 addEventListener('pointerdown',e=>{if(BOARD||ops.style.display=='block'||e.target!==cv||e.clientX>70||e.clientY>70)return;const t=now();cornerClicks=cornerClicks.filter(x=>t-x<2500);cornerClicks.push(t);e.stopImmediatePropagation();e.preventDefault();if(cornerClicks.length>=5){cornerClicks=[];opsOpen()}},true);
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('pointerdown',()=>{if(PZ)return;interacted=1;aud();menuStart()},true);addEventListener('keydown',()=>{if(PZ)return;interacted=1;aud();menuStart()},true);
+
+/* ---------- rev141 GAMEPAD API: dua gamepad P1/P2, fallback keyboard/touch utuh ----------
+   Mapping (standard mapping): CALL X/dpad-left=RUSH, Y/dpad-up=HOLD, B/dpad-right=FAKE;
+   BEAT classic A; Arrow Dance dpad (utama) + face diamond (X kiri, Y atas, A bawah, B kanan)
+   + bahu L2 kiri, L1 atas, R1 bawah, R2 kanan + flick stick kiri;
+   menu A=confirm, B=back, Start=pause/settings, dpad atas/bawah navigasi settings.
+   Slot P1/P2 = urutan gamepad pertama terhubung, lepas saat disconnect. */
+const padStat=document.createElement('div');padStat.id='padstat';document.querySelector('#menu').appendChild(padStat); /* rev141 indikator ikut bar menu, tidak menutupi judul/logo */
+const padToast=document.createElement('div');padToast.id='padtoast';padToast.setAttribute('aria-live','polite');document.body.appendChild(padToast); /* rev141 popup PAD CONNECTED/DISCONNECTED */
+const gpSlots=[null,null],gpPrev=[{},{}],gpStick=[0,0],gpType=[null,null],gpId=['',''];let gpFocus=0,gpWasPZ=0,gpLast='';
+/* rev141 DETEKSI KONTROL OTOMATIS: stik dicolok langsung popup + hint ikon stik
+   (PS: kotak RUSH segitiga HOLD bulat FAKE silang BEAT; Xbox/generic: X Y B A),
+   dicabut popup + UI balik keyboard (PC) / touch (Android, pointer coarse).
+   Input terakhir yang dipakai dicatat per pemain + global untuk hint bar/how. */
+const hcBaseInput=()=>(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?'touch':'keyboard';
+let hcLastInput=[hcBaseInput(),hcBaseInput()],hcLastGlobal=hcLastInput[0];
+function gpFace(p){return gpType[p]=='ps'?['\u25A1','\u25B3','\u25CB','\u2715']:['X','Y','B','A']} /* urutan RUSH HOLD FAKE BEAT */
+function hcHint(p){if(hcLastInput[p]=='gamepad'&&gpSlots[p]!==null){const f=gpFace(p);return{call:[f[0],f[1],f[2]],beat:f[3],name:[f[0],f[3],f[2],f[3]],arrow:gpShoulder(p)}}
+ if(hcLastInput[p]=='touch')return{call:['','',''],beat:'',name:['','','',''],arrow:['','','','']};
+ const K=[['A','S','D','F'],['J','K','L','H']],CK=[['A','S','D'],['\u2190','\u2191','\u2192']];
+ return{call:CK[p],beat:K[p][3],name:K[p],arrow:p?['\u2190','\u2191','\u2193','\u2192']:['A','W','S','D']}}
+window.__hcHint=hcHint;
+function hcSetInput(p,mode){let changed=false;const setOne=q=>{if(hcLastInput[q]!==mode){hcLastInput[q]=mode;changed=true}};
+ if(p===null||p===undefined){setOne(0);setOne(1)}else setOne(p);
+ if(hcLastGlobal!==mode){hcLastGlobal=mode;changed=true}
+ if(changed){setL();gpRender()}}
+function hcToast(html){if(BOARD)return;const d=document.createElement('div');d.className='padtoast-item';d.innerHTML=html;padToast.appendChild(d);
+ requestAnimationFrame(()=>d.classList.add('on'));
+ setTimeout(()=>{d.classList.remove('on');setTimeout(()=>d.remove(),300)},2600)} /* hilang otomatis, pointer-events none */
+function gpTypeOf(g){const id=((g&&g.id)||'').toLowerCase();
+ if(/playstation|dualshock|dualsense|sony|054c|wireless controller/.test(id))return'ps';
+ if(/xbox|xinput|microsoft|045e/.test(id))return'xbox';return'generic'}
+function gpShoulder(p){return gpType[p]=='ps'?['L2','L1','R1','R2']:['LT','LB','RB','RT']} /* urutan Arrow Dance kiri atas bawah kanan */
+function gpArrowText(p){const sh=gpShoulder(p);return 'DANCE DPAD / '+sh[0]+'\u2190 '+sh[1]+'\u2191 '+sh[2]+'\u2193 '+sh[3]+'\u2192'}
+function gpHintText(p){const f=gpFace(p);return f[0]+' RUSH '+f[1]+' HOLD '+f[2]+' FAKE - '+f[3]+' BEAT'+(arrowDance?' - '+gpArrowText(p):'')}
+let gpRenderKey='';function gpRender(){const on=gpSlots.map(x=>x!==null),show=!BOARD&&['attract','name','hint'].includes(S) /* rev141 HOW punya tutorial gamepad sendiri, hint DOM tidak menutupi */,key=[on.join(),show,hcLastInput.join(),hcLastGlobal,gpType.join(),arrowDance,S].join('|');
+ if(key===gpRenderKey)return;gpRenderKey=key;padStat.style.display=show?'block':'none'; /* hint hanya layar menu; gameplay + end/QR bersih */
+ let html='';
+ if(hcLastGlobal=='gamepad'&&on.some(Boolean)){
+  if(on[0]&&on[1]&&gpType[0]===gpType[1])html='<span class="p1">PAD P1 OK</span> <span class="p2">P2 OK</span> '+gpHintText(0);
+  else html=[0,1].map(p=>'<span class="p'+(p+1)+(on[p]?'':' off')+'">PAD P'+(p+1)+' '+(on[p]?'OK':'--')+'</span>'+(on[p]?' '+gpHintText(p):'')).join(' \u00B7 ');
+ }else if(hcLastGlobal=='touch')html='TOUCH / CLICK: TAP RUSH HOLD FAKE - TAP BEAT ON THE LINE'+(on.some(Boolean)?' \u00B7 <span class="p1">PAD P1 '+(on[0]?'OK':'--')+'</span> <span class="p2">P2 '+(on[1]?'OK':'--')+'</span>':'');
+ else html=(arrowDance?'KEYBOARD P1 W A S D - P2 \u2190 \u2191 \u2193 \u2192':'KEYBOARD P1 A S D + F BEAT \u00B7 P2 \u2190 \u2191 \u2192 + H BEAT')+(on.some(Boolean)?' \u00B7 <span class="p1">PAD P1 '+(on[0]?'OK':'--')+'</span> <span class="p2">P2 '+(on[1]?'OK':'--')+'</span>':'');
+ padStat.innerHTML=html}
+function gpAssign(){const pads=navigator.getGamepads?[...navigator.getGamepads()].filter(g=>g&&g.connected):[];
+ for(let i=0;i<2;i++)if(gpSlots[i]!==null&&!pads.some(g=>g.index===gpSlots[i])){gpSlots[i]=null;gpPrev[i]={};gpStick[i]=0;gpType[i]=null;gpId[i]='';
+  hcToast('<span class="p'+(i+1)+'">PAD P'+(i+1)+' DISCONNECTED</span> - '+(hcBaseInput()=='touch'?'TOUCH':'KEYBOARD')+' READY');
+  if(hcLastInput[i]=='gamepad')hcLastInput[i]=hcBaseInput();
+  if(!gpSlots.some(x=>x!==null)&&hcLastGlobal=='gamepad')hcLastGlobal=hcBaseInput();
+  setL()}
+ for(const g of pads){if(gpSlots.includes(g.index))continue;const free=gpSlots.indexOf(null);if(free<0)break;
+  gpSlots[free]=g.index;gpPrev[free]={};gpStick[free]=0;gpType[free]=gpTypeOf(g);gpId[free]=g.id||'';
+  hcLastInput[free]='gamepad';hcLastGlobal='gamepad';
+  hcToast('<span class="p'+(free+1)+'">PAD P'+(free+1)+' CONNECTED</span> '+gpHintText(free));
+  setL();if(AC&&!demo)sfx(1)}
+ gpRender();return pads}
+addEventListener('gamepadconnected',()=>{gpAssign()});addEventListener('gamepaddisconnected',()=>{gpAssign()});
+/* input terakhir: keyboard PC / touch-klik Android (trusted saja, sintetis gamepad tidak ikut) */
+addEventListener('keydown',e=>{if(BOARD||!e.isTrusted||e.ctrlKey||e.metaKey||e.altKey||['ShiftLeft','ShiftRight'].includes(e.code))return;
+ const c=e.code;let p=null;
+ if(['KeyA','KeyS','KeyD','KeyF','KeyW'].includes(c))p=0;
+ else if(['KeyJ','KeyK','KeyL','KeyH','ArrowLeft','ArrowUp','ArrowDown','ArrowRight'].includes(c))p=1;
+ hcSetInput(p,'keyboard')},true);
+addEventListener('pointerdown',e=>{if(BOARD||!e.isTrusted||!['touch','mouse','pen'].includes(e.pointerType))return;
+ const b=e.target&&e.target.closest?e.target.closest('button'):null;
+ hcSetInput(b&&/^b[01][0-3]$/.test(b.id)?+b.id[1]:null,'touch')},true);
+function hcHowLines(){const on=gpSlots.map(x=>x!==null);
+ if(hcLastGlobal=='gamepad'&&on.some(Boolean))return['P1: '+(on[0]?'PAD '+gpFace(0).join(' '):'--'),'P2: '+(on[1]?'PAD '+gpFace(1).join(' '):'--'),'GAMEPAD AUTO-DETECTED - '+(on[0]?gpHintText(0):gpHintText(1))];
+ if(hcLastGlobal=='touch')return['P1: TAP LEFT PADS','P2: TAP RIGHT PADS','TOUCH: TAP RUSH HOLD FAKE - TAP BEAT'];
+ return[arrowDance?'P1: W A S D':'P1: A S D + F',arrowDance?'P2: ARROW KEYS':'P2: \u2190 \u2191 \u2192 + H','GAMEPAD: PLUG IN A PAD - AUTO DETECTED']}
+function gpWake(){lastIn=now();interacted=1;aud();if(!PZ)menuStart();
+ if(BOOTH){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  if(!wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wl=x).catch(()=>{})}}
+function gpPress(p,b){gpLast='P'+(p+1)+' b'+b+' '+S;hcSetInput(p,'gamepad');gpWake();
+ if(BOARD)return;
+ if(demo){stopDemo();go('attract');attractPhase='idle';attractAt=lastIn;return}
+ if(ops.style.display=='block'){if(b==1||b==9)opsClose();return}
+ if(carddexPanel.style.display=='block'){if(b==0||b==1||b==9)carddexHide();return}
+ if(claimPending)return; /* inisial klaim tetap keyboard/touch, gamepad tidak bypass */
+ if(PZ){const btns=[...pz.querySelectorAll('button')].filter(x=>!x.disabled);
+  if(b==1||b==9){pzX();return}
+  if(b==12||b==13){gpFocus=(gpFocus+(b==13?1:-1)+btns.length)%Math.max(1,btns.length);btns.forEach((x,i)=>x.style.outline=i===gpFocus?'3px solid #FFE14D':'');uiClick();return}
+  if(b==0&&btns[gpFocus]){btns[gpFocus].dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));gpFocus=0;return}
+  return}
+ if(b==9){if(['wheel','call','reveal','ready','beat','resolve'].includes(S))pzO(1);else if(S=='attract')pzO(2);return}
+ if(S=='attract'){if(b==0)input(p,3);else if(b==3){uiClick();go('how')}return}
+ if(S=='how'){if(b==0||b==1){uiClick();go('attract')}return}
+ if(S=='hint'){if(b==0){uiClick();skipHint()}return}
+ if(S=='name'){if(b==14||b==2)input(p,0);else if(b==15||b==1)input(p,2);else if(b==0||b==12)input(p,1);return}
+ if(S=='call'){const m={2:0,14:0,3:1,12:1,1:2,15:2};if(b in m)input(p,m[b]);return}
+ if(S=='beat'){if(arrowDance){const m={14:0,2:0,6:0,12:1,3:1,4:1,13:2,0:2,5:2,15:3,1:3,7:3};if(b in m)input(p,m[b])}
+  else if(b==0)input(p,3);return}
+ if(S=='end'){if(b==0)continueEnd();else if(b==2)rematch();return}
+ if(S=='calib'&&b==0)tap()}
+function gpStickDir(p,g){const x=g.axes[0]||0,y=g.axes[1]||0;let d=0;
+ if(Math.abs(x)>.65||Math.abs(y)>.65)d=Math.abs(x)>Math.abs(y)?(x<0?14:15):(y<0?12:13);
+ if(d&&d!==gpStick[p])gpPress(p,d);gpStick[p]=d}
+function gpPoll(){requestAnimationFrame(gpPoll);if(BOARD)return;const pads=gpAssign();
+ if(PZ&&!gpWasPZ)gpFocus=0;gpWasPZ=PZ;
+ for(let p=0;p<2;p++){if(gpSlots[p]===null)continue;const g=pads.find(x=>x.index===gpSlots[p]);if(!g)continue;
+  g.buttons.forEach((btn,b)=>{const down=!!(btn&&(btn.pressed||btn.value>.5));if(down&&!gpPrev[p][b])gpPress(p,b);gpPrev[p][b]=down});
+  gpStickDir(p,g)}}
+window.__hcGamepad=()=>({slots:[...gpSlots],types:[...gpType],ids:[...gpId],last:gpLast,state:S,booth:BOOTH,control:{last:[...hcLastInput],global:hcLastGlobal,base:hcBaseInput()}});
+window.__hcControl=()=>({last:[...hcLastInput],global:hcLastGlobal,base:hcBaseInput(),slots:[...gpSlots],types:[...gpType],toast:padToast.innerText,hint:padStat.innerText});
+gpRender();setL();requestAnimationFrame(gpPoll);
+
 /* ---------- drawing helpers ---------- */
 function T(s,x,y,z,c,a,gl,f,ct){const gg=ct||g;if(POT){const q=W/cv.width;x=Math.round(x/q)*q;y=Math.round(y/q)*q}gg.font='900 '+z*u+'px '+(f||FONT);gg.textAlign=a||'center';gg.textBaseline='middle';gg.fillStyle=c;if(gl&&!POT){gg.shadowColor=c;gg.shadowBlur=gl*u}gg.fillText(s,x,y);if(!POT)gg.shadowBlur=0}
 function wr(s,x,y,mw,lh,z,c,al){g.font='700 '+z*u+'px '+FONT;g.textAlign=al||'center';g.textBaseline='middle';g.fillStyle=c;let l='',ls=[];for(const q of s.split(' ')){const t=l?l+' '+q:q;if(g.measureText(t).width>mw&&l){ls.push(l);l=q}else l=t}ls.push(l);ls.forEach((t,i)=>g.fillText(t,x,y+i*lh*u));return y+ls.length*lh*u}
@@ -1936,13 +2049,16 @@ function dAttractFeature(n,pu){dHero(n,pu);const top=(attractPhase=='champ'?185:
  else{const c9c=(th==17||th==25)&&H/u>900;foxy(W/2,mid+(c9c?150:120)*u,Math.min(1.3*u,W/180)*(c9c?1.15:1),n,'cheer',false); /* rev140 FOXY tengah portrait tema Cloud9 turun+perbesar dikit, logo bebas */T('YOUR CHALLENGE AWAITS',W/2,top+38*u,fitName('YOUR CHALLENGE AWAITS',23,W*.9),Y,'center',8)}}
 function dDemoCalls(){const labels=pk.map(k=>k<0?'?':CALLS[k]),title=matchupPreset?'CLOUD9 VS CHALLENGER - DEMO':'CPU  VS  CPU  -  DEMO';g.fillStyle='#050a20';rr(W*.04,8*u,W*.92,105*u,10*u);g.fill();T(title,W/2,25*u,fitName(title,15,W*.85),'#fff');for(let p=0;p<2;p++)T(labels[p],W*(p?.75:.25),72*u,fitName(labels[p],42,W*.42),COL[p],'center',8)}
 function dHow(){const mw=Math.min(W-16,640*u),ph=Math.min(H-40*u,640*u);g.fillStyle='rgba(8,14,44,.88)';rr(W/2-mw/2,20*u,mw,ph,16*u);g.fill();g.strokeStyle='#5a6fd6';g.lineWidth=2;g.stroke();
- T('HOW TO PLAY',W/2,62*u,44,Y,'center',14);
- const rows=[['CALL: ROCK-PAPER-SCISSORS','RUSH > FAKE > HOLD > RUSH','WIN THE CALL = +HYPE AND GOLD NOTES'],['BEAT',arrowDance?'HIT EACH ARROW ON THE YELLOW LINE':'TAP WHEN NOTES HIT THE YELLOW LINE',arrowDance?'P1 WASD - P2 ARROW KEYS':'PERFECT TIMING = BIG POINTS'],['HYPE','FILL YOUR HYPE METER','FULL METER = HYPE BURST!'],['WIN',BOOTH?'QUICK DUEL FIRST TO 2 - NAMES FIRST TO 3':'FIRST TO '+WT+' ROUNDS WINS',(BOOTH?'TIED 1-1 IN QUICK DUEL? SUDDEN DEATH!':'TIED 2-2? SUDDEN DEATH!') /* rev125 */]],x=W/2-mw/2+16*u,pw=mw-32*u,step=Math.min(100*u,(ph-248*u)/4),ch=step-8*u;
- for(let i=0;i<4;i++){const y=100*u+i*step,cx=x+38*u,cy=y+ch/2;g.fillStyle='rgba(14,24,58,.95)';rr(x,y,pw,ch,10*u);g.fill();g.strokeStyle='#5a6fd6';g.lineWidth=2*u;g.stroke();
+ T('HOW TO PLAY',W/2,56*u,40,Y,'center',14);
+ const rows=[['CALL: ROCK-PAPER-SCISSORS','RUSH > FAKE > HOLD > RUSH','WIN THE CALL = +HYPE AND GOLD NOTES'],['BEAT',arrowDance?'HIT EACH ARROW ON THE YELLOW LINE':'TAP WHEN NOTES HIT THE YELLOW LINE',arrowDance?'P1 WASD - P2 ARROW KEYS':'PERFECT TIMING = BIG POINTS'],['HYPE','FILL YOUR HYPE METER','FULL METER = HYPE BURST!'],['WIN',BOOTH?'QUICK DUEL FIRST TO 2 - NAMES FIRST TO 3':'FIRST TO '+WT+' ROUNDS WINS',(BOOTH?'TIED 1-1 IN QUICK DUEL? SUDDEN DEATH!':'TIED 2-2? SUDDEN DEATH!') /* rev125 */]],x=W/2-mw/2+16*u,pw=mw-32*u,step=Math.min(76*u,(ph-330*u)/4),ch=step-7*u; /* rev141 tutorial gamepad: baris utama diringkas */
+ for(let i=0;i<4;i++){const y=88*u+i*step,cx=x+38*u,cy=y+ch/2;g.fillStyle='rgba(14,24,58,.95)';rr(x,y,pw,ch,10*u);g.fill();g.strokeStyle='#5a6fd6';g.lineWidth=2*u;g.stroke();
   if(i==0){g.strokeStyle=C1;g.lineWidth=3*u;rr(cx-17*u,cy-15*u,34*u,30*u,6*u);g.stroke();T('!',cx,cy,21,C1)}else if(i==1){g.fillStyle=Y;g.fillRect(cx-20*u,cy+11*u,40*u,4*u);g.strokeStyle='#fff';g.lineWidth=3*u;g.beginPath();g.moveTo(cx,cy-16*u);g.lineTo(cx,cy+4*u);g.moveTo(cx-7*u,cy-3*u);g.lineTo(cx,cy+4*u);g.lineTo(cx+7*u,cy-3*u);g.stroke()}else if(i==2){for(let b=0;b<3;b++){g.fillStyle=b==2?Y:C2;g.fillRect(cx-18*u+b*13*u,cy+14*u-(b+1)*10*u,9*u,(b+1)*10*u)}}else award(g,cx,cy,1.5*u,1);
-  const tx=x+72*u,aw=pw-88*u;g.font='900 '+23*u+'px '+FONT;const nw=g.measureText((i+1)+'. ').width,tz=23*Math.min(1,(aw-nw)*.94/g.measureText(rows[i][0]).width);T((i+1)+'.',tx,y+ch*.3,23,Y,'left');T(rows[i][0],tx+nw,y+ch*.3,tz,'#fff','left');
-  for(let l=0;l<2;l++){g.font='900 '+15.5*u+'px '+FONT;const z=15.5*Math.min(1,aw*.94/g.measureText(rows[i][l+1]).width);T(rows[i][l+1],tx,y+ch*(l?.84:.6),z,'#c7d2ff','left')}}
- const cy2=100*u+4*step+26*u;T(arrowDance?'P1: W A S D':'P1: A S D + F',W/2-mw/4,cy2,16,C1);T(arrowDance?'P2: ARROW KEYS':'P2: \u2190 \u2191 \u2192 + H',W/2+mw/4,cy2,16,C2);T('TOUCH: ON-SCREEN BUTTONS',W/2,cy2+26*u,15,'#fff');T('ANY KEY RETURNS',W/2,Math.min(20*u+ph-24*u,cy2+52*u),15,'#9fb2ff')}
+  const tx=x+72*u,aw=pw-88*u;g.font='900 '+20*u+'px '+FONT;const nw=g.measureText((i+1)+'. ').width,tz=20*Math.min(1,(aw-nw)*.94/g.measureText(rows[i][0]).width);T((i+1)+'.',tx,y+ch*.24,20,Y,'left');T(rows[i][0],tx+nw,y+ch*.24,tz,'#fff','left');
+  for(let l=0;l<2;l++){g.font='900 '+14*u+'px '+FONT;const z=14*Math.min(1,aw*.94/g.measureText(rows[i][l+1]).width);T(rows[i][l+1],tx,y+ch*(l?.8:.54),z,'#c7d2ff','left')}}
+ const gy=88*u+4*step+8*u,gl=['PLUG USB OR PAIR BLUETOOTH - PC + ANDROID','POPUP "PAD CONNECTED" = READY (2 PADS = P1 + P2)','PS \u25A1 RUSH \u25B3 HOLD \u25CB FAKE \u2715 BEAT','XBOX X RUSH Y HOLD B FAKE A BEAT','MENU \u2715/A SELECT \u00B7 \u25CB/B BACK \u00B7 DPAD NAVIGATE','DANCE: DPAD + L2\u2190 L1\u2191 R1\u2193 R2\u2192 + STICK'];
+ g.fillStyle='rgba(14,24,58,.95)';rr(x,gy,pw,158*u,10*u);g.fill();g.strokeStyle=Y;g.lineWidth=2*u;g.stroke();T('GAMEPAD TUTORIAL',W/2,gy+19*u,17,Y);
+ for(let i=0;i<gl.length;i++)T(gl[i],W/2,gy+(43+i*20)*u,fitName(gl[i],14.5,pw-72*u),i<2?'#c7d2ff':'#fff');
+ T(hcLastGlobal=='touch'?'TAP TO RETURN':'ANY KEY RETURNS',W/2,Math.min(20*u+ph-18*u,gy+178*u),14,'#9fb2ff')} /* rev141 tutorial gamepad ringkas di HOW TO PLAY */
 function dHint(el){const mw=Math.min(W-16,640*u) /* rev112 m-4: panel how/hint menutup pill bendera di tepi kanan 360px */;g.fillStyle='rgba(8,14,44,.92)';rr(W/2-mw/2,20*u,mw,Math.min(H-40*u,520*u),16*u);g.fill();g.strokeStyle='#5a6fd6';g.lineWidth=2;g.stroke();
  T('HOW TO PLAY',W/2,64*u,40,Y,'center',14);
  T('RUSH BEATS FAKE  ·  FAKE BEATS HOLD  ·  HOLD BEATS RUSH',W/2,100*u,fitName('RUSH BEATS FAKE  ·  FAKE BEATS HOLD  ·  HOLD BEATS RUSH',13,W*.86),'#9fb2ff');

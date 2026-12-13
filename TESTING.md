@@ -1,7 +1,8 @@
-# Testing — HYPE CALL (game rev127 + coach card rev125)
+# Testing — HYPE CALL (game rev141 + coach card rev140)
 
-> Current live build: game **v9.4.3 rev127** + coach card **rev125**
-> (12 December 2026). Sections below dated 3–7 December 2026 are the
+> Current live build: game **v9.4.3 rev141** + coach card **rev140**
+> (13 December 2026). Booth soak + gamepad verification are at the
+> end of this file. Sections below dated 3–7 December 2026 are the
 > historical record of the v9.3.0 / rev14–rev29 era and are kept as-is;
 > later revisions were verified with the same probe approach before each
 > push (0 JS errors, full matches to debrief, md5-matched live files).
@@ -353,3 +354,83 @@ needs same-origin HTTP access.
   (`docs/screenshots/01-menu.png`, `02-call-beat.png`, `03-result.png`).
 - README GIF recorded from a real round 1 via CDP screencast
   (`docs/gifs/gameplay-round1.gif`, 19.3 s, 7.7 MB, 8 fps).
+
+## Booth soak + gamepad verification — 13 December 2026 (rev140 soak, rev141 gamepad)
+
+Current live build: game **v9.4.3 rev141** + coach card **rev140**
+(13 December 2026). Every number below is measured, not estimated.
+Headless numbers are labelled headless; they do not replace a
+real-device playtest.
+
+### Booth soak — 30 back-to-back sessions (rev140)
+
+Method: headless Chromium (Playwright), viewport 1280x720, booth mode
+(`?booth=1`), one page, 30 sessions back to back with no reload:
+20 Quick Duel starts + 10 King of the Hill matches (champion SKY,
+queue ACE/FOX). Each session had to reach live gameplay
+(wheel/hint/call/beat), then reset cleanly to attract, exactly the
+cycle a booth queue produces. FPS sampled by requestAnimationFrame
+for 1 second every 5th session.
+
+Results:
+
+- **30/30 sessions reached gameplay, 30/30 reset cleanly to attract.**
+- **0 JS errors** across all 30 sessions.
+- FPS samples (headless software rendering): 45, 47, 59, 52, 50, 61
+  (min 45, max 61, average 52.3). Headless rendering understates a
+  real GPU device; treat as a floor, not a device claim.
+- JS heap: 13.0 MB at start, 14.9 MB after 30 sessions (stable,
+  no leak trend across the soak).
+
+### Booth safety verification (rev140, ALL PASS)
+
+- STILL THERE warning appears inside the idle window and never covers
+  the QR; idle end screen resets to attract. Abandoned initials claim
+  counts as SKIP. Idle name screen returns to attract with champion
+  and queue intact.
+- REMATCH is hidden and blocked (including the R key) while the KOTH
+  queue is non-empty; Quick Duel NEXT DUEL is capped at 2 in a row.
+- Operator FORCE END returns any stuck screen to attract without
+  deleting leaderboard, champion, or queue.
+- Standard mode end screen has no idle timer (verified separately).
+- Brightness pulse: booth attract canvas luminance, 80 samples over
+  4 seconds, range 3.42 (sd 0.78) before, 1.90 (sd 0.36) after — the
+  bright/dim oscillation is roughly halved. QR contrast unchanged.
+- Offline: service worker network-first index/card; headless offline
+  reload returned HTTP 200 with Quick Duel present, 0 JS errors.
+  QR decoded from screen captures (desktop and phone) in rev137;
+  QR unchanged since.
+
+### Gamepad verification (rev141, mocked pads, ALL PASS, 0 JS errors)
+
+Method: headless Chromium with mocked `navigator.getGamepads`
+(PlayStation pad as P1, Xbox pad as P2). No physical pad was tested —
+the builder does not own one; that limit is stated, not hidden.
+
+- Connect/disconnect mid-game: PAD P1/P2 CONNECTED popup appears and
+  fades by itself, never covering gameplay pads or the end-screen QR;
+  disconnect shows the keyboard/touch fallback popup and hints revert.
+- PS icons (square RUSH / triangle HOLD / circle FAKE / cross BEAT)
+  vs Xbox icons (X/Y/B/A) follow the pad id; CALL/BEAT/name/Arrow
+  Dance labels, menu hint bar and HOW TO PLAY rows switch to match.
+- Menu: cross/A select, circle/B back, d-pad navigate, Start
+  pause/settings. CALL on face buttons and d-pad; Classic BEAT on
+  cross/A; Arrow Dance on d-pad (primary), face diamond, shoulders
+  L2 left / L1 up / R1 down / R2 right (Xbox LT/LB/RB/RT), and
+  left-stick flick.
+- Mixed input works: P1 on a PS pad while P2 stays on keyboard arrows;
+  PC keyboard hints and Android touch hints follow the last input
+  each player used. Keyboard/touch fallback verified unchanged.
+- GAMEPAD TUTORIAL box in HOW TO PLAY renders without overflow at
+  desktop 1280x720, phone portrait 390x844 and landscape 844x390.
+
+### Honest limits
+
+- I playtested it solo myself, on my phone and at the PC. No
+  stranger-playtest is claimed.
+- Real-device FPS, QR scan from a PC screen, A4 card printing and a
+  physical gamepad are checked by hand before final submission;
+  headless numbers above are not a substitute.
+- Clearing site data deletes the local leaderboard/KOTH state;
+  operator instructions say preload online once, then run offline,
+  and never clear site data during an event.

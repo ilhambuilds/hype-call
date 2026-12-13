@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev140 keeps that look and adds the rev130-140 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev141 keeps that look and adds the rev130-141 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,7 +41,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev140** (game) + coach card **rev140** — one
+Current version: **v9.4.3 rev141** (game) + coach card **rev140** — one
 self-contained HTML file, about **3.9 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev140; index.html + card.html are
+  `card.html` is cached too (cache rev141; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -238,6 +238,22 @@ itself while nobody is playing.
   complete where the megaphone used to cover it, and FOXY no longer
   covers the DUEL subtitle or the Cloud9 logo. Card preview sample
   initials are SKY/ACE/FOX/CLD/HYP/NIN per tier (demo/operator only).
+- **Gamepad support with auto-detect (rev141):** two standard-mapping
+  gamepads, one per coach (USB or Bluetooth, PC and Android). Plug a
+  pad in and a small PAD P1/P2 CONNECTED popup confirms it (it fades by
+  itself and never covers gameplay or the end-screen QR); unplug it and
+  the UI falls back to keyboard/touch hints. PlayStation pads show
+  square = RUSH, triangle = HOLD, circle = FAKE, cross = BEAT; Xbox /
+  generic pads show X / Y / B / A. CALL also works on the d-pad
+  (left/up/right); Arrow Dance is d-pad first, with face buttons,
+  L2/L1/R1/R2 shoulders (left/up/down/right) and a left-stick flick as
+  alternatives. Cross/A selects in menus, circle/B goes back, d-pad
+  navigates, Start pauses/opens settings. The HOW TO PLAY screen has a
+  GAMEPAD TUTORIAL box. Hints follow the last input each player used,
+  so P1 on a pad and P2 on keyboard mix fine. Keyboard and touch are
+  unchanged. Verified headless with mocked PS + Xbox pads (connect /
+  disconnect mid-game, menu, CALL, BEAT, Arrow Dance shoulders);
+  physical-pad playtest is still pending — the builder has no pad.
 - **Arrow Dance beat style (rev135, optional):** Settings
   `BEAT STYLE: CLASSIC TAP / ARROW DANCE` (saved, or `?arrow=1`).
   Classic Tap stays the default. In Arrow Dance the BEAT notes become
@@ -258,6 +274,12 @@ itself while nobody is playing.
 | Player 2 (magenta) | ← / ↑ / → | H |
 
 - Touch: on-screen buttons (calls on top, big beat button below).
+- Gamepad (rev141, one pad per coach, auto-detected): CALL square/X =
+  RUSH, triangle/Y = HOLD, circle/B = FAKE (d-pad left/up/right too);
+  BEAT cross/A; Arrow Dance d-pad, face buttons, L2/L1/R1/R2 or
+  left-stick flick; menus cross/A select, circle/B back, d-pad
+  navigate, Start pause/settings. Plug in over USB or pair Bluetooth
+  (PC + Android); the PAD CONNECTED popup confirms the pad.
 - Arrow Dance style (rev135): P1 beat = W / A / S / D, P2 beat =
   arrow keys; on touch, four arrow pads per coach.
 - `Space` / `Enter`: start, skip, continue.
@@ -289,7 +311,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev140`.
+  `rev141`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -305,8 +327,16 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev140 + card rev140 (13 December 2026):
+ships. Latest numbers, rev110–rev141 + card rev140 (13 December 2026):
 
+- **rev141 (game):** two-gamepad support with auto-detect (PS/Xbox
+  icon sets, PAD CONNECTED popup, keyboard/touch fallback hints),
+  shoulder-button Arrow Dance (L2/L1/R1/R2), GAMEPAD TUTORIAL in
+  HOW TO PLAY. Verified headless with mocked PS + Xbox pads,
+  **0 JS errors**; physical pad not yet tested (builder has none).
+  Service-worker cache rev141. Booth soak: 30/30 back-to-back
+  sessions reached gameplay and reset cleanly to attract, 0 JS
+  errors (see TESTING.md / VERIFICATION.md).
 - **rev140 (game + card):** booth idle timeout (end/claim/name),
   standard end untimed, REMATCH blocked with a non-empty KOTH queue,
   NEXT DUEL cap, operator FORCE END with data intact, flattened
@@ -771,7 +801,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev130–rev140 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
+- **rev130–rev141 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive
   chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
   fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
@@ -789,8 +819,11 @@ code; the single recorded track is the CC0 menu song credited in
   END), evens out the screen brightness pulse, completes FOXY's body
   where the megaphone used to cover it and moves FOXY so it no longer
   covers the DUEL subtitle or the Cloud9 logo, and gives the card
-  preview per-tier sample initials (SKY/ACE/FOX/CLD/HYP/NIN).
-  Service-worker cache rev140.
+  preview per-tier sample initials (SKY/ACE/FOX/CLD/HYP/NIN);
+  rev141 adds two-gamepad support with auto-detect (PS/Xbox icons,
+  PAD CONNECTED popup, keyboard/touch fallback), shoulder-button
+  Arrow Dance and a GAMEPAD TUTORIAL in HOW TO PLAY.
+  Service-worker cache rev141.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

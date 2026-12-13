@@ -44,3 +44,26 @@ the 1,200 CPU-vs-CPU balance simulations.
 - Frame time median 16.7 ms, p95 33.4 ms over 1,531 frames during
   the audit. Headless numbers are not real-phone numbers; they only
   show the input path stays responsive while both lanes are hammered.
+
+## Booth soak + gamepad verification (rev140 soak, rev141 gamepad)
+
+13 December 2026. Current live build: game **v9.4.3 rev141** +
+coach card **rev140**. Full detail in `TESTING.md`.
+
+- **Booth soak (rev140):** headless Chromium 1280x720, booth mode,
+  30 back-to-back sessions with no reload (20 Quick Duel + 10 KOTH):
+  **30/30 reached gameplay, 30/30 reset cleanly to attract,
+  0 JS errors.** FPS samples 45–61 (average 52.3, headless software
+  rendering floor, not a device claim); JS heap 13.0 → 14.9 MB,
+  stable across the soak.
+- **Booth safety (rev140):** idle timeout with STILL THERE warning
+  that never covers the QR, REMATCH blocked while the KOTH queue is
+  non-empty, operator FORCE END with data intact, standard-mode end
+  untimed — all verified headless, 0 JS errors.
+- **Gamepad (rev141):** two standard-mapping pads with auto-detect
+  (PS square/triangle/circle/cross vs Xbox X/Y/B/A icons, PAD
+  CONNECTED popup, keyboard/touch fallback), shoulder-button Arrow
+  Dance (L2/L1/R1/R2), GAMEPAD TUTORIAL in HOW TO PLAY. Verified
+  headless with mocked PS + Xbox pads (connect/disconnect mid-game,
+  menu, CALL, BEAT, Arrow Dance), 0 JS errors. A physical pad has
+  not been tested yet — the builder does not own one.

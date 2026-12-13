@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev137 keeps that look and adds the rev130-137 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev139 keeps that look and adds the rev130-139 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,8 +41,8 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev137** (game) + coach card **rev129** — one
-self-contained HTML file, about **3.4 MB**, plus `sw.js`,
+Current version: **v9.4.3 rev139** (game) + coach card **rev129** — one
+self-contained HTML file, about **3.9 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
 
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev137; index.html + card.html are
+  `card.html` is cached too (cache rev139; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -211,6 +211,17 @@ itself while nobody is playing.
   it was found covering the end-screen QR and blocking phone scans.
   The QR now uses a standard 4-module quiet zone, solid black modules
   on white, integer cells, and a larger size on PC and phone.
+- **Theme objects, FOXY front rig, still scenery (rev138–rev139):**
+  theme animals are replaced by theme objects (lanterns, gears, igloos,
+  anchors and more); heavy scenery that should not move — igloos,
+  pyramids, anchors, trees, speakers, gears, planets — now stands
+  perfectly still, and floor reflections no longer wobble outside the
+  SUNSET sea theme, while light things (stars, lanterns, bubbles,
+  falling leaves) keep their gentle motion. FOXY uses the front-facing
+  trailer art with a layered rig (head lag, breathing squash, lip-sync
+  mouth), holds the megaphone only on the attract screen, and stands
+  straight on the end/leaderboard screen. The initials-screen crowd
+  swaps front and back rows in groups.
 - **Arrow Dance beat style (rev135, optional):** Settings
   `BEAT STYLE: CLASSIC TAP / ARROW DANCE` (saved, or `?arrow=1`).
   Classic Tap stays the default. In Arrow Dance the BEAT notes become
@@ -262,7 +273,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev137`.
+  `rev139`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -278,8 +289,15 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev137 + card rev129 (13 December 2026):
+ships. Latest numbers, rev110–rev139 + card rev129 (13 December 2026):
 
+- **rev138–rev139 (game):** initials crowd front/back row swap;
+  theme animals replaced by theme objects; FOXY front-facing trailer
+  rig with megaphone only on attract and a straight end-screen pose;
+  heavy theme scenery stands still and floor reflections stop
+  wobbling outside SUNSET. Verified headless attract, gameplay CALL,
+  end/leaderboard, five themes and phone, **0 JS errors**.
+  Service-worker cache rev139.
 - **rev137 (game):** CRT scanline overlay removed; end-screen QR
   rebuilt with 4-module quiet zone, black-on-white integer modules and
   larger size. Verified headless desktop 1366 + phone 430x860,
@@ -731,7 +749,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev130–rev137 + card rev129** (12–13 Dec 2026): rev130 Sonic-style
+- **rev130–rev139 + card rev129** (12–13 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive
   chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
   fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
@@ -739,8 +757,12 @@ code; the single recorded track is the CC0 menu song credited in
   optional Arrow Dance beat style (Classic Tap stays default); rev136
   PC CALL arrows for P2 (left/up/right, J / K / L retired in call);
   rev137 removes the CRT scanline overlay and rebuilds the QR
-  (4-module quiet zone, black-on-white, larger) so phones can scan it.
-  Service-worker cache rev137.
+  (4-module quiet zone, black-on-white, larger) so phones can scan it;
+  rev138 swaps initials crowd rows and replaces theme animals with
+  theme objects; rev139 gives FOXY the front-facing trailer rig
+  (megaphone only on attract, straight end-screen pose) and keeps
+  heavy theme scenery perfectly still.
+  Service-worker cache rev139.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

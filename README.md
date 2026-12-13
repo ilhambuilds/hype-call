@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev139 keeps that look and adds the rev130-139 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev140 keeps that look and adds the rev130-140 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,7 +41,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev139** (game) + coach card **rev129** — one
+Current version: **v9.4.3 rev140** (game) + coach card **rev140** — one
 self-contained HTML file, about **3.9 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev139; index.html + card.html are
+  `card.html` is cached too (cache rev140; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -183,12 +183,17 @@ itself while nobody is playing.
   claims their 3-letter initials before the QR appears, so the card,
   leaderboard and per-person streak carry the real winner, never the
   placeholder; **ENTER NAMES / KOTH
-  QUEUE** keeps the normal first-to-3 match. Idle how-to/calibration
-  screens return to attract with a "STILL THERE? RESET IN n" warning;
-  the name-entry and end/leaderboard/QR screens are never timed.
-  Fullscreen and wake lock, starting on the CLOUD9 ARENA theme. The end screen is never
-  timed and random taps/keys do nothing there — only the CONTINUE or
-  REMATCH buttons leave it. **Board mode** (`?board=1`): live Top 10 on a second monitor.
+  QUEUE** keeps the normal first-to-3 match. In booth mode only, idle
+  how-to/calibration, name-entry, initials-claim and end/leaderboard/QR
+  screens return to attract (or to the next KOTH challenger) after the
+  operator JOIN / IDLE TIMEOUT (default 15s) with a "STILL THERE?"
+  warning in the last 8 seconds that never covers the QR; standard mode
+  keeps the end screen untimed. REMATCH is hidden while the KOTH queue
+  is not empty so a pair cannot bypass the queue, Quick Duel NEXT DUEL
+  is capped at 2 in a row, and the operator panel has a FORCE END
+  button that returns a stuck screen to attract without clearing the
+  leaderboard, champion or queue. Fullscreen and wake lock, starting
+  on the CLOUD9 ARENA theme. **Board mode** (`?board=1`): live Top 10 on a second monitor.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
   panel, with the event name in the filename, in metadata rows and in a
   leading `event` column on both tables.
@@ -222,6 +227,17 @@ itself while nobody is playing.
   mouth), holds the megaphone only on the attract screen, and stands
   straight on the end/leaderboard screen. The initials-screen crowd
   swaps front and back rows in groups.
+- **Booth queue safety, even brightness (rev140):** booth-only idle
+  timeout on end / initials-claim / name screens (operator JOIN / IDLE
+  TIMEOUT, default 15s, STILL THERE warning, QR never covered;
+  standard mode end stays untimed); REMATCH hidden and blocked while
+  the KOTH queue is not empty and Quick Duel NEXT DUEL capped at 2;
+  operator FORCE END returns a stuck screen to attract without
+  clearing leaderboard/champion/queue. The beat brightness pulse is
+  flattened so the screen no longer throbs bright/dim. FOXY's body is
+  complete where the megaphone used to cover it, and FOXY no longer
+  covers the DUEL subtitle or the Cloud9 logo. Card preview sample
+  initials are SKY/ACE/FOX/CLD/HYP/NIN per tier (demo/operator only).
 - **Arrow Dance beat style (rev135, optional):** Settings
   `BEAT STYLE: CLASSIC TAP / ARROW DANCE` (saved, or `?arrow=1`).
   Classic Tap stays the default. In Arrow Dance the BEAT notes become
@@ -273,7 +289,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev139`.
+  `rev140`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -289,8 +305,14 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev139 + card rev129 (13 December 2026):
+ships. Latest numbers, rev110–rev140 + card rev140 (13 December 2026):
 
+- **rev140 (game + card):** booth idle timeout (end/claim/name),
+  standard end untimed, REMATCH blocked with a non-empty KOTH queue,
+  NEXT DUEL cap, operator FORCE END with data intact, flattened
+  brightness pulse, FOXY body/position fixes, card preview initials
+  SKY/ACE/FOX/CLD/HYP/NIN. Verified headless, **0 JS errors**.
+  Service-worker cache rev140.
 - **rev138–rev139 (game):** initials crowd front/back row swap;
   theme animals replaced by theme objects; FOXY front-facing trailer
   rig with megaphone only on attract and a straight end-screen pose;
@@ -749,7 +771,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev130–rev139 + card rev129** (12–13 Dec 2026): rev130 Sonic-style
+- **rev130–rev140 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive
   chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
   fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
@@ -761,8 +783,14 @@ code; the single recorded track is the CC0 menu song credited in
   rev138 swaps initials crowd rows and replaces theme animals with
   theme objects; rev139 gives FOXY the front-facing trailer rig
   (megaphone only on attract, straight end-screen pose) and keeps
-  heavy theme scenery perfectly still.
-  Service-worker cache rev139.
+  heavy theme scenery perfectly still; rev140 makes the booth queue
+  safe to leave running (booth idle timeout with STILL THERE warning,
+  REMATCH hidden while the KOTH queue is not empty, operator FORCE
+  END), evens out the screen brightness pulse, completes FOXY's body
+  where the megaphone used to cover it and moves FOXY so it no longer
+  covers the DUEL subtitle or the Cloud9 logo, and gives the card
+  preview per-tier sample initials (SKY/ACE/FOX/CLD/HYP/NIN).
+  Service-worker cache rev140.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

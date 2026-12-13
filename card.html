@@ -230,16 +230,16 @@
 (function(){
   function fnv1a(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
   function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)}
-  /* rev128 CARD RARITY PREVIEW (?demo=1): sample 6 tier buat juri/operator.
+  /* rev140 CARD RARITY PREVIEW (inisial sample beda per tier: SKY/ACE/FOX/CLD/HYP/NIN, hanya demo/operator, bukan leaderboard asli) — rev128 (?demo=1): sample 6 tier buat juri/operator.
      Precedence ketat: payload QR #c= valid = kartu asli TANPA bar; #c= invalid = tetap INVALID
      (demo tidak menyelamatkan link rusak); bar hanya muncul untuk sample demo tanpa #c=. */
   var DEMO_TIERS = {
-    rookie:   {label:'ROOKIE',   req:'Win on EASY',                    raw:'n=ILH&w=1&h=3200&a=72&b=8&s=0&ws=1&m=0&c=0&lg=0'},
-    tactical: {label:'TACTICAL', req:'Win on NORMAL',                  raw:'n=ILH&w=3&h=5100&a=84&b=14&s=0&ws=2&m=1&c=0&lg=0'},
-    clutch:   {label:'CLUTCH',   req:'Win on HARD',                    raw:'n=ILH&w=5&h=7200&a=90&b=20&s=0&ws=3&m=2&c=0&lg=0'},
-    champion: {label:'CHAMPION', req:'Win KOTH, streak 1+',            raw:'n=ILH&w=6&h=8000&a=90&b=18&s=1&ws=1&m=1&c=1&lg=0'},
-    streak:   {label:'STREAK',   req:'KOTH champion streak 5+',        raw:'n=ILH&w=10&h=8800&a=93&b=24&s=5&ws=5&m=1&c=1&lg=0'},
-    legend:   {label:'LEGEND',   req:'HARD champion, beat 7 challengers',   raw:'n=ILH&w=12&h=9500&a=97&b=30&s=7&ws=7&m=2&c=1&lg=1'}
+    rookie:   {label:'ROOKIE',   req:'Win on EASY',                    raw:'n=SKY&w=1&h=3200&a=72&b=8&s=0&ws=1&m=0&c=0&lg=0'},
+    tactical: {label:'TACTICAL', req:'Win on NORMAL',                  raw:'n=ACE&w=3&h=5100&a=84&b=14&s=0&ws=2&m=1&c=0&lg=0'},
+    clutch:   {label:'CLUTCH',   req:'Win on HARD',                    raw:'n=FOX&w=5&h=7200&a=90&b=20&s=0&ws=3&m=2&c=0&lg=0'},
+    champion: {label:'CHAMPION', req:'Win KOTH, streak 1+',            raw:'n=CLD&w=6&h=8000&a=90&b=18&s=1&ws=1&m=1&c=1&lg=0'},
+    streak:   {label:'STREAK',   req:'KOTH champion streak 5+',        raw:'n=HYP&w=10&h=8800&a=93&b=24&s=5&ws=5&m=1&c=1&lg=0'},
+    legend:   {label:'LEGEND',   req:'HARD champion, beat 7 challengers',   raw:'n=NIN&w=12&h=9500&a=97&b=30&s=7&ws=7&m=2&c=1&lg=1'}
   };
   var demoTier = null;
   function parseCard(){
@@ -272,7 +272,7 @@
     var bar = document.createElement('nav');
     bar.className = 'demo-bar no-print';
     bar.setAttribute('aria-label', 'Card rarity preview');
-    bar.innerHTML = '<h2>PREVIEW CARDS (6 TIERS)</h2><p>Judge preview with sample initials ILH. Real cards stay earned in matches: Legend needs HARD champion, beat 7 challengers.</p><div class="demo-grid">'
+    bar.innerHTML = '<h2>PREVIEW CARDS (6 TIERS)</h2><p>Judge preview with sample initials per tier (SKY, ACE, FOX, CLD, HYP, NIN). Real cards stay earned in matches: Legend needs HARD champion, beat 7 challengers.</p><div class="demo-grid">'
       + Object.keys(DEMO_TIERS).map(function(k){
           var t = DEMO_TIERS[k];
           return '<a href="?demo=1&tier=' + k + '"' + (k === demoTier ? ' class="active" aria-current="true"' : '') + '>' + t.label + '<small>' + t.req + '</small></a>';

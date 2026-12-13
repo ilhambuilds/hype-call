@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev141 keeps that look and adds the rev130-141 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev142 keeps that look and adds the rev130-142 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,7 +41,7 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev141** (game) + coach card **rev140** — one
+Current version: **v9.4.3 rev142** (game) + coach card **rev140** — one
 self-contained HTML file, about **3.9 MB**, plus `sw.js`,
 `manifest.webmanifest` and `card.html` (~362 KB).
 Once loaded it needs no internet to play.
@@ -173,7 +173,7 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev141; index.html + card.html are
+  `card.html` is cached too (cache rev142; index.html + card.html are
   network-first, the manifest cache-first), so a previously opened card
   loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -305,13 +305,21 @@ itself while nobody is playing.
   (a same-day results board, not a Daily mode), settings and
   streaks live in `localStorage` on the booth device — no server, no
   account. Clearing site data wipes the booth leaderboard.
+- **Arrow Dance pads on phones + FOXY crown (rev142):** on portrait
+  phones the four Arrow Dance pads per coach now form a compact d-pad
+  cross (up on top, down below, left/right at the sides) instead of
+  four tall narrow strips, and the pads are already visible during the
+  CALL phase as a dimmed GET READY preview in the exact BEAT position,
+  so fingers can get set before the beat starts (Classic Tap shows its
+  BEAT button dimmed during CALL the same way). On the winner end
+  screen FOXY holds a small golden pixel crown in her free hand.
 - **Service worker:** `index.html` is network-first (a new deploy lands on
   the next navigation while online, cached copy served offline);
   `card.html` is network-first too, cached under its stripped URL with
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version
-  `rev141`.
+  `rev142`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -327,8 +335,14 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev141 + card rev140 (13 December 2026):
+ships. Latest numbers, rev110–rev142 + card rev140 (13 December 2026):
 
+- **rev142 (game):** Arrow Dance portrait-phone pads become a compact
+  d-pad cross, pads visible during CALL as a dimmed GET READY preview
+  (input inactive until BEAT), FOXY holds a small golden crown on the
+  winner end screen. Verified headless (phone + desktop, CALL preview,
+  d-pad cross, multi-touch, crown), **0 JS errors**.
+  Service-worker cache rev142.
 - **rev141 (game):** two-gamepad support with auto-detect (PS/Xbox
   icon sets, PAD CONNECTED popup, keyboard/touch fallback hints),
   shoulder-button Arrow Dance (L2/L1/R1/R2), GAMEPAD TUTORIAL in
@@ -801,7 +815,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev130–rev141 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
+- **rev130–rev142 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive
   chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
   fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
@@ -822,8 +836,11 @@ code; the single recorded track is the CC0 menu song credited in
   preview per-tier sample initials (SKY/ACE/FOX/CLD/HYP/NIN);
   rev141 adds two-gamepad support with auto-detect (PS/Xbox icons,
   PAD CONNECTED popup, keyboard/touch fallback), shoulder-button
-  Arrow Dance and a GAMEPAD TUTORIAL in HOW TO PLAY.
-  Service-worker cache rev141.
+  Arrow Dance and a GAMEPAD TUTORIAL in HOW TO PLAY; rev142 makes the
+  Arrow Dance phone pads a compact d-pad cross, shows the pads during
+  CALL as a GET READY preview so fingers can prepare, and gives FOXY a
+  small golden crown to hold on the winner end screen.
+  Service-worker cache rev142.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

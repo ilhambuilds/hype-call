@@ -1,9 +1,62 @@
-# Verification — simultaneous multi-touch (rev124)
+# Verification — HYPE CALL rev143 current live + historical audits
 
-Solo two-thumb + automated stress audit. No stranger/booth playtest is
-claimed: this is the solo builder's own two-thumb design validated by
-automated simultaneous-touch injection in headless Chromium, on top of
-the 1,200 CPU-vs-CPU balance simulations.
+Current live build: game **v9.4.3 rev143** + coach card **rev140**
+(14 December 2026), with service-worker cache **rev143**. No stranger
+playtest and no two-human playtest are claimed: the builder playtested
+solo on phone and
+PC, and the checks below are automated headless-Chromium verification.
+
+## Current rev142/rev143 verification (14 December 2026)
+
+Run from the repo root after `npm i -D playwright` and
+`npx playwright install chromium`:
+
+```sh
+node tests/verify-fox-call-streak.mjs
+node tests/verify-rev142-call-preview.mjs
+node tests/verify-rev142-dpad-cross.mjs
+node tests/verify-rev143-booth.mjs
+node tests/verify-rev143-operator-controls.mjs
+node tests/sim-booth-rev143.mjs
+```
+
+- **FOXY CALL streak:** solo CPU loses RUSH-vs-HOLD twice, `foxCallL`
+  reaches 2, and the visible bubble/log record "Two calls lost in a row —
+  he is reading your RUSH. Mix it up!" (`tests/shots/fox-call-streak.png`).
+  A CALL win resets the loss streak and raises the win streak; a draw
+  resets both; two-player mode (`cpu=false`) changes neither. ALL PASS,
+  0 JS/page errors.
+- **Rev142 Arrow/Classic preview:** phone Arrow, phone Classic and
+  desktop Arrow at HARD keep beat input inactive during CALL, show the
+  dimmed GET READY preview, reveal in the same layout, then register
+  simultaneous multi-touch in BEAT. Phone BEAT pads form a d-pad cross at
+  57x48 px per pad. ALL PASS, 0 JS/page errors.
+- **Rev143 booth hardening:** six visitor Settings rows are disabled
+  `OPERATOR ONLY`; tapping them does not change booth mode, sound, URL or
+  storage. Settings/pause/operator idle screens warn STILL THERE and
+  return to attract with champion, queue and leaderboard intact. Mocked
+  WakeLock re-acquires after release and visibility return. Standard mode
+  remains unlocked; phone booth reaches claim/end QR. ALL PASS,
+  0 JS/page errors.
+- **Rev143 operator controls:** MODE, BEAT STYLE and 26 THEME options work
+  on desktop and phone, visitor Settings remain locked, controls disable
+  mid-match and re-enable after force-end, and the phone panel fits
+  390 px without horizontal overflow. ALL PASS, 0 JS/page errors.
+- **Rev143 booth simulation:** 18/18 checks PASS across 32 simulated
+  visitors (12 Quick Duel matches + 8-person KOTH queue), final
+  leaderboard 13 entries, champion/queue preserved through abandoned
+  pause-idle, 0 JS/page errors. Match outcomes were forced with
+  `endMatch()` after real match starts and idle timeout was set to the
+  5-second minimum; this acceleration is stated rather than hidden.
+- **Limits:** gamepad evidence remains mocked PS/Xbox pads from rev141; a
+  physical gamepad has not been tested because the builder does not own
+  one. Headless results do not replace real-device checks.
+
+## Historical simultaneous multi-touch audit (rev124)
+
+Solo two-thumb + automated stress audit. This is the solo builder's own
+two-thumb design validated by automated simultaneous-touch injection in
+headless Chromium, on top of the 1,200 CPU-vs-CPU balance simulations.
 
 ## Method
 
@@ -47,8 +100,8 @@ the 1,200 CPU-vs-CPU balance simulations.
 
 ## Booth soak + gamepad verification (rev140 soak, rev141 gamepad)
 
-13 December 2026. Current live build: game **v9.4.3 rev141** +
-coach card **rev140**. Full detail in `TESTING.md`.
+13 December 2026. Build verified in this historical section: game
+**v9.4.3 rev141** + coach card **rev140**. Full detail in `TESTING.md`.
 
 - **Booth soak (rev140):** headless Chromium 1280x720, booth mode,
   30 back-to-back sessions with no reload (20 Quick Duel + 10 KOTH):

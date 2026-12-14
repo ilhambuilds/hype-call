@@ -24,7 +24,7 @@ Event Mini Game**.
 | CALL phase (rev127) | BEAT phase (rev127) | Leaderboard board (rev127) |
 
 Screenshots above are real gameplay captured from the rev127 build
-(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev142 keeps that look and adds the rev130-142 polish below (rev128 added
+(12 December 2026, index md5 `29932c2256c94db8ab3557bd3b725a8b`); rev143 keeps that look and adds the rev130-143 polish below (rev128 added
 the Card Dex, rarity gates and Quick Duel initials claim; rev129 is a
 WebStorm-inspection fix pass, see Built with JetBrains)
 below: the booth
@@ -41,10 +41,11 @@ leaderboard. Earlier rev115 captures remain in `docs/` as history.
    the yellow line.
 4. Win 3 rounds to become Coach of the Booth.
 
-Current version: **v9.4.3 rev142** (game) + coach card **rev140** — one
-self-contained HTML file, about **3.9 MB**, plus `sw.js`,
-`manifest.webmanifest` and `card.html` (~362 KB).
-Once loaded it needs no internet to play.
+Current live build: **v9.4.3 rev143** (game) + coach card **rev140** —
+one self-contained HTML file, about **3.9 MB**, plus `sw.js`
+(service-worker cache **rev143**), `manifest.webmanifest` and `card.html`
+(~362 KB). The public live links above serve rev143. Once loaded it needs
+no internet to play.
 
 ## How to play
 
@@ -173,9 +174,9 @@ itself while nobody is playing.
   animation and the burst flash. Gameplay and score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (cache rev142; index.html + card.html are
-  network-first, the manifest cache-first), so a previously opened card
-  loads offline; the first scan still needs internet on the player's phone (see
+  `card.html` is cached too (service-worker cache rev143; index.html +
+  card.html are network-first, the manifest cache-first), so a previously
+  opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
 - **Booth mode** (`?booth=1`): **QUICK DUEL (1-TAP START)** on the
   attract screen starts a first-to-2 two-player duel instantly
@@ -194,14 +195,26 @@ itself while nobody is playing.
   button that returns a stuck screen to attract without clearing the
   leaderboard, champion or queue. Fullscreen and wake lock, starting
   on the CLOUD9 ARENA theme. **Board mode** (`?board=1`): live Top 10 on a second monitor.
+- **Booth hardening + operator controls (rev143):**
+  visitor Settings in booth mode show MODE, BEAT STYLE, SOUND, CPU, THEME
+  and KING OF THE HILL as dimmed `OPERATOR ONLY` rows; tapping them changes
+  nothing. Pause, Settings and the operator panel also return to attract
+  after the operator idle timeout (with the STILL THERE warning), without
+  clearing the leaderboard, champion or KOTH queue. Staff change MODE,
+  BEAT STYLE and THEME from the operator panel; those three controls are
+  disabled during a match/end screen. Wake lock is re-acquired after a
+  release, after the tab becomes visible again, and on the next booth
+  input. Rev143 also fixes FOXY's solo-CPU call-streak
+  counter so two lost CALLs in a row trigger her contextual line.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
   panel, with the event name in the filename, in metadata rows and in a
   leading `event` column on both tables.
-- **One link, both modes (rev134):** Settings has a top
-  `MODE: STANDARD / MODE: BOOTH (EVENT)` switch — booth and standard
-  live in the same game file and the same link, switching live without
-  a reload (the choice is saved; `?booth=1` still works as a direct
-  link). Desktop screens (width >= 1024) always run full visual
+- **One link, both modes (rev134, hardened in rev143):** standard-mode
+  Settings has a top `MODE: STANDARD / MODE: BOOTH (EVENT)` switch — booth
+  and standard live in the same game file and the same link, switching live
+  without a reload (the choice is saved; `?booth=1` still works as a direct
+  link). In booth mode that row is locked for visitors and staff switch
+  modes from the operator panel instead. Desktop screens (width >= 1024) always run full visual
   performance — stage lights, beams and equalizer stay on instead of
   being dropped by the adaptive tier on 4-core PCs (explicit
   `?low=1` / `?potato=1` overrides are still honoured; phones stay
@@ -313,13 +326,19 @@ itself while nobody is playing.
   so fingers can get set before the beat starts (Classic Tap shows its
   BEAT button dimmed during CALL the same way). On the winner end
   screen FOXY holds a small golden pixel crown in her free hand.
+- **Booth hardening (rev143):** booth visitor Settings
+  are locked `OPERATOR ONLY` for mode/beat/sound/CPU/theme/KOTH; pause,
+  Settings and operator idle screens return to attract without clearing
+  leaderboard/champion/queue; the operator panel owns MODE, BEAT STYLE and
+  THEME (disabled mid-match/end); wake lock re-acquires after release or
+  visibility return. FOXY's solo-CPU lost-CALL streak counter is fixed.
 - **Service worker:** `index.html` is network-first (a new deploy lands on
   the next navigation while online, cached copy served offline);
   `card.html` is network-first too, cached under its stripped URL with
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
-  the server or the cache). The manifest is cache-first. Cache version
-  `rev142`.
+  the server or the cache). The manifest is cache-first. Cache version:
+  `rev143`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -335,14 +354,33 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev110–rev142 + card rev140 (13 December 2026):
+ships. Latest numbers, rev110–rev143 + card rev140 (14 December 2026).
+Rev143 is the current public live build.
 
+- **rev143 (game, current live):** booth Settings locked
+  `OPERATOR ONLY`, pause/Settings/operator idle return to attract without
+  clearing leaderboard/champion/queue, operator MODE/BEAT STYLE/THEME
+  controls (disabled mid-match/end), wake-lock re-acquire, and the FOXY
+  solo-CPU lost-CALL streak fix. Verified from a repo-shaped layout with
+  `tests/verify-rev143-booth.mjs`,
+  `tests/verify-rev143-operator-controls.mjs`,
+  `tests/verify-fox-call-streak.mjs` and `tests/sim-booth-rev143.mjs`:
+  booth/operator/standard/phone checks ALL PASS, FOXY streak checks ALL
+  PASS (two lost CALLs reach `foxCallL=2` and show the bubble; win/draw
+  reset correctly; two-player mode does not change the streak), and the
+  booth simulation passed 18/18 checks across 32 simulated visitors
+  (24 Quick Duel visitors + 8 KOTH queue visitors), **0 JS/page errors**.
+  Screenshots are written to `tests/shots/` by the scripts.
+  Service-worker cache rev143.
 - **rev142 (game):** Arrow Dance portrait-phone pads become a compact
   d-pad cross, pads visible during CALL as a dimmed GET READY preview
   (input inactive until BEAT), FOXY holds a small golden crown on the
   winner end screen. Verified headless (phone + desktop, CALL preview,
-  d-pad cross, multi-touch, crown), **0 JS errors**.
-  Service-worker cache rev142.
+  d-pad cross, multi-touch, crown), **0 JS errors**. Reproducible scripts:
+  `tests/verify-rev142-call-preview.mjs` and
+  `tests/verify-rev142-dpad-cross.mjs` (phone Arrow/Classic and desktop
+  Arrow; CALL preview inactive until BEAT, phone BEAT pads 57x48 px,
+  multi-touch active). Service-worker cache rev142.
 - **rev141 (game):** two-gamepad support with auto-detect (PS/Xbox
   icon sets, PAD CONNECTED popup, keyboard/touch fallback hints),
   shoulder-button Arrow Dance (L2/L1/R1/R2), GAMEPAD TUTORIAL in
@@ -637,18 +675,30 @@ How to run (needs Node 18+ and Playwright Chromium):
 
 ```sh
 cd <repo>           # the game file is index.html at the root
-node tests/probe-rev27.mjs        # release gate
-node tests/probe-rev19.mjs        # regression
+npm i -D playwright
+npx playwright install chromium
+
+# current rev142/rev143 checks
+node tests/verify-fox-call-streak.mjs
+node tests/verify-rev142-call-preview.mjs
+node tests/verify-rev142-dpad-cross.mjs
+node tests/verify-rev143-booth.mjs
+node tests/verify-rev143-operator-controls.mjs
+node tests/sim-booth-rev143.mjs
+
+# historical gates (kept as the rev27/rev28 record)
+node tests/probe-rev27.mjs        # historical release gate
+node tests/probe-rev19.mjs        # historical regression
 node tests/probe-rev21-menu-music.mjs
 node tests/probe-2-2.mjs          # hint screen
 node tests/probe-2-7.mjs          # service worker + end screen
 ```
 
-The probes import Playwright from `v900-work/node_modules` on the dev VM;
-on another machine install it (`npm i -D playwright && npx playwright
-install chromium`) and point the import at your install — see
-`tests/README.md`. Full match playtests on a real phone are recorded in
-`docs/playtest/PLAYTEST.md`.
+The current rev142/rev143 scripts import Playwright normally
+(`import { chromium } from 'playwright'`), resolve `index.html` from the
+repo root, and write screenshots under `tests/shots/`. Older historical
+probes are documented separately in `tests/README.md`. Full match
+playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 
 ## Booth setup (one page)
 
@@ -659,18 +709,22 @@ install chromium`) and point the import at your install — see
    bar. It shows the live Top 10 leaderboard and the current match status.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
    first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
-4. **Operator panel:** tap the top-left corner 5 times quickly. It holds
-   KOTH DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
-   operator-only — the champion cannot change it from player Settings),
-   CPU difficulty, King of the Hill on/off, and the booth controls.
+4. **Operator panel:** tap the top-left corner 5 times quickly. In the
+   rev143 it holds MODE, BEAT STYLE and THEME for staff
+   (disabled during a match/end screen), KOTH DIFFICULTY
+   (EASY/NORMAL/HARD for King of the Hill matches, operator-only — the
+   champion cannot change it from player Settings), CPU difficulty, King
+   of the Hill on/off, and the booth controls. Visitor Settings in booth
+   mode cannot change mode/beat/sound/CPU/theme/KOTH.
 5. **Reset the champion:** only from the operator panel (deliberate — the
    public screen has no delete button, so a visitor cannot wipe the hill).
 6. **Export results:** the operator panel downloads `hypecall-booth-<event>.csv`
    (initials, wins, best combo).
-7. That is it. The end/leaderboard/QR screen stays until staff or
-   players tap CONTINUE (or REMATCH) — it is never timed, so there is
-   always time to scan the card QR before the next players walk up. **Do not clear site data on the
-   booth device** — the KOTH leaderboard lives in localStorage.
+7. In booth mode the end/leaderboard/QR screen returns to attract after
+   the operator JOIN / IDLE TIMEOUT (default 15s), with a STILL THERE
+   warning in the last 8 seconds that never covers the QR; standard mode
+   keeps the end screen untimed. **Do not clear site data on the booth
+   device** — the KOTH leaderboard lives in localStorage.
 
 ## Honest limits
 
@@ -815,7 +869,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev130–rev142 + card rev140** (12–13 Dec 2026): rev130 Sonic-style
+- **rev130–rev143 + card rev140** (12–14 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive
   chiptune + arcade atmosphere; rev132 glowing BEAT UI; rev133 pixel
   fire HYPE BURST + CLOUD9 ARENA stage flags; rev134 PC full visual
@@ -839,8 +893,11 @@ code; the single recorded track is the CC0 menu song credited in
   Arrow Dance and a GAMEPAD TUTORIAL in HOW TO PLAY; rev142 makes the
   Arrow Dance phone pads a compact d-pad cross, shows the pads during
   CALL as a GET READY preview so fingers can prepare, and gives FOXY a
-  small golden crown to hold on the winner end screen.
-  Service-worker cache rev142.
+  small golden crown to hold on the winner end screen; rev143 locks
+  booth visitor Settings, returns idle pause/Settings/operator screens
+  to attract, moves MODE/BEAT STYLE/THEME to the operator panel,
+  re-acquires wake lock, and fixes FOXY's solo-CPU lost-CALL streak
+  line. Service-worker cache rev143.
 - **rev29–rev129 + card rev129** (7–12 Dec 2026): balance re-measured (rev29: 1,200
   CPU-vs-CPU matches, 5,024 rounds); debrief panel (rev86); rev110 —
   Claude v10 base + dead-code cleanup (4,048 lines removed); rev111

@@ -1,18 +1,83 @@
-# Testing — HYPE CALL (game rev141 + coach card rev140)
+# Testing — HYPE CALL (game rev143 current live + coach card rev140)
 
-> Current live build: game **v9.4.3 rev141** + coach card **rev140**
-> (13 December 2026). Booth soak + gamepad verification are at the
-> end of this file. Sections below dated 3–7 December 2026 are the
-> historical record of the v9.3.0 / rev14–rev29 era and are kept as-is;
-> later revisions were verified with the same probe approach before each
-> push (0 JS errors, full matches to debrief, md5-matched live files).
+> Current live build: game **v9.4.3 rev143** + coach card **rev140**
+> (14 December 2026), with service-worker cache **rev143**. Current
+> rev142/rev143 verification is directly below. Booth soak + gamepad
+> verification from rev140/rev141 are at the end of this file as history.
+> Sections dated 3–7 December 2026 are the historical record of the
+> v9.3.0 / rev14–rev29 era and are kept as-is.
 
-How the game is tested, what is covered, and the measured results. No mocks:
-every test drives the REAL game (`index.html`) in a real browser and calls
-the game's own functions (`beats`, `press`, `endCall`, `endBeat`,
-`endMatch`, `hillResult`, `hillPrepare`, `hillConfirm`, `startRound`).
-Test setup only writes the game's own globals (e.g. `wins`, `hp`, `cw`);
-the logic under test is never re-implemented in the test files.
+How the game is tested, what is covered, and the measured results. Every
+test drives the REAL game (`index.html`) in a real browser and calls the
+game's own functions (`endCall`, `foxSmartRound`, `endMatch`, and the
+booth/operator paths). Browser APIs are mocked only where stated (for
+example WakeLock and gamepads); game logic is not re-implemented in the
+test files. Test setup may write the game's own globals to isolate a
+branch, and accelerated booth simulations state exactly what was forced.
+
+## Current verification — rev142/rev143 (14 December 2026)
+
+Run from the repo root after `npm i -D playwright` and
+`npx playwright install chromium`:
+
+```sh
+node tests/verify-fox-call-streak.mjs
+node tests/verify-rev142-call-preview.mjs
+node tests/verify-rev142-dpad-cross.mjs
+node tests/verify-rev143-booth.mjs
+node tests/verify-rev143-operator-controls.mjs
+node tests/sim-booth-rev143.mjs
+```
+
+The current scripts import Playwright normally, resolve `index.html` from
+the repo root, and write screenshots under `tests/shots/`.
+
+- **FOXY CALL streak (`verify-fox-call-streak.mjs`, ALL PASS, 0 JS/page
+  errors):** in solo CPU, RUSH losing to HOLD twice moves `foxCallL`
+  0 -> 1 -> 2 while `foxCallW` stays 0; `foxSmartRound()` then shows the
+  visible bubble "Two calls lost in a row — he is reading your RUSH. Mix
+  it up!" and records it in `foxSmartLog` (screenshot:
+  `tests/shots/fox-call-streak.png`). A following CALL win resets
+  `foxCallL` to 0 and raises `foxCallW` to 1; a draw resets both; with
+  `cpu=false` (two-player mode) the streak and log do not change.
+- **Rev142 CALL preview (`verify-rev142-call-preview.mjs`, ALL PASS,
+  0 JS/page errors):** phone Arrow, phone Classic and desktop Arrow at
+  HARD. Arrow previews are dimmed with `pointer-events:none` during CALL,
+  Classic BEAT previews at opacity 0.55, beat input stays inactive until
+  BEAT, reveal keeps the pads visible, and simultaneous two-pad touch
+  registers in BEAT.
+- **Rev142 phone d-pad cross (`verify-rev142-dpad-cross.mjs`, ALL PASS,
+  0 JS/page errors):** phone 390x844 CALL preview and BEAT pads form the
+  same cross for both coaches; BEAT pads measure 57x48 px; desktop pads
+  remain in a row; multi-touch registers.
+- **Rev143 booth hardening (`verify-rev143-booth.mjs`, ALL PASS,
+  0 JS/page errors):** desktop booth boots rev143; mocked WakeLock
+  re-acquires after release (1 -> 2), does not request while hidden, and
+  requests again on visibility return (2 -> 3). Six booth Settings rows
+  are disabled `OPERATOR ONLY`; tapping MODE/SOUND changes neither booth
+  mode, sound, URL nor storage. Settings, pause and operator idle screens
+  show STILL THERE and return to attract with champion, queue and
+  leaderboard intact. Standard Settings remain unlocked. Phone booth
+  Settings stay locked and a Quick Duel reaches claim/end QR.
+- **Rev143 operator controls (`verify-rev143-operator-controls.mjs`,
+  ALL PASS, 0 JS/page errors):** desktop and phone operator panels expose
+  MODE, BEAT STYLE and 26 THEME options; staff can switch Arrow/Sunset,
+  standard/booth and Classic/CLOUD9 ARENA while visitor Settings remain
+  locked; the three controls disable during a match and re-enable after
+  force-end; phone controls fit 390 px without horizontal overflow.
+- **Rev143 booth simulation (`sim-booth-rev143.mjs`, 18/18 checks PASS,
+  0 JS/page errors):** 32 simulated visitors (24 Quick Duel visitors in
+  12 matches + 8 KOTH queue visitors). Ten Quick Duel winners claim
+  initials, one skips, one abandons claim to idle attract; NEXT DUEL is
+  capped after two uses; abandoned Settings/pause return to attract;
+  KOTH queue fills 8/8, two champion matches complete, a third is
+  abandoned by pause-idle with champion CYA and queue DIA/ELI/FAY/GIL/HAL
+  intact; final leaderboard has 13 entries. Honest acceleration: match
+  outcomes are forced with `endMatch()` after matches really start, and
+  JOIN/IDLE TIMEOUT is set to the 5-second minimum; menu/claim/queue/
+  pause inputs are real UI events.
+
+Historical logic-suite instructions and results follow.
 
 ## How to run the logic tests
 
@@ -357,8 +422,9 @@ needs same-origin HTTP access.
 
 ## Booth soak + gamepad verification — 13 December 2026 (rev140 soak, rev141 gamepad)
 
-Current live build: game **v9.4.3 rev141** + coach card **rev140**
-(13 December 2026). Every number below is measured, not estimated.
+Build verified in this historical section: game **v9.4.3 rev141** +
+coach card **rev140** (13 December 2026). Every number below is measured,
+not estimated.
 Headless numbers are labelled headless; they do not replace a
 real-device playtest.
 
@@ -427,7 +493,7 @@ the builder does not own one; that limit is stated, not hidden.
 ### Honest limits
 
 - I playtested it solo myself, on my phone and at the PC. No
-  stranger-playtest is claimed.
+  stranger-playtest and no two-human playtest are claimed.
 - Real-device FPS, QR scan from a PC screen, A4 card printing and a
   physical gamepad are checked by hand before final submission;
   headless numbers above are not a substitute.

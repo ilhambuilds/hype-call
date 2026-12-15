@@ -1,12 +1,27 @@
-# Verification — HYPE CALL rev143 current live + historical audits
+# Verification — HYPE CALL rev176 current live + historical audits
 
-Current live build: game **v9.4.3 rev143** + coach card **rev140**
-(14 December 2026), with service-worker cache **rev143**. No stranger
+Current live build: game **v9.4.3 rev176** + coach card **rev140**
+(15 December 2026), with service-worker cache **rev176**, index md5
+`47597a3dd2622cfab67156f8880dd7e3`. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev142/rev143 verification (14 December 2026)
+## Current rev144–rev176 verification (15 December 2026)
+
+The rev144–rev176 chain was verified revision by revision in headless
+Chromium (desktop, phone portrait 390x844 and phone landscape 844x390)
+before this push: early/late feedback, claim guard against rapid-Enter
+duplication, operator-only KOTH queue removal, operator panel locked
+mid-match, Circle Drop mirrored colour lanes, Arrow Dance mirror,
+gamepad tester (mock pads only — a physical stick has not been tested),
+portrait/landscape layout with no overlap, crowd and spin wheel alive
+under reduce motion, Arrow/Circle early catch, CPU EASY rebalance and
+the Classic spam penalty. Each revision report records its own check
+count; the final rev176 spin check passed 14/14 with 0 JS errors and
+0 native dialogs. See TESTING.md for the per-revision numbers.
+
+## Previous rev142/rev143 verification (14 December 2026)
 
 Run from the repo root after `npm i -D playwright` and
 `npx playwright install chromium`:

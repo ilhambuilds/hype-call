@@ -1,15 +1,15 @@
-# Release notes draft — HYPE CALL v9.4.3 rev176 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.4.3 rev177 (DRAFT ONLY, do not publish yet)
 
 > This file is a draft for the GitHub Release. Nothing here has been
 > published. Create the Release on GitHub only when the author approves.
-> Current build: game **v9.4.3 rev176** (15 December 2026, index md5
-> `47597a3dd2622cfab67156f8880dd7e3`, service-worker cache rev176) +
+> Current build: game **v9.4.3 rev177** (15 December 2026, index md5
+> `104076eb53345e76adbbb1609ed9e08c`, service-worker cache rev177) +
 > coach card **rev140** unchanged. The v9.3.0 notes further down are
 > kept as history.
 
 ## Title
 
-HYPE CALL v9.4.3 rev176 — 2-player offline rhythm duel built to hype event booths
+HYPE CALL v9.4.3 rev177 — 2-player offline rhythm duel built to hype event booths
 
 ## Body
 
@@ -23,7 +23,7 @@ leaderboard for the booth. Play it here, no install:
 https://ilhambuilds.github.io/hype-call/ (booth mode `?booth=1`,
 second-monitor board `?board=1`).
 
-### What changed in rev144–rev176 (current)
+### What changed in rev144–rev177 (current)
 
 - **Three official beat styles:** Classic Tap, Arrow Dance (mirrored
   four-arrow lanes) and **Circle Drop** (mirrored red / yellow / green /
@@ -50,13 +50,15 @@ second-monitor board `?board=1`).
   physical stick has never been tested.
 - **Never looks frozen, never traps you:** landscape and portrait
   layouts tidied, crowd and spin wheel keep moving in reduced motion,
-  weak phones auto-enable reduced motion, fullscreen is manual only,
+  weak phones auto-enable reduced motion, Settings PERFORMANCE
+  AUTO / FULL lets a judge force full particles on a phone (AUTO
+  default stays weak-phone safe), fullscreen is manual only,
   and tapping the attract screen no longer starts a match by accident.
-  There is no phone-controller mode in rev176 (the rev165–rev168
+  There is no phone-controller mode in rev177 (the rev165–rev168
   prototype was removed in rev169); the booth stays one screen,
   offline, keyboard / touch / gamepad.
-- **Verified:** each rev144–rev176 step headless in Chromium with the
-  counts recorded in TESTING.md (rev176 itself 14/14 PASS, 0 JS
+- **Verified:** each rev144–rev177 step headless in Chromium with the
+  counts recorded in TESTING.md (rev176 14/14 PASS, rev177 60/60 PASS, 0 JS
   errors), plus solo finger-playtests by the builder. Screenshots:
   `docs/screenshots/rev176-booth-attract.png`, `rev176-call.png`,
   `rev176-beat.png`, `rev176-board.png`, `rev176-circle.png`.

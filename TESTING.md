@@ -1,9 +1,9 @@
-# Testing — HYPE CALL (game rev176 current live + coach card rev140)
+# Testing — HYPE CALL (game rev177 current live + coach card rev140)
 
-> Current live build: game **v9.4.3 rev176** (index md5
-> `47597a3dd2622cfab67156f8880dd7e3`) + coach card **rev140** unchanged
-> (15 December 2026), with service-worker cache **rev176**. Current
-> rev144–rev176 verification is directly below; rev142/rev143 follows as
+> Current live build: game **v9.4.3 rev177** (index md5
+> `104076eb53345e76adbbb1609ed9e08c`) + coach card **rev140** unchanged
+> (15 December 2026), with service-worker cache **rev177**. Current
+> rev144–rev177 verification is directly below; rev142/rev143 follows as
 > the previous live record. Booth soak + gamepad verification from
 > rev140/rev141 are at the end of this file as history. Sections dated
 > 3–7 December 2026 are the historical record of the v9.3.0 / rev14–rev29
@@ -18,11 +18,11 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev144–rev176 (14–15 December 2026)
+## Current verification — rev144–rev177 (14–15 December 2026)
 
 Each revision was verified headless (Playwright Chromium, phone and/or
 desktop as stated) in its preview before joining the chain that became
-rev176. Counts below are exactly the counts in each revision's report;
+rev177. Counts below are exactly the counts in each revision's report;
 where a report states ALL PASS without a count, no count is invented.
 
 - **rev144–rev148:** EARLY/LATE feedback (GOOD · EARLY/LATE, EARLY/LATE
@@ -55,7 +55,7 @@ where a report states ALL PASS without a count, no count is invented.
   glow distinct from yellow, operator gamepad tester (**65/65 PASS**) —
   0 JS errors. Gamepad tester checks use mocked pads.
 - **rev165–rev168:** phone-controller prototype only. It was **removed
-  in rev169** and is not in rev176; no phone-controller claim is made.
+  in rev169** and is not in rev177; no phone-controller claim is made.
 - **rev169:** phone controller removed completely (no menu, room QR,
   relay or websocket strings in the file), Circle/Arrow phone pads in a
   row aligned exactly under their lanes (pad/lane centres identical,
@@ -76,12 +76,24 @@ where a report states ALL PASS without a count, no count is invented.
   portrait neat pass — headless verified in the preview chain (its
   folder records no check count, so none is claimed here);
   physical-phone tap/haptic feel remains the builder's playtest.
-- **rev176 (current live):** spin wheel keeps turning in reduced motion
+- **rev176:** spin wheel keeps turning in reduced motion
   while heavy effects stay trimmed — headless 390x844, **14/14 PASS,
   0 JS errors**, reduce-motion on and off. Preview origin md5
   `1f3377a545f3a34e4d5eec09f0095d90`; live index md5
   `47597a3dd2622cfab67156f8880dd7e3` (version meta rev176),
   service-worker cache rev176, card.html rev140 unchanged.
+
+- **rev177 (current live):** Settings `PERFORMANCE: AUTO / FULL`
+  judge toggle — AUTO default keeps weak-phone auto reduced motion
+  and particles off; FULL forces full particles/effects, saved across
+  reload, adaptive tier cannot lower it; booth visitors locked
+  OPERATOR ONLY, operator panel select. Headless weak-phone
+  simulation (deviceMemory 1, 2 cores), **60/60 PASS, 0 JS errors,
+  0 native dialogs**; Classic / Arrow / Circle matches complete in
+  FULL, landscape and desktop regression pass. Preview origin md5
+  `928c180c59a7e7d9b31ef812b7b24a41`; live index md5
+  `104076eb53345e76adbbb1609ed9e08c` (version meta rev177),
+  service-worker cache rev177, card.html rev140 unchanged.
 
 ## Previous verification — rev142/rev143 (14 December 2026)
 
@@ -567,7 +579,7 @@ the builder does not own one; that limit is stated, not hidden.
   headless numbers above are not a substitute. The gamepad logic is
   mock-tested (including the rev164 operator tester); a physical stick
   has never been tested.
-- There is no phone-controller mode in rev176 (prototype rev165–rev168
+- There is no phone-controller mode in rev177 (prototype rev165–rev168
   removed in rev169), and reduced motion keeps the crowd and spin wheel
   moving by design while heavy effects stay trimmed.
 - Clearing site data deletes the local leaderboard/KOTH state;

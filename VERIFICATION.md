@@ -1,15 +1,15 @@
-# Verification — HYPE CALL rev176 current live + historical audits
+# Verification — HYPE CALL rev177 current live + historical audits
 
-Current live build: game **v9.4.3 rev176** + coach card **rev140**
-(15 December 2026), with service-worker cache **rev176**, index md5
-`47597a3dd2622cfab67156f8880dd7e3`. No stranger
+Current live build: game **v9.4.3 rev177** + coach card **rev140**
+(15 December 2026), with service-worker cache **rev177**, index md5
+`104076eb53345e76adbbb1609ed9e08c`. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev144–rev176 verification (15 December 2026)
+## Current rev144–rev177 verification (15 December 2026)
 
-The rev144–rev176 chain was verified revision by revision in headless
+The rev144–rev177 chain was verified revision by revision in headless
 Chromium (desktop, phone portrait 390x844 and phone landscape 844x390)
 before this push: early/late feedback, claim guard against rapid-Enter
 duplication, operator-only KOTH queue removal, operator panel locked
@@ -17,9 +17,11 @@ mid-match, Circle Drop mirrored colour lanes, Arrow Dance mirror,
 gamepad tester (mock pads only — a physical stick has not been tested),
 portrait/landscape layout with no overlap, crowd and spin wheel alive
 under reduce motion, Arrow/Circle early catch, CPU EASY rebalance and
-the Classic spam penalty. Each revision report records its own check
-count; the final rev176 spin check passed 14/14 with 0 JS errors and
-0 native dialogs. See TESTING.md for the per-revision numbers.
+the Classic spam penalty, and the rev177 PERFORMANCE AUTO / FULL
+judge toggle (AUTO default weak-phone safe, FULL forces full
+particles). Each revision report records its own check count; the
+rev176 spin check passed 14/14 and the rev177 performance check
+passed 60/60, both with 0 JS errors and 0 native dialogs. See TESTING.md for the per-revision numbers.
 
 ## Previous rev142/rev143 verification (14 December 2026)
 

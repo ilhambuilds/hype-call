@@ -42,11 +42,11 @@ history.
    the yellow line (Classic Tap, Arrow Dance or Circle Drop).
 4. Win 3 rounds to become Coach of the Booth.
 
-Current live build: **v9.4.3 rev176** (game, index md5
-`47597a3dd2622cfab67156f8880dd7e3`) + coach card **rev140** (unchanged) —
-one self-contained HTML file, about **4.0 MB** (4,038,201 bytes), plus
-`sw.js` (service-worker cache **rev176**), `manifest.webmanifest` and
-`card.html` (~362 KB). The public live links above serve rev176. Once
+Current live build: **v9.4.3 rev177** (game, index md5
+`104076eb53345e76adbbb1609ed9e08c`) + coach card **rev140** (unchanged) —
+one self-contained HTML file, about **4.0 MB** (4,040,483 bytes), plus
+`sw.js` (service-worker cache **rev177**), `manifest.webmanifest` and
+`card.html` (~362 KB). The public live links above serve rev177. Once
 loaded it needs no internet to play.
 
 ## How to play
@@ -147,7 +147,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev176):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev177):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats. Rarity gates (rev128, earned not given): ROOKIE
   CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
@@ -208,7 +208,7 @@ itself while nobody is playing.
   score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (service-worker cache rev176; index.html +
+  `card.html` is cached too (service-worker cache rev177; index.html +
   card.html are network-first, the manifest cache-first), so a previously
   opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -244,7 +244,7 @@ itself while nobody is playing.
   release, after the tab becomes visible again, and on the next booth
   input. Rev143 also fixes FOXY's solo-CPU call-streak
   counter so two lost CALLs in a row trigger her contextual line.
-- **Rev144–rev176 chain (current):** EARLY/LATE timing feedback and a
+- **Rev144–rev177 chain (current):** EARLY/LATE timing feedback and a
   clearer visual hierarchy (rev144–rev145); claim anti-mistap confirmation
   plus a claim guard so Enter-spam cannot duplicate or skip the initials
   claim (rev146, rev159); the offline arena-poster photo card above
@@ -271,8 +271,11 @@ itself while nobody is playing.
   yellow hit line is thick and notes are bigger (rev173), long-note
   capsules are slim, Arrow/Circle catch notes up to 190 ms early as
   GOOD · EARLY, CPU EASY is genuinely easy (rev174), and Classic Tap
-  spam carries the escalating penalty above (rev175). There is **no
-  phone-controller mode** in rev176: the rev165–rev168 prototype was
+  spam carries the escalating penalty above (rev175), and Settings
+  `PERFORMANCE: AUTO / FULL` lets a judge force full particles on a
+  phone while AUTO (default) keeps weak phones safe (rev177; booth
+  visitors locked OPERATOR ONLY). There is **no
+  phone-controller mode** in rev177: the rev165–rev168 prototype was
   removed in rev169, so the booth stays one screen with
   keyboard / touch / gamepad and needs no internet.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
@@ -354,6 +357,13 @@ itself while nobody is playing.
   holds to keep pressed and a distinct gold glow on golden notes; PC:
   P1 A / S / D / F vs P2 H / J / K / L; phone: four coloured pads per
   coach in a row aligned exactly under their lanes.
+- **Performance AUTO / FULL (rev177):** Settings `PERFORMANCE: AUTO`
+  (default) keeps the adaptive behaviour below — weak phones get auto
+  reduced motion and no decorative particles, crowd and spin wheel
+  still move. `PERFORMANCE: FULL` is an explicit saved choice for a
+  judge checking the game on a phone: full particles and effects are
+  forced and the adaptive tier cannot lower it. Booth visitors see it
+  locked `OPERATOR ONLY`; staff set it in the operator panel.
 - **Adaptive performance:** the game watches its own frame rate and drops
   to a light mode on weak devices, so the beat stays on time even on a
   low-end phone. A 4-tap calibration in Settings measures audio latency.
@@ -421,7 +431,8 @@ itself while nobody is playing.
   mid-match/end), custom English confirmation popups guard Clear
   Champion / Clear Leaderboard / Force End, KOTH queue removal is
   operator-only, the panel cannot be opened mid-match at all, and it
-  holds the gamepad tester and the manual fullscreen button; wake lock
+  holds the gamepad tester, the PERFORMANCE AUTO / FULL select
+  and the manual fullscreen button; wake lock
   re-acquires after release or visibility return. FOXY's solo-CPU
   lost-CALL streak counter is fixed (rev143).
 - **Service worker:** `index.html` is network-first (a new deploy lands on
@@ -430,7 +441,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version:
-  `rev176`.
+  `rev177`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -446,14 +457,24 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev144–rev176 + card rev140 (15 December 2026).
-Rev176 is the current public live build (index md5
-`47597a3dd2622cfab67156f8880dd7e3`, service-worker cache rev176,
-card.html still rev140). The rev144–rev176 checks below are the
+ships. Latest numbers, rev144–rev177 + card rev140 (15 December 2026).
+Rev177 is the current public live build (index md5
+`104076eb53345e76adbbb1609ed9e08c`, service-worker cache rev177,
+card.html still rev140). The rev144–rev177 checks below are the
 preview-chain headless runs recorded in each revision's report; no new
 check counts are claimed beyond those reports.
 
-- **rev176 (game, current live):** spin wheel keeps turning in reduced
+- **rev177 (game, current live):** Settings `PERFORMANCE: AUTO / FULL`
+  so a judge can force full particles and effects on a phone; AUTO
+  (default) keeps weak phones in auto reduced motion with particles
+  off, FULL is an explicit saved choice (booth visitors locked
+  OPERATOR ONLY, operator panel select). Verified headless weak-phone
+  simulation, **60/60 PASS, 0 JS errors** (AUTO particles 0, FULL
+  particles live, reload persists, back to AUTO safe; Classic / Arrow /
+  Circle matches complete). Preview origin md5
+  `928c180c59a7e7d9b31ef812b7b24a41`; the live file differs only by the
+  rev177 version meta.
+- **rev176 (game):** spin wheel keeps turning in reduced
   motion (the crowd already did since rev171) while heavy effects stay
   trimmed. Verified headless 390x844, **14/14 PASS, 0 JS errors**
   (reduce-motion on and off, wheel reaches CALL, match completes).
@@ -826,7 +847,7 @@ cd <repo>           # the game file is index.html at the root
 npm i -D playwright
 npx playwright install chromium
 
-# historical rev142/rev143 regression checks (rev144-rev176 were
+# historical rev142/rev143 regression checks (rev144-rev177 were
 # verified in the preview chain; see the reports summarised above)
 node tests/verify-fox-call-streak.mjs
 node tests/verify-rev142-call-preview.mjs
@@ -859,7 +880,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
    first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
 4. **Operator panel:** tap the top-left corner 5 times quickly. In
-   rev176 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
+   rev177 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
    Circle Drop) and THEME for staff (disabled during a match/end
    screen, and the panel cannot be opened mid-match at all), KOTH
    DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
@@ -904,7 +925,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
   icons, CALL/BEAT/Arrow/Circle inputs, operator tester) is verified
   headless with mocked pads; a physical stick has never been tested.
 - **No phone-controller mode.** The rev165–rev168 prototype was removed
-  in rev169 and is not in rev176; both coaches play on the one booth
+  in rev169 and is not in rev177; both coaches play on the one booth
   screen with keyboard, touch or gamepad.
 - **No stranger-playtest claim.** Validation is solo two-thumb
   playtesting by the builder plus automated audits (1,200 simulated
@@ -981,7 +1002,7 @@ code; the single recorded track is the CC0 menu song credited in
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
-- **Rev130–rev176:** built the same honest way — directly by Muse with
+- **Rev130–rev177:** built the same honest way — directly by Muse with
   Claude reviewing/polishing, verified headless per revision and
   playtested solo by the builder on his phone; Junie quota stayed out,
   so no Junie build is claimed for this stretch, and WebStorm inspection
@@ -1037,7 +1058,7 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev144–rev176 + card rev140** (14–15 Dec 2026, current): rev144
+- **rev144–rev177 + card rev140** (14–15 Dec 2026, current): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;
   rev147–rev148 polish/audit; rev149–rev152 offline arena-poster photo
   card design B for all named winners; rev153 15 new chiptune tracks
@@ -1053,8 +1074,9 @@ code; the single recorded track is the CC0 menu song credited in
   landscape neat + tap feel; rev173 attract tap guard, thick yellow
   line, bigger notes; rev174 slim long notes, 190 ms early catch,
   CPU EASY genuinely easy; rev175 Classic spam penalty + portrait neat;
-  rev176 spin wheel alive in reduced motion. Service-worker cache
-  rev176; card.html rev140 unchanged.
+  rev176 spin wheel alive in reduced motion; rev177 PERFORMANCE
+  AUTO / FULL judge toggle. Service-worker cache rev177;
+  card.html rev140 unchanged.
 
 - **rev130–rev143 + card rev140** (12–14 Dec 2026): rev130 Sonic-style
   attract + FOXY shout + 27 lines re-voiced; rev131 expressive

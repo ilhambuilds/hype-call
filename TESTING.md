@@ -1,11 +1,14 @@
-# Testing — HYPE CALL (game rev143 current live + coach card rev140)
+# Testing — HYPE CALL (game rev176 current live + coach card rev140)
 
-> Current live build: game **v9.4.3 rev143** + coach card **rev140**
-> (14 December 2026), with service-worker cache **rev143**. Current
-> rev142/rev143 verification is directly below. Booth soak + gamepad
-> verification from rev140/rev141 are at the end of this file as history.
-> Sections dated 3–7 December 2026 are the historical record of the
-> v9.3.0 / rev14–rev29 era and are kept as-is.
+> Current live build: game **v9.4.3 rev176** (index md5
+> `47597a3dd2622cfab67156f8880dd7e3`) + coach card **rev140** unchanged
+> (15 December 2026), with service-worker cache **rev176**. Current
+> rev144–rev176 verification is directly below; rev142/rev143 follows as
+> the previous live record. Booth soak + gamepad verification from
+> rev140/rev141 are at the end of this file as history. Sections dated
+> 3–7 December 2026 are the historical record of the v9.3.0 / rev14–rev29
+> era and are kept as-is. Gamepad checks throughout are mocked pads —
+> the gamepad logic is tested, a physical stick has never been tested.
 
 How the game is tested, what is covered, and the measured results. Every
 test drives the REAL game (`index.html`) in a real browser and calls the
@@ -15,7 +18,72 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev142/rev143 (14 December 2026)
+## Current verification — rev144–rev176 (14–15 December 2026)
+
+Each revision was verified headless (Playwright Chromium, phone and/or
+desktop as stated) in its preview before joining the chain that became
+rev176. Counts below are exactly the counts in each revision's report;
+where a report states ALL PASS without a count, no count is invented.
+
+- **rev144–rev148:** EARLY/LATE feedback (GOOD · EARLY/LATE, EARLY/LATE
+  -60), visual hierarchy, claim anti-mistap, polish, twist/booth audit
+  fixes — each **ALL PASS, 0 JS/page errors** (desktop 1280x720 and
+  phone 390x844 where stated).
+- **rev149–rev150:** QR offline fallback and offline arena-poster card
+  for all named winners — **ALL PASS, 0 JS/page errors**, QR payload
+  decoded and checksum valid.
+- **rev151 / rev152:** card design B arena poster, QR intact, KOTH lock,
+  drawer — **93 checks PASS, 0 JS/page errors** each.
+- **rev153:** 15 new chiptune tracks (5 EASY / 5 NORMAL / 5 HARD decks;
+  25 patterns in total in the SONG picker, AUTO + 25) — **148 checks
+  PASS, 0 JS/page errors**, including mock audio-graph scheduling,
+  deck no-repeat selection and sudden death ORIGINAL.
+- **rev154 / rev155:** end layout + phone audio/render performance
+  (**160 checks PASS**), no decorative particles on phones
+  (**168 checks PASS**), 0 JS errors.
+- **rev156 / rev157:** audit fixes (**186 checks PASS**), second audit
+  pack + adaptive CPU Arrow HARD (**187 checks PASS** plus 21 capture
+  checks), 0 JS/page errors.
+- **rev158 / rev159 / rev160 / rev161:** operator custom English
+  confirmation popups (**34 checks PASS**), claim guard against
+  Enter-spam duplication (**38 checks PASS**), operator-only KOTH queue
+  removal (**18 checks PASS**), operator panel closed completely
+  mid-match (**30 checks PASS**) — headless phone 390x844 + desktop
+  1280x800, 0 JS errors, 0 native dialogs.
+- **rev162 / rev163 / rev164:** Circle Drop (**32/32 PASS**), mirrored
+  Circle + mirrored Arrow Dance (**50/50 PASS**), coloured pads, gold
+  glow distinct from yellow, operator gamepad tester (**65/65 PASS**) —
+  0 JS errors. Gamepad tester checks use mocked pads.
+- **rev165–rev168:** phone-controller prototype only. It was **removed
+  in rev169** and is not in rev176; no phone-controller claim is made.
+- **rev169:** phone controller removed completely (no menu, room QR,
+  relay or websocket strings in the file), Circle/Arrow phone pads in a
+  row aligned exactly under their lanes (pad/lane centres identical,
+  0 px difference) — all checks PASS after the solo rerun, 0 JS errors.
+- **rev170 / rev171 / rev172 / rev173:** landscape fix, manual-only
+  fullscreen, weak-phone auto reduced motion (**28/28 PASS**); crowd
+  keeps moving in reduced motion (**16/16 PASS**); landscape neat + tap
+  feel (**23/23 PASS**); attract tap does not start initials, end
+  landscape tidy, thick yellow line, bigger notes (**32/32 PASS**) —
+  0 JS errors.
+- **rev174:** slim long-note capsules, Arrow/Circle human early catch to
+  190 ms before the line as GOOD · EARLY (220 ms with call edge, CPU
+  excluded, Classic/Perfect unchanged), CPU EASY genuinely easy
+  (beginner simulation win rate 95.0% Classic / 97.6% Arrow / 97.5%
+  Circle) — **16/16 PASS, 0 JS errors**.
+- **rev175:** Classic Tap escalating spam penalty (40 / 80 / 120, max
+  160, combo breaks, spam taps in the accuracy denominator) plus
+  portrait neat pass — headless verified in the preview chain (its
+  folder records no check count, so none is claimed here);
+  physical-phone tap/haptic feel remains the builder's playtest.
+- **rev176 (current live):** spin wheel keeps turning in reduced motion
+  while heavy effects stay trimmed — headless 390x844, **14/14 PASS,
+  0 JS errors**, reduce-motion on and off. Preview origin md5
+  `1f3377a545f3a34e4d5eec09f0095d90`; live index md5
+  `47597a3dd2622cfab67156f8880dd7e3` (version meta rev176),
+  service-worker cache rev176, card.html rev140 unchanged.
+
+## Previous verification — rev142/rev143 (14 December 2026)
 
 Run from the repo root after `npm i -D playwright` and
 `npx playwright install chromium`:
@@ -29,7 +97,7 @@ node tests/verify-rev143-operator-controls.mjs
 node tests/sim-booth-rev143.mjs
 ```
 
-The current scripts import Playwright normally, resolve `index.html` from
+The rev142/rev143 scripts import Playwright normally, resolve `index.html` from
 the repo root, and write screenshots under `tests/shots/`.
 
 - **FOXY CALL streak (`verify-fox-call-streak.mjs`, ALL PASS, 0 JS/page
@@ -496,7 +564,12 @@ the builder does not own one; that limit is stated, not hidden.
   stranger-playtest and no two-human playtest are claimed.
 - Real-device FPS, QR scan from a PC screen, A4 card printing and a
   physical gamepad are checked by hand before final submission;
-  headless numbers above are not a substitute.
+  headless numbers above are not a substitute. The gamepad logic is
+  mock-tested (including the rev164 operator tester); a physical stick
+  has never been tested.
+- There is no phone-controller mode in rev176 (prototype rev165–rev168
+  removed in rev169), and reduced motion keeps the crowd and spin wheel
+  moving by design while heavy effects stay trimmed.
 - Clearing site data deletes the local leaderboard/KOTH state;
   operator instructions say preload online once, then run offline,
   and never clear site data during an event.

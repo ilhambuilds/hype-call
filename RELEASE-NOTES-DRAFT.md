@@ -1,23 +1,67 @@
-# Release notes draft — HYPE CALL v9.3.0 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.4.3 rev176 (DRAFT ONLY, do not publish yet)
 
 > This file is a draft for the GitHub Release. Nothing here has been
 > published. Create the Release on GitHub only when the author approves.
+> Current build: game **v9.4.3 rev176** (15 December 2026, index md5
+> `47597a3dd2622cfab67156f8880dd7e3`, service-worker cache rev176) +
+> coach card **rev140** unchanged. The v9.3.0 notes further down are
+> kept as history.
 
 ## Title
 
-HYPE CALL v9.3.0 — Surprises in every match
+HYPE CALL v9.4.3 rev176 — 2-player offline rhythm duel built to hype event booths
 
 ## Body
 
-HYPE CALL is a 2-player esports beat duel built for the event floor: two
-coaches face off in short rounds of tactical calls (RUSH / FAKE / HOLD)
-and rhythm taps at a tempo set by difficulty (EASY 100, NORMAL 120, HARD
-140 BPM). A full match lasts 60–100 seconds, resets
-cleanly between players, and keeps a local leaderboard for the booth.
+HYPE CALL is a zero-setup, 2-player local rhythm duel built to turn any Cloud9 x JetBrains event booth into a roaring esports stage. Two attendees face off head-to-head on one screen: first they CALL rock-paper-scissors mind games, then they BEAT the rhythm to prove it, while an 8-player King of the Hill queue keeps the booth line moving and the crowd cheering.
 
-Play it here, no install: https://ilhambuilds.github.io/hype-call/
+Two coaches face off in short rounds of tactical calls (RUSH / FAKE /
+HOLD) and rhythm taps at a tempo set by difficulty (EASY 100, NORMAL
+120, HARD 140 BPM, sudden death 160 BPM). A full match lasts
+60–100 seconds, resets cleanly between players, and keeps a local
+leaderboard for the booth. Play it here, no install:
+https://ilhambuilds.github.io/hype-call/ (booth mode `?booth=1`,
+second-monitor board `?board=1`).
 
-### What changed in v9.3.0
+### What changed in rev144–rev176 (current)
+
+- **Three official beat styles:** Classic Tap, Arrow Dance (mirrored
+  four-arrow lanes) and **Circle Drop** (mirrored red / yellow / green /
+  blue lanes, long holds, gold glow distinct from yellow). Phone pads
+  sit four in a row aligned exactly under their lanes.
+- **Timing you can learn:** GOOD · EARLY / GOOD · LATE feedback, clearer
+  visual hierarchy, thick yellow hit line, bigger notes, slim long-note
+  capsules, and an Arrow/Circle early catch up to 190 ms before the
+  line as GOOD · EARLY (CPU excluded). CPU EASY is genuinely easy, and
+  Classic Tap spam carries an escalating penalty (40 / 80 / 120, max
+  160) so mashing cannot win.
+- **A souvenir with no internet:** every named winner gets an on-screen
+  arena-poster photo card (design B) to photograph, beside the QR coach
+  card (card.html rev140, unchanged; its first scan still needs
+  internet on the player's phone).
+- **15 new chiptune tracks** (5 per difficulty, beatbox drums) forming
+  the EASY/NORMAL/HARD decks — **25 patterns in total** in the SONG
+  picker (AUTO + 25), sudden death still ORIGINAL. Phone audio/perf
+  passes and audit fixes included.
+- **Booth-operator safety:** claim anti-mistap plus a claim guard
+  against Enter-spam, custom English confirmation popups, KOTH queue
+  removal operator-only, operator panel closed completely mid-match,
+  and an operator gamepad tester. Gamepad logic is mock-tested; a
+  physical stick has never been tested.
+- **Never looks frozen, never traps you:** landscape and portrait
+  layouts tidied, crowd and spin wheel keep moving in reduced motion,
+  weak phones auto-enable reduced motion, fullscreen is manual only,
+  and tapping the attract screen no longer starts a match by accident.
+  There is no phone-controller mode in rev176 (the rev165–rev168
+  prototype was removed in rev169); the booth stays one screen,
+  offline, keyboard / touch / gamepad.
+- **Verified:** each rev144–rev176 step headless in Chromium with the
+  counts recorded in TESTING.md (rev176 itself 14/14 PASS, 0 JS
+  errors), plus solo finger-playtests by the builder. Screenshots:
+  `docs/screenshots/rev176-booth-attract.png`, `rev176-call.png`,
+  `rev176-beat.png`, `rev176-board.png`, `rev176-circle.png`.
+
+### History — what changed in v9.3.0
 
 - **A surprise in every match:** each match draws one wild card (DOUBLE
   HYPE, SPEED UP (base difficulty +10 BPM), GOLD FEVER, SILENT NIGHT or HYPE STORM) that
@@ -305,7 +349,8 @@ Play it here, no install: https://ilhambuilds.github.io/hype-call/
 ### Links
 
 - Play: https://ilhambuilds.github.io/hype-call/
-- Trailer: https://youtu.be/gigHS5oG594
-- AI Workflow Story: https://youtu.be/wOolnYhb4RA
+- Booth mode: https://ilhambuilds.github.io/hype-call/?booth=1
+- Trailer: https://youtu.be/rPvB1E7mz8Q
+- AI Workflow Story: https://youtu.be/iFzL-fE51-0
 - Logic tests: `TESTING.md`
 - Design decisions: `docs/DESIGN_DECISIONS.md`

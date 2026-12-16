@@ -1,15 +1,16 @@
-# Verification — HYPE CALL rev177 current live + historical audits
+# Verification — HYPE CALL rev185 current live + historical audits
 
-Current live build: game **v9.4.3 rev177** + coach card **rev140**
-(15 December 2026), with service-worker cache **rev177**, index md5
-`104076eb53345e76adbbb1609ed9e08c`. No stranger
+Current live build: game **v9.4.3 rev185** + coach card **rev140**
+unchanged (16 December 2026), with service-worker cache **rev185**,
+index md5 `c6e684344b6ff970a9f8365fbcbe6b5a` (version meta
+`9.4.3-rev185`). The rev178–rev185 preview chain went live together. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev144–rev177 verification (15 December 2026)
+## Current rev144–rev185 verification (16 December 2026)
 
-The rev144–rev177 chain was verified revision by revision in headless
+The rev144–rev185 chain was verified revision by revision in headless
 Chromium (desktop, phone portrait 390x844 and phone landscape 844x390)
 before this push: early/late feedback, claim guard against rapid-Enter
 duplication, operator-only KOTH queue removal, operator panel locked
@@ -17,11 +18,39 @@ mid-match, Circle Drop mirrored colour lanes, Arrow Dance mirror,
 gamepad tester (mock pads only — a physical stick has not been tested),
 portrait/landscape layout with no overlap, crowd and spin wheel alive
 under reduce motion, Arrow/Circle early catch, CPU EASY rebalance and
-the Classic spam penalty, and the rev177 PERFORMANCE AUTO / FULL
+the Classic spam penalty, the rev177 PERFORMANCE AUTO / FULL
 judge toggle (AUTO default weak-phone safe, FULL forces full
-particles). Each revision report records its own check count; the
-rev176 spin check passed 14/14 and the rev177 performance check
-passed 60/60, both with 0 JS errors and 0 native dialogs. See TESTING.md for the per-revision numbers.
+particles), and the rev178–rev185 chain: audit fixes (HOW TO PLAY
+keyboard/gamepad skip after 1 s, solo CPU loss CPU WINS / TRY AGAIN,
+winners-only leaderboard, FOXY bubble hidden on wheel/reveal/end,
+desktop QR clear of REMATCH/CONTINUE); KOTH pending-challenger delete
+fix, Classic spam re-simulation (300 ms spam vs EASY 100% to 12%),
+Arrow HARD CPU no longer inverted, visitor cannot undo operator
+PERFORMANCE FULL, attract queue overlap 0, corrupt localStorage
+sanitised, QUEUE FULL, portrait board whole; attract/end overlap
+fixed, KOTH rematch disabled while champion/queue live, slimmer
+landscape long notes, and **Arrow Dance and Circle Drop PC /
+booth-monitor only** with phones (portrait and landscape, including
+`?arrow=1` / `?circle=1`) forced to Classic Tap and phone rows
+labelled PC ONLY; FOXY KOTH voice no longer cut off with the beat
+waiting for her voice; winner-first CSV rounds with old-data
+migration, no black landscape side columns, ARENA POSTER clear of
+FOXY; warmer match chiptune (5600 Hz filter, no octave sparkle,
+eighth-note arp, BPM 100/120/140 and sudden death 160 unchanged);
+disco gated to PERFORMANCE FULL / full desktop booth and clean from
+the first frame in LOW/POTATO/reduce-motion/phone AUTO; and rev185
+card text not doubled, no PERFECT behind attract panels, portrait
+NEXT DUEL whole, plus the phone-lag fix (phone AUTO/LOW DPR cap 1.0,
+shadowBlur off, background rebuild at most 30/s; 4x CPU-throttled AUTO
+landscape attract 12.8 to 19.7 fps, beat 16.6 to 26.0 fps; FULL/PC
+not reduced). Each revision report records its own check count; the
+rev176 spin check passed 14/14, the rev177 performance check passed
+60/60, and rev185 passed **115 pass, 0 fail, 0 JS errors**. Honest
+limits: headless is not a physical phone, gamepad evidence is
+mock-only with a physical stick untested, the QR card is a
+client-side souvenir rather than prize proof, playtesting is solo by
+Ilham, and there is no phone-controller mode. See TESTING.md for the
+per-revision numbers.
 
 ## Previous rev142/rev143 verification (14 December 2026)
 
@@ -47,7 +76,9 @@ node tests/sim-booth-rev143.mjs
   desktop Arrow at HARD keep beat input inactive during CALL, show the
   dimmed GET READY preview, reveal in the same layout, then register
   simultaneous multi-touch in BEAT. Phone BEAT pads form a d-pad cross at
-  57x48 px per pad. ALL PASS, 0 JS/page errors.
+  57x48 px per pad. ALL PASS, 0 JS/page errors. (Historical: since
+  rev180 Arrow/Circle are PC / booth-monitor only and phones play
+  Classic Tap only.)
 - **Rev143 booth hardening:** six visitor Settings rows are disabled
   `OPERATOR ONLY`; tapping them does not change booth mode, sound, URL or
   storage. Settings/pause/operator idle screens warn STILL THERE and

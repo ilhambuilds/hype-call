@@ -1,9 +1,11 @@
-# Testing — HYPE CALL (game rev177 current live + coach card rev140)
+# Testing — HYPE CALL (game rev185 current live + coach card rev140)
 
-> Current live build: game **v9.4.3 rev177** (index md5
-> `104076eb53345e76adbbb1609ed9e08c`) + coach card **rev140** unchanged
-> (15 December 2026), with service-worker cache **rev177**. Current
-> rev144–rev177 verification is directly below; rev142/rev143 follows as
+> Current live build: game **v9.4.3 rev185** (index md5
+> `c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`) +
+> coach card **rev140** unchanged (16 December 2026), with
+> service-worker cache **rev185**. Current rev144–rev185 verification
+> is directly below (the rev178–rev185 preview chain went live together
+> in rev185); rev142/rev143 follows as
 > the previous live record. Booth soak + gamepad verification from
 > rev140/rev141 are at the end of this file as history. Sections dated
 > 3–7 December 2026 are the historical record of the v9.3.0 / rev14–rev29
@@ -18,11 +20,11 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev144–rev177 (14–15 December 2026)
+## Current verification — rev144–rev185 (14–16 December 2026)
 
 Each revision was verified headless (Playwright Chromium, phone and/or
 desktop as stated) in its preview before joining the chain that became
-rev177. Counts below are exactly the counts in each revision's report;
+rev185. Counts below are exactly the counts in each revision's report;
 where a report states ALL PASS without a count, no count is invented.
 
 - **rev144–rev148:** EARLY/LATE feedback (GOOD · EARLY/LATE, EARLY/LATE
@@ -55,11 +57,13 @@ where a report states ALL PASS without a count, no count is invented.
   glow distinct from yellow, operator gamepad tester (**65/65 PASS**) —
   0 JS errors. Gamepad tester checks use mocked pads.
 - **rev165–rev168:** phone-controller prototype only. It was **removed
-  in rev169** and is not in rev177; no phone-controller claim is made.
+  in rev169** and is not in rev185; no phone-controller claim is made.
 - **rev169:** phone controller removed completely (no menu, room QR,
   relay or websocket strings in the file), Circle/Arrow phone pads in a
   row aligned exactly under their lanes (pad/lane centres identical,
-  0 px difference) — all checks PASS after the solo rerun, 0 JS errors.
+  0 px difference; superseded by rev180 PC-only Arrow/Circle, phones
+  forced to Classic Tap) — all checks PASS after the solo rerun,
+  0 JS errors.
 - **rev170 / rev171 / rev172 / rev173:** landscape fix, manual-only
   fullscreen, weak-phone auto reduced motion (**28/28 PASS**); crowd
   keeps moving in reduced motion (**16/16 PASS**); landscape neat + tap
@@ -83,7 +87,54 @@ where a report states ALL PASS without a count, no count is invented.
   `47597a3dd2622cfab67156f8880dd7e3` (version meta rev176),
   service-worker cache rev176, card.html rev140 unchanged.
 
-- **rev177 (current live):** Settings `PERFORMANCE: AUTO / FULL`
+- **rev178 (audit fixes):** HOW TO PLAY can be skipped with keyboard or
+  gamepad after 1 second; a solo CPU loss reads CPU WINS / TRY AGAIN and
+  the leaderboard lists winners only, so 0-win entries are hidden; the
+  FOXY bubble stays hidden during the wheel, reveal and end screens; on
+  desktop the QR no longer covers REMATCH / CONTINUE.
+- **rev179 (KOTH and booth hardening):** fixed a fatal KOTH bug where
+  deleting a pending challenger could break the queue; Classic Tap spam
+  was re-simulated (300 ms spam against EASY drops from 100% to 12% win
+  rate); Arrow Dance HARD CPU is no longer inverted; a booth visitor
+  cannot turn off the operator's PERFORMANCE FULL choice through reduce
+  motion or by leaving kiosk fullscreen; attract queue overlap is 0;
+  corrupt localStorage is sanitised instead of crashing; a full queue
+  reads QUEUE FULL; the portrait board stays whole.
+- **rev180 (Arrow/Circle PC-only):** attract and end-screen overlap is
+  fixed in landscape and portrait; KOTH REMATCH is disabled while a
+  champion or queue is live; long notes are slimmer in landscape;
+  **Arrow Dance and Circle Drop are PC / booth-monitor only** — phones in
+  portrait or landscape are forced to Classic Tap, including direct
+  `?arrow=1` / `?circle=1` links, and phone Settings/operator rows label
+  Arrow/Circle PC ONLY and stay locked. Phone Arrow/Circle pads from
+  earlier revisions are superseded by rev180 and are not a current
+  feature.
+- **rev181 (FOXY voice):** FOXY's KOTH voice line is no longer cut off;
+  the beat waits for her voice to finish.
+- **rev182 (CSV and layout):** CSV rounds are always exported
+  winner-first under a `rounds (winner first)` header, with older saved
+  data migrated; black side columns in landscape are gone; the ARENA
+  POSTER no longer covers FOXY.
+- **rev183 (warmer chiptune):** match chiptune runs through a warmer
+  5600 Hz filter, the octave sparkle is removed and the arp plays
+  eighth notes; tempo is unchanged (EASY 100, NORMAL 120, HARD 140,
+  sudden death 160 BPM).
+- **rev184 (disco gate):** disco effects run only in PERFORMANCE FULL
+  or full desktop booth mode; LOW / POTATO / reduce-motion / phone AUTO
+  are clean from the first frame.
+- **rev185 (playtest fixes and phone lag):** ARENA POSTER / ILH card
+  text is no longer doubled, the PERFECT pop no longer shows behind the
+  attract panels, and portrait NEXT DUEL is no longer cut off. The
+  phone-lag cause was an oversized canvas DPR: phone AUTO/LOW now caps
+  DPR at 1.0, disables shadowBlur and rebuilds the background at most
+  30 times per second (4x CPU-throttled AUTO landscape: attract
+  12.8 to 19.7 fps, beat 16.6 to 26.0 fps). PERFORMANCE FULL and PC are
+  not reduced. Verified headless **115 pass, 0 fail, 0 JS errors**.
+  Honest limits: headless is not a physical phone, gamepad evidence is
+  mock-only with a physical stick untested, the QR card is a
+  client-side souvenir rather than prize proof, playtesting is solo by
+  Ilham, and there is no phone-controller mode.
+- **rev177:** Settings `PERFORMANCE: AUTO / FULL`
   judge toggle — AUTO default keeps weak-phone auto reduced motion
   and particles off; FULL forces full particles/effects, saved across
   reload, adaptive tier cannot lower it; booth visitors locked
@@ -579,7 +630,7 @@ the builder does not own one; that limit is stated, not hidden.
   headless numbers above are not a substitute. The gamepad logic is
   mock-tested (including the rev164 operator tester); a physical stick
   has never been tested.
-- There is no phone-controller mode in rev177 (prototype rev165–rev168
+- There is no phone-controller mode in rev185 (prototype rev165–rev168
   removed in rev169), and reduced motion keeps the crowd and spin wheel
   moving by design while heavy effects stay trimmed.
 - Clearing site data deletes the local leaderboard/KOTH state;

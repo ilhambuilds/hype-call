@@ -1,15 +1,16 @@
-# Release notes draft — HYPE CALL v9.4.3 rev177 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.4.3 rev185 (DRAFT ONLY, do not publish yet)
 
 > This file is a draft for the GitHub Release. Nothing here has been
 > published. Create the Release on GitHub only when the author approves.
-> Current build: game **v9.4.3 rev177** (15 December 2026, index md5
-> `104076eb53345e76adbbb1609ed9e08c`, service-worker cache rev177) +
+> Current build: game **v9.4.3 rev185** (16 December 2026, index md5
+> `c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
+> service-worker cache rev185) +
 > coach card **rev140** unchanged. The v9.3.0 notes further down are
 > kept as history.
 
 ## Title
 
-HYPE CALL v9.4.3 rev177 — 2-player offline rhythm duel built to hype event booths
+HYPE CALL v9.4.3 rev185 — 2-player offline rhythm duel built to hype event booths
 
 ## Body
 
@@ -23,12 +24,62 @@ leaderboard for the booth. Play it here, no install:
 https://ilhambuilds.github.io/hype-call/ (booth mode `?booth=1`,
 second-monitor board `?board=1`).
 
-### What changed in rev144–rev177 (current)
+### What changed in rev178–rev185 (current, 16 December 2026)
+
+The rev178–rev185 preview chain goes live together in rev185 (index md5
+`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
+service-worker cache rev185, card.html rev140 unchanged).
+
+- **Audit and KOTH hardening (rev178–rev179):** HOW TO PLAY skips with
+  keyboard/gamepad after 1 s; solo CPU loss reads CPU WINS / TRY AGAIN
+  with a winners-only leaderboard (0-win entries hidden); FOXY bubble
+  hidden on wheel/reveal/end; desktop QR clear of REMATCH/CONTINUE.
+  Fixed the fatal KOTH pending-challenger delete; Classic spam
+  re-simulated (300 ms spam vs EASY 100% to 12%); Arrow HARD CPU no
+  longer inverted; visitors cannot undo operator PERFORMANCE FULL via
+  reduce motion or leaving kiosk fullscreen; attract queue overlap 0;
+  corrupt localStorage sanitised; QUEUE FULL; portrait board whole.
+- **Arrow Dance and Circle Drop are PC / booth-monitor only (rev180):**
+  phones in portrait or landscape are forced to Classic Tap, including
+  `?arrow=1` / `?circle=1` links, with phone Settings/operator rows
+  labelled PC ONLY and locked. Attract/end overlap fixed in both
+  orientations, KOTH rematch disabled while champion/queue is live,
+  landscape long notes slimmer.
+- **Voice, CSV, music, disco (rev181–rev184):** FOXY's KOTH voice is
+  not cut off and the beat waits for her; CSV rounds always export
+  winner-first (`rounds (winner first)` header, old data migrated),
+  black landscape side columns gone, ARENA POSTER clear of FOXY;
+  warmer match chiptune (5600 Hz filter, octave sparkle removed,
+  eighth-note arp; BPM EASY 100 / NORMAL 120 / HARD 140 / sudden 160
+  unchanged); disco only in PERFORMANCE FULL / full desktop booth,
+  clean from the first frame in LOW/POTATO/reduce-motion/phone AUTO.
+  Menu/trailer backsound remains "Chip Tune Beat" by lotsofsounds
+  (CC0, not an original Ilham/Jolly track — see `CREDITS.md`); match
+  chiptune is original WebAudio.
+- **Playtest fixes and phone lag (rev185):** ARENA POSTER / ILH card
+  text not doubled, PERFECT pop gone from behind attract panels,
+  portrait NEXT DUEL not cut off. Phone lag traced to oversized canvas
+  DPR: phone AUTO/LOW caps DPR at 1.0, shadowBlur off, background
+  rebuild at most 30/s (4x CPU-throttled AUTO landscape attract 12.8 to
+  19.7 fps, beat 16.6 to 26.0 fps; PERFORMANCE FULL and PC not
+  reduced).
+- **Verified:** rev185 headless **115 pass, 0 fail, 0 JS errors**, plus
+  the per-revision rev178–rev184 checks in TESTING.md. Honest limits:
+  headless is not a physical phone, gamepad is mock-tested only
+  (physical stick untested), the QR card is a client-side souvenir
+  rather than prize proof, playtesting is solo by Ilham, and there is
+  no phone-controller mode. Screenshots:
+  `docs/screenshots/rev185-booth-attract.png`, `rev185-call.png`,
+  `rev185-beat.png`, `rev185-board.png`, `rev185-circle.png`.
+
+### What changed in rev144–rev177
 
 - **Three official beat styles:** Classic Tap, Arrow Dance (mirrored
   four-arrow lanes) and **Circle Drop** (mirrored red / yellow / green /
-  blue lanes, long holds, gold glow distinct from yellow). Phone pads
-  sit four in a row aligned exactly under their lanes.
+  blue lanes, long holds, gold glow distinct from yellow). (At the
+  time phone pads sat four in a row under their lanes; since rev180
+  Arrow/Circle are PC / booth-monitor only and phones play Classic
+  Tap only.)
 - **Timing you can learn:** GOOD · EARLY / GOOD · LATE feedback, clearer
   visual hierarchy, thick yellow hit line, bigger notes, slim long-note
   capsules, and an Arrow/Circle early catch up to 190 ms before the
@@ -54,14 +105,12 @@ second-monitor board `?board=1`).
   AUTO / FULL lets a judge force full particles on a phone (AUTO
   default stays weak-phone safe), fullscreen is manual only,
   and tapping the attract screen no longer starts a match by accident.
-  There is no phone-controller mode in rev177 (the rev165–rev168
+  There is no phone-controller mode in rev185 (the rev165–rev168
   prototype was removed in rev169); the booth stays one screen,
   offline, keyboard / touch / gamepad.
 - **Verified:** each rev144–rev177 step headless in Chromium with the
   counts recorded in TESTING.md (rev176 14/14 PASS, rev177 60/60 PASS, 0 JS
-  errors), plus solo finger-playtests by the builder. Screenshots:
-  `docs/screenshots/rev176-booth-attract.png`, `rev176-call.png`,
-  `rev176-beat.png`, `rev176-board.png`, `rev176-circle.png`.
+  errors), plus solo finger-playtests by the builder.
 
 ### History — what changed in v9.3.0
 
@@ -161,7 +210,7 @@ second-monitor board `?board=1`).
   served after one reload; with the server down, the game still loaded
   from cache. The coach card (card.html) is still never cached.
 - **Menu music before you play** (rev21): the attract/menu screen now has
-  its own track — Chip Tune Beat, a CC0 chiptune beat (1:55, 117 BPM),
+  its own track — "Chip Tune Beat" by lotsofsounds, a CC0 chiptune beat (1:55, 117 BPM, not an original Ilham/Jolly track),
   free with no attribution — so the menu feels as hyped as the match.
   It only starts after your first tap (browsers forbid sounding audio
   before a gesture), loops while you browse the menu, stops the moment a

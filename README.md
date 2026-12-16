@@ -18,16 +18,16 @@ Event Mini Game**.
 - 🎬 **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
 - 🤖 **AI Workflow Story:** https://youtu.be/iFzL-fE51-0
 
-![HYPE CALL rev176 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev176-booth-attract.png)
+![HYPE CALL rev185 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev185-booth-attract.png)
 
-| ![rev176 CALL phase with counter-triangle badge](docs/screenshots/rev176-call.png) | ![rev176 BEAT phase](docs/screenshots/rev176-beat.png) | ![rev176 second-monitor leaderboard](docs/screenshots/rev176-board.png) |
+| ![rev185 CALL phase with counter-triangle badge](docs/screenshots/rev185-call.png) | ![rev185 BEAT phase](docs/screenshots/rev185-beat.png) | ![rev185 second-monitor leaderboard](docs/screenshots/rev185-board.png) |
 |---|---|---|
-| CALL phase (rev176) | BEAT phase (rev176) | Leaderboard board (rev176) |
+| CALL phase (rev185) | BEAT phase (rev185) | Leaderboard board (rev185) |
 
-![rev176 Circle Drop beat style](docs/screenshots/rev176-circle.png)
+![rev185 Circle Drop beat style](docs/screenshots/rev185-circle.png)
 
-Screenshots above are real gameplay captured from the rev176 build
-(15 December 2026, index md5 `47597a3dd2622cfab67156f8880dd7e3`): the booth
+Screenshots above are real gameplay captured from the rev185 build
+(16 December 2026, index md5 `c6e684344b6ff970a9f8365fbcbe6b5a`): the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge, the BEAT phase, the second-monitor leaderboard, and Circle Drop,
 the official third beat style. Earlier captures remain in `docs/` as
@@ -39,14 +39,17 @@ history.
    account, no download.
 2. Tap PLAY, type your 3-letter arcade initials.
 3. Pick a CALL — RUSH, FAKE or HOLD — then tap the beat pads exactly on
-   the yellow line (Classic Tap, Arrow Dance or Circle Drop).
+   the yellow line (Classic Tap on phones; Arrow Dance and Circle Drop
+   are PC / booth-monitor only, phones always play Classic Tap).
 4. Win 3 rounds to become Coach of the Booth.
 
-Current live build: **v9.4.3 rev177** (game, index md5
-`104076eb53345e76adbbb1609ed9e08c`) + coach card **rev140** (unchanged) —
-one self-contained HTML file, about **4.0 MB** (4,040,483 bytes), plus
-`sw.js` (service-worker cache **rev177**), `manifest.webmanifest` and
-`card.html` (~362 KB). The public live links above serve rev177. Once
+Current live build: **v9.4.3 rev185** (game, 16 December 2026, index md5
+`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`) + coach
+card **rev140** (unchanged) — one self-contained HTML file, about
+**4.1 MB** (4,055,301 bytes), plus `sw.js` (service-worker cache
+**rev185**), `manifest.webmanifest` and `card.html` (~362 KB). The
+public live links above serve rev185, which brings the whole
+rev178–rev185 preview chain live at once. Once
 loaded it needs no internet to play.
 
 ## How to play
@@ -134,8 +137,10 @@ itself while nobody is playing.
   patterns (the 5 bouncy tracks, Drive / Groove / Hero / Night, and the
   ORIGINAL sudden-death track) stay in the pause-menu SONG picker
   (AUTO + 25 entries), which overrides everything; sudden death keeps
-  the ORIGINAL track. Menu / attract music is the
-  CC0 track "Chip Tune Beat" — see `CREDITS.md`.
+  the ORIGINAL track. Menu / attract and trailer backsound is "Chip Tune Beat" by
+  lotsofsounds (CC0) — it is not an original Ilham/Jolly track; see
+  `CREDITS.md`. The match chiptune is original WebAudio synthesized
+  by the game code.
 - **King of the Hill:** the winner stays as champion, the loser is replaced
   by the next challenger in the queue — built for the event floor. Up to 8
   coaches can join the queue from the name screen; after the end screen
@@ -147,7 +152,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev177):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev185):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats. Rarity gates (rev128, earned not given): ROOKIE
   CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
@@ -208,7 +213,7 @@ itself while nobody is playing.
   score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (service-worker cache rev177; index.html +
+  `card.html` is cached too (service-worker cache rev185; index.html +
   card.html are network-first, the manifest cache-first), so a previously
   opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -244,7 +249,7 @@ itself while nobody is playing.
   release, after the tab becomes visible again, and on the next booth
   input. Rev143 also fixes FOXY's solo-CPU call-streak
   counter so two lost CALLs in a row trigger her contextual line.
-- **Rev144–rev177 chain (current):** EARLY/LATE timing feedback and a
+- **Rev144–rev185 chain (current):** EARLY/LATE timing feedback and a
   clearer visual hierarchy (rev144–rev145); claim anti-mistap confirmation
   plus a claim guard so Enter-spam cannot duplicate or skip the initials
   claim (rev146, rev159); the offline arena-poster photo card above
@@ -262,10 +267,11 @@ itself while nobody is playing.
   that reads distinctly from the yellow lane (rev162–rev164), with
   **Arrow Dance mirrored** the same way so both lanes differ but stay
   fair (rev163) and an operator **gamepad tester** (rev164); phone pads
-  for Circle and Arrow sit four in a row aligned exactly under their
-  lanes (rev169); landscape and portrait layouts are tidied with no
+  for Circle and Arrow sat four in a row aligned exactly under their
+  lanes (rev169, superseded by rev180 below: Arrow/Circle are now
+  PC / booth-monitor only and phones are forced to Classic Tap); landscape and portrait layouts are tidied with no
   overlap and no squashing (rev170, rev172–rev173, rev175), the crowd
-  (rev171) and spin wheel (rev176) keep moving in reduced motion, weak
+  (rev171) and spin wheel (since rev176) keep moving in reduced motion, weak
   phones auto-enable reduced motion, fullscreen is manual only
   (rev170), attract taps no longer start initials by accident, the
   yellow hit line is thick and notes are bigger (rev173), long-note
@@ -274,13 +280,22 @@ itself while nobody is playing.
   spam carries the escalating penalty above (rev175), and Settings
   `PERFORMANCE: AUTO / FULL` lets a judge force full particles on a
   phone while AUTO (default) keeps weak phones safe (rev177; booth
-  visitors locked OPERATOR ONLY). There is **no
-  phone-controller mode** in rev177: the rev165–rev168 prototype was
+  visitors locked OPERATOR ONLY). The rev178–rev185 preview chain then
+  landed together in rev185: audit and KOTH/booth hardening (rev178–
+  rev179), Arrow Dance and Circle Drop became **PC / booth-monitor
+  only** with phones forced to Classic Tap (rev180), FOXY's KOTH voice
+  is no longer cut off (rev181), winner-first CSV rounds (rev182),
+  warmer match chiptune (rev183), disco gated to PERFORMANCE FULL /
+  full desktop booth (rev184), and playtest fixes plus the phone-lag
+  DPR cap (rev185; see Tests). There is **no
+  phone-controller mode** in rev185: the rev165–rev168 prototype was
   removed in rev169, so the booth stays one screen with
   keyboard / touch / gamepad and needs no internet.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
   panel, with the event name in the filename, in metadata rows and in a
-  leading `event` column on both tables.
+  leading `event` column on both tables. Rounds are always exported
+  winner-first under a `rounds (winner first)` header (rev182), and
+  older saved data is migrated to that order.
 - **One link, both modes (rev134, hardened in rev143):** standard-mode
   Settings has a top `MODE: STANDARD / MODE: BOOTH (EVENT)` switch — booth
   and standard live in the same game file and the same link, switching live
@@ -344,19 +359,24 @@ itself while nobody is playing.
   no physical-pad claim is made.
 - **Three beat styles — Classic Tap / Arrow Dance / Circle Drop:**
   Settings `BEAT STYLE: CLASSIC TAP / ARROW DANCE / CIRCLE DROP`
-  (saved, or `?arrow=1` / `?circle=1`; in booth mode staff set it from
-  the operator panel). Classic Tap stays the default. Arrow Dance
+  (saved, or `?arrow=1` / `?circle=1` on PC / booth monitor; in booth
+  mode staff set it from the operator panel). Classic Tap stays the
+  default and is the only style on phones. Arrow Dance
   (rev135, mirrored in rev163): arrows (left / up / down / right) in
   four columns per lane with receptors on the yellow line; the two
-  lanes are mirrored so they differ but stay fair. PC: P1 WASD vs P2
-  arrow keys; phone: four arrow pads per coach in a row aligned exactly
-  under their lanes, multi-touch. A wrong arrow in the window is
+  lanes are mirrored so they differ but stay fair. PC / booth monitor
+  only (since rev180): P1 WASD vs P2 arrow keys. Phones cannot select
+  Arrow Dance — portrait and landscape phones are forced to Classic
+  Tap, including `?arrow=1` links, and the phone row reads PC ONLY. A wrong arrow in the window is
   WRONG (-60, combo breaks); golden notes stay golden. Circle Drop
   (rev162–rev164, official third style): coloured circles (red /
   yellow / green / blue, P2 mirrored) fall to ring receptors, with long
-  holds to keep pressed and a distinct gold glow on golden notes; PC:
-  P1 A / S / D / F vs P2 H / J / K / L; phone: four coloured pads per
-  coach in a row aligned exactly under their lanes.
+  holds to keep pressed and a distinct gold glow on golden notes;
+  PC / booth monitor only (since rev180): P1 A / S / D / F vs
+  P2 H / J / K / L. Phones cannot select Circle Drop — portrait and
+  landscape phones are forced to Classic Tap, including `?circle=1`
+  links, and the phone row reads PC ONLY. Earlier phone Arrow/Circle
+  pads are superseded, not current.
 - **Performance AUTO / FULL (rev177):** Settings `PERFORMANCE: AUTO`
   (default) keeps the adaptive behaviour below — weak phones get auto
   reduced motion and no decorative particles, crowd and spin wheel
@@ -382,11 +402,11 @@ itself while nobody is playing.
   left-stick flick; menus cross/A select, circle/B back, d-pad
   navigate, Start pause/settings. Plug in over USB or pair Bluetooth
   (PC + Android); the PAD CONNECTED popup confirms the pad.
-- Arrow Dance style: P1 beat = W / A / S / D, P2 beat =
-  arrow keys; on touch, four arrow pads per coach in a row under the lanes.
-- Circle Drop style: P1 beat = A / S / D / F, P2 beat = H / J / K / L
-  (hold for long notes); on touch, four coloured pads per coach in a row
-  under the lanes. Gamepad logic is mock-tested; a physical stick has
+- Arrow Dance style (PC / booth monitor only): P1 beat = W / A / S / D,
+  P2 beat = arrow keys. Phones always play Classic Tap.
+- Circle Drop style (PC / booth monitor only): P1 beat = A / S / D / F,
+  P2 beat = H / J / K / L (hold for long notes). Phones always play
+  Classic Tap. Gamepad logic is mock-tested; a physical stick has
   never been tested.
 - `Space` / `Enter`: start, skip, continue.
 - `H`: how to play. `T`: change theme.
@@ -406,21 +426,24 @@ itself while nobody is playing.
   stay in the SONG picker, and the ORIGINAL track plays sudden death —
   square lead + bass + beatbox drums, scheduled in 20-beat
   chunks at the difficulty BPM);
-  the menu track is the one embedded recording (CC0, see `CREDITS.md`);
+  the menu track is the one embedded recording ("Chip Tune Beat" by
+  lotsofsounds, CC0, not an original Ilham/Jolly track — see
+  `CREDITS.md`), while the match chiptune is original WebAudio;
   FOXY's lines are embedded voice clips (83 blobs + menu track); all sound
   effects are synthesized. No audio files are fetched at runtime.
 - **Data:** leaderboard, King of the Hill queue, the booth day board
   (a same-day results board, not a Daily mode), settings and
   streaks live in `localStorage` on the booth device — no server, no
   account. Clearing site data wipes the booth leaderboard.
-- **Beat pads on phones + FOXY crown (rev142, pads reworked rev169):**
-  the pads are already visible during the CALL phase as a dimmed GET
-  READY preview in the exact BEAT position, so fingers can get set
-  before the beat starts (Classic Tap shows its BEAT button dimmed
-  during CALL the same way). Since rev169 the four Arrow Dance and
-  Circle Drop pads per coach on portrait phones sit in one row aligned
-  exactly under their lanes (red under red, yellow under yellow),
-  replacing the rev142 d-pad cross. On the winner end
+- **Beat pads + FOXY crown (rev142, pads reworked rev169, PC-only
+  rev180):** the pads are already visible during the CALL phase as a
+  dimmed GET READY preview in the exact BEAT position, so fingers can
+  get set before the beat starts (Classic Tap shows its BEAT button
+  dimmed during CALL the same way). The rev169 phone Arrow/Circle pads
+  were superseded in rev180: Arrow Dance and Circle Drop are now
+  PC / booth-monitor only and phones (portrait and landscape, including
+  `?arrow=1` / `?circle=1`) are forced to Classic Tap, with phone
+  Settings/operator rows labelled PC ONLY and locked. On the winner end
   screen FOXY holds a small golden pixel crown in her free hand.
 - **Booth hardening (rev143, operator safety rev158–rev161):** booth
   visitor Settings are locked `OPERATOR ONLY` for
@@ -441,7 +464,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version:
-  `rev177`.
+  `rev185`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -457,14 +480,63 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev144–rev177 + card rev140 (15 December 2026).
-Rev177 is the current public live build (index md5
-`104076eb53345e76adbbb1609ed9e08c`, service-worker cache rev177,
-card.html still rev140). The rev144–rev177 checks below are the
+ships. Latest numbers, rev144–rev185 + card rev140 (16 December 2026).
+Rev185 is the current public live build (index md5
+`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
+service-worker cache rev185, card.html still rev140 unchanged), bringing
+the rev178–rev185 preview chain live at once. The rev144–rev185 checks
+below are the
 preview-chain headless runs recorded in each revision's report; no new
 check counts are claimed beyond those reports.
 
-- **rev177 (game, current live):** Settings `PERFORMANCE: AUTO / FULL`
+- **rev178 (audit fixes):** HOW TO PLAY can be skipped with keyboard or
+  gamepad after 1 second; a solo CPU loss reads CPU WINS / TRY AGAIN and
+  the leaderboard lists winners only, so 0-win entries are hidden; the
+  FOXY bubble stays hidden during the wheel, reveal and end screens; on
+  desktop the QR no longer covers REMATCH / CONTINUE.
+- **rev179 (KOTH and booth hardening):** fixed a fatal KOTH bug where
+  deleting a pending challenger could break the queue; Classic Tap spam
+  was re-simulated (300 ms spam against EASY drops from 100% to 12% win
+  rate); Arrow Dance HARD CPU is no longer inverted; a booth visitor
+  cannot turn off the operator's PERFORMANCE FULL choice through reduce
+  motion or by leaving kiosk fullscreen; attract queue overlap is 0;
+  corrupt localStorage is sanitised instead of crashing; a full queue
+  reads QUEUE FULL; the portrait board stays whole.
+- **rev180 (Arrow/Circle PC-only):** attract and end-screen overlap is
+  fixed in landscape and portrait; KOTH REMATCH is disabled while a
+  champion or queue is live; long notes are slimmer in landscape;
+  **Arrow Dance and Circle Drop are PC / booth-monitor only** — phones in
+  portrait or landscape are forced to Classic Tap, including direct
+  `?arrow=1` / `?circle=1` links, and phone Settings/operator rows label
+  Arrow/Circle PC ONLY and stay locked. Phone Arrow/Circle pads from
+  earlier revisions are superseded by rev180 and are not a current
+  feature.
+- **rev181 (FOXY voice):** FOXY's KOTH voice line is no longer cut off;
+  the beat waits for her voice to finish.
+- **rev182 (CSV and layout):** CSV rounds are always exported
+  winner-first under a `rounds (winner first)` header, with older saved
+  data migrated; black side columns in landscape are gone; the ARENA
+  POSTER no longer covers FOXY.
+- **rev183 (warmer chiptune):** match chiptune runs through a warmer
+  5600 Hz filter, the octave sparkle is removed and the arp plays
+  eighth notes; tempo is unchanged (EASY 100, NORMAL 120, HARD 140,
+  sudden death 160 BPM).
+- **rev184 (disco gate):** disco effects run only in PERFORMANCE FULL
+  or full desktop booth mode; LOW / POTATO / reduce-motion / phone AUTO
+  are clean from the first frame.
+- **rev185 (playtest fixes and phone lag):** ARENA POSTER / ILH card
+  text is no longer doubled, the PERFECT pop no longer shows behind the
+  attract panels, and portrait NEXT DUEL is no longer cut off. The
+  phone-lag cause was an oversized canvas DPR: phone AUTO/LOW now caps
+  DPR at 1.0, disables shadowBlur and rebuilds the background at most
+  30 times per second (4x CPU-throttled AUTO landscape: attract
+  12.8 to 19.7 fps, beat 16.6 to 26.0 fps). PERFORMANCE FULL and PC are
+  not reduced. Verified headless **115 pass, 0 fail, 0 JS errors**.
+  Honest limits: headless is not a physical phone, gamepad evidence is
+  mock-only with a physical stick untested, the QR card is a
+  client-side souvenir rather than prize proof, playtesting is solo by
+  Ilham, and there is no phone-controller mode.
+- **rev177 (game):** Settings `PERFORMANCE: AUTO / FULL`
   so a judge can force full particles and effects on a phone; AUTO
   (default) keeps weak phones in auto reduced motion with particles
   off, FULL is an explicit saved choice (booth visitors locked
@@ -501,7 +573,8 @@ check counts are claimed beyond those reports.
 - **rev169 (game):** phone-controller prototype (rev165–rev168) removed
   completely — no phone-controller menu, room QR, relay or websocket in
   the file — and Circle/Arrow phone pads aligned in a row exactly under
-  their lanes (pad/lane centres identical, 0 px difference). Headless
+  their lanes (pad/lane centres identical, 0 px difference; those phone
+  pads were later superseded by rev180 PC-only Arrow/Circle). Headless
   phone + desktop, all checks PASS after the solo rerun, **0 JS errors**.
 - **rev162–rev164 (game):** Circle Drop prototype (**32/32 PASS**),
   mirrored Circle + mirrored Arrow Dance (**50/50 PASS**), coloured
@@ -587,7 +660,9 @@ check counts are claimed beyond those reports.
   `?low=1` override kept); Settings MODE switch booth/standard in one
   link, live without reload and saved; optional Arrow Dance beat
   style (identical arrow chart both lanes, WASD vs arrow keys on PC,
-  four touch pads per coach on phone, wrong arrow = WRONG -60,
+  four touch pads per coach on phone at the time (superseded by rev180
+  PC-only Arrow/Circle; phones now Classic Tap only), wrong arrow =
+  WRONG -60,
   Classic Tap default and regression-checked). Verified headless
   desktop 1920/1366 + phone, **0 JS errors**. Service-worker cache
   rev135.
@@ -847,7 +922,7 @@ cd <repo>           # the game file is index.html at the root
 npm i -D playwright
 npx playwright install chromium
 
-# historical rev142/rev143 regression checks (rev144-rev177 were
+# historical rev142/rev143 regression checks (rev144-rev185 were
 # verified in the preview chain; see the reports summarised above)
 node tests/verify-fox-call-streak.mjs
 node tests/verify-rev142-call-preview.mjs
@@ -880,7 +955,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
    first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
 4. **Operator panel:** tap the top-left corner 5 times quickly. In
-   rev177 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
+   rev185 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
    Circle Drop) and THEME for staff (disabled during a match/end
    screen, and the panel cannot be opened mid-match at all), KOTH
    DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
@@ -925,8 +1000,16 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
   icons, CALL/BEAT/Arrow/Circle inputs, operator tester) is verified
   headless with mocked pads; a physical stick has never been tested.
 - **No phone-controller mode.** The rev165–rev168 prototype was removed
-  in rev169 and is not in rev177; both coaches play on the one booth
+  in rev169 and is not in rev185; both coaches play on the one booth
   screen with keyboard, touch or gamepad.
+- **Arrow Dance and Circle Drop are PC / booth-monitor only (rev180).**
+  Phones in portrait or landscape always play Classic Tap, including
+  direct `?arrow=1` / `?circle=1` links; phone Settings/operator rows
+  label Arrow/Circle PC ONLY and stay locked.
+- **Headless is not a physical phone.** The rev185 phone-lag numbers
+  come from 4x CPU-throttled headless Chromium, not Ilham's physical
+  phone; real-device feel still needs his playtest. The QR coach card
+  is a client-side souvenir, not prize proof.
 - **No stranger-playtest claim.** Validation is solo two-thumb
   playtesting by the builder plus automated audits (1,200 simulated
   matches; rev124 multi-touch 144/144 in `VERIFICATION.md`). Impact
@@ -941,16 +1024,18 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 
 ## Originality
 
-Every character, name, piece of artwork and line of music in HYPE CALL is
-original to this project. **No Riot Games intellectual property is used:**
+Every character, name and piece of artwork in HYPE CALL is original to
+this project, and so is the match chiptune; the one exception is the
+menu/trailer backsound credited below. **No Riot Games intellectual property is used:**
 no League of Legends / Valorant / Team Liquid names, logos, characters or
 assets appear in the game, the repo or the submission materials. "CLOUD9"
 appears only as an arena theme name and in the "CLOUD9 VS CHALLENGER"
 preset — the Cloud9 x JetBrains hackathon's own branding for a free event
 game, with all sprites drawn in-house. FOXY is an original mascot (orange
-fox, pink cap, cyan-pink tracksuit). All match music is synthesized by
-code; the single recorded track is the CC0 menu song credited in
-`CREDITS.md`. No code or assets were copied from another game.
+fox, pink cap, cyan-pink tracksuit). All match music is original chiptune synthesized live by
+WebAudio code; the single recorded track is the menu/trailer backsound
+"Chip Tune Beat" by lotsofsounds (CC0), which is not an original
+Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied from another game.
 
 ## Built with JetBrains
 
@@ -1002,11 +1087,11 @@ code; the single recorded track is the CC0 menu song credited in
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
-- **Rev130–rev177:** built the same honest way — directly by Muse with
+- **Rev130–rev185:** built the same honest way — directly by Muse with
   Claude reviewing/polishing, verified headless per revision and
   playtested solo by the builder on his phone; Junie quota stayed out,
   so no Junie build is claimed for this stretch, and WebStorm inspection
-  (from rev129, below) is the JetBrains IDE evidence. Rev176 is the
+  (from rev129, below) is the JetBrains IDE evidence. Rev185 is the
   current live build; card.html stays rev140.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
@@ -1058,7 +1143,29 @@ code; the single recorded track is the CC0 menu song credited in
 
 ## Revision history (short)
 
-- **rev144–rev177 + card rev140** (14–15 Dec 2026, current): rev144
+- **rev178–rev185 + card rev140** (16 Dec 2026, current): rev178 audit
+  fixes (HOW TO PLAY keyboard/gamepad skip after 1 s, solo CPU loss
+  CPU WINS / TRY AGAIN, winners-only leaderboard, FOXY bubble hidden on
+  wheel/reveal/end, desktop QR clear of REMATCH/CONTINUE); rev179 KOTH
+  pending-challenger delete fix, Classic spam re-simulation (300 ms spam
+  vs EASY 100% to 12%), Arrow HARD CPU no longer inverted, visitor
+  cannot undo operator PERFORMANCE FULL, attract queue overlap 0,
+  corrupt localStorage sanitised, QUEUE FULL, portrait board whole;
+  rev180 attract/end overlap fixed, KOTH rematch disabled while
+  champion/queue live, slimmer landscape long notes, Arrow Dance and
+  Circle Drop PC / booth-monitor only with phones forced to Classic Tap;
+  rev181 FOXY KOTH voice not cut off, beat waits for voice; rev182
+  winner-first CSV rounds with old-data migration, no black landscape
+  side columns, ARENA POSTER clear of FOXY; rev183 warmer chiptune
+  (5600 Hz filter, no octave sparkle, eighth-note arp, BPM unchanged);
+  rev184 disco only in PERFORMANCE FULL / full desktop booth, clean
+  from frame one otherwise; rev185 card text not doubled, no PERFECT
+  behind attract panels, portrait NEXT DUEL whole, phone AUTO/LOW DPR
+  cap 1.0 with shadowBlur off and background rebuild at most 30/s
+  (throttled AUTO landscape attract 12.8 to 19.7 fps, beat 16.6 to
+  26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless.
+  Service-worker cache rev185; card.html rev140 unchanged.
+- **rev144–rev177 + card rev140** (14–15 Dec 2026): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;
   rev147–rev148 polish/audit; rev149–rev152 offline arena-poster photo
   card design B for all named winners; rev153 15 new chiptune tracks
@@ -1139,7 +1246,8 @@ code; the single recorded track is the CC0 menu song credited in
 - **rev23** (6 Dec 2026): 5 rotating recorded tracks — rejected in
   playtest, replaced by rev24.
 - **rev22** (6 Dec 2026): per-difficulty recorded tracks — superseded.
-- **rev21** (6 Dec 2026): "Chip Tune Beat" (CC0) menu music on attract.
+- **rev21** (6 Dec 2026): "Chip Tune Beat" by lotsofsounds (CC0) menu
+  music on attract.
 - **rev20** (6 Dec 2026): service worker network-first so new deploys
   reach cached phones.
 - **rev19** (6 Dec 2026): end screen waits for FOXY's line; per-difficulty

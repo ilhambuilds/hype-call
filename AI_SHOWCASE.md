@@ -2,7 +2,7 @@
 
 *How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
-> **Current build:** game **v9.4.3 rev185** (16 December 2026, index md5 `c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`, service-worker cache rev185) + coach card **rev140** unchanged. The rev178–rev185 preview chain went live together in rev185. The comic below is the 1 December story; the epilogue records honestly how rev14–rev185 were built after Junie's quota ran out.
+> **Current build:** game **v9.4.3 rev186** (16 December 2026, index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`, service-worker cache rev186) + coach card **rev140** unchanged. The rev178–rev185 preview chain went live together in rev185. The comic below is the 1 December story; the epilogue records honestly how rev14–rev185 were built after Junie's quota ran out.
 
 > **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–185 (5–16 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
 

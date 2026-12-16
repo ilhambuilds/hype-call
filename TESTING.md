@@ -1,9 +1,9 @@
 # Testing — HYPE CALL (game rev185 current live + coach card rev140)
 
-> Current live build: game **v9.4.3 rev185** (index md5
-> `c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`) +
+> Current live build: game **v9.4.3 rev186** (index md5
+> `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) +
 > coach card **rev140** unchanged (16 December 2026), with
-> service-worker cache **rev185**. Current rev144–rev185 verification
+> service-worker cache **rev186**. Current rev144–rev185 verification
 > is directly below (the rev178–rev185 preview chain went live together
 > in rev185); rev142/rev143 follows as
 > the previous live record. Booth soak + gamepad verification from

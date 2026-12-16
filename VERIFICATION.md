@@ -1,9 +1,9 @@
 # Verification — HYPE CALL rev185 current live + historical audits
 
-Current live build: game **v9.4.3 rev185** + coach card **rev140**
-unchanged (16 December 2026), with service-worker cache **rev185**,
-index md5 `c6e684344b6ff970a9f8365fbcbe6b5a` (version meta
-`9.4.3-rev185`). The rev178–rev185 preview chain went live together. No stranger
+Current live build: game **v9.4.3 rev186** + coach card **rev140**
+unchanged (16 December 2026), with service-worker cache **rev186**,
+index md5 `8c7b31cbe6cfe4c603148fdded753617` (version meta
+`9.4.3-rev186`). The rev178–rev185 preview chain went live together. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.

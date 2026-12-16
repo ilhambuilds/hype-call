@@ -27,7 +27,7 @@ Event Mini Game**.
 ![rev185 Circle Drop beat style](docs/screenshots/rev185-circle.png)
 
 Screenshots above are real gameplay captured from the rev185 build
-(16 December 2026, index md5 `c6e684344b6ff970a9f8365fbcbe6b5a`): the booth
+(16 December 2026, index md5 `8c7b31cbe6cfe4c603148fdded753617`): the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge, the BEAT phase, the second-monitor leaderboard, and Circle Drop,
 the official third beat style. Earlier captures remain in `docs/` as
@@ -43,12 +43,12 @@ history.
    are PC / booth-monitor only, phones always play Classic Tap).
 4. Win 3 rounds to become Coach of the Booth.
 
-Current live build: **v9.4.3 rev185** (game, 16 December 2026, index md5
-`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`) + coach
+Current live build: **v9.4.3 rev186** (game, 16 December 2026, index md5
+`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) + coach
 card **rev140** (unchanged) — one self-contained HTML file, about
 **4.1 MB** (4,055,301 bytes), plus `sw.js` (service-worker cache
-**rev185**), `manifest.webmanifest` and `card.html` (~362 KB). The
-public live links above serve rev185, which brings the whole
+**rev186**), `manifest.webmanifest` and `card.html` (~362 KB). The
+public live links above serve rev186: rev185 plus three small polish fixes (MORE + glyph instead of a missing-font box, desktop title spacing clear of the JetBrains badge, inline SVG favicon so the console has 0 errors; gameplay unchanged), which brings the whole
 rev178–rev185 preview chain live at once. Once
 loaded it needs no internet to play.
 
@@ -213,7 +213,7 @@ itself while nobody is playing.
   score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (service-worker cache rev185; index.html +
+  `card.html` is cached too (service-worker cache rev186; index.html +
   card.html are network-first, the manifest cache-first), so a previously
   opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -482,8 +482,8 @@ itself while nobody is playing.
 Every version is verified in a real browser (headless Chromium) before it
 ships. Latest numbers, rev144–rev185 + card rev140 (16 December 2026).
 Rev185 is the current public live build (index md5
-`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
-service-worker cache rev185, card.html still rev140 unchanged), bringing
+`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
+service-worker cache rev186, card.html still rev140 unchanged), bringing
 the rev178–rev185 preview chain live at once. The rev144–rev185 checks
 below are the
 preview-chain headless runs recorded in each revision's report; no new
@@ -1164,7 +1164,7 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   cap 1.0 with shadowBlur off and background rebuild at most 30/s
   (throttled AUTO landscape attract 12.8 to 19.7 fps, beat 16.6 to
   26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless.
-  Service-worker cache rev185; card.html rev140 unchanged.
+  Service-worker cache rev186; card.html rev140 unchanged.
 - **rev144–rev177 + card rev140** (14–15 Dec 2026): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;
   rev147–rev148 polish/audit; rev149–rev152 offline arena-poster photo

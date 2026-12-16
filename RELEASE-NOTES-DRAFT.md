@@ -1,16 +1,16 @@
-# Release notes draft — HYPE CALL v9.4.3 rev185 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.4.3 rev186 (DRAFT ONLY, do not publish yet)
 
 > This file is a draft for the GitHub Release. Nothing here has been
 > published. Create the Release on GitHub only when the author approves.
-> Current build: game **v9.4.3 rev185** (16 December 2026, index md5
-> `c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
-> service-worker cache rev185) +
+> Current build: game **v9.4.3 rev186** (16 December 2026, index md5
+> `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
+> service-worker cache rev186) +
 > coach card **rev140** unchanged. The v9.3.0 notes further down are
 > kept as history.
 
 ## Title
 
-HYPE CALL v9.4.3 rev185 — 2-player offline rhythm duel built to hype event booths
+HYPE CALL v9.4.3 rev186 — 2-player offline rhythm duel built to hype event booths
 
 ## Body
 
@@ -27,8 +27,8 @@ second-monitor board `?board=1`).
 ### What changed in rev178–rev185 (current, 16 December 2026)
 
 The rev178–rev185 preview chain goes live together in rev185 (index md5
-`c6e684344b6ff970a9f8365fbcbe6b5a`, version meta `9.4.3-rev185`,
-service-worker cache rev185, card.html rev140 unchanged).
+`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
+service-worker cache rev186, card.html rev140 unchanged).
 
 - **Audit and KOTH hardening (rev178–rev179):** HOW TO PLAY skips with
   keyboard/gamepad after 1 s; solo CPU loss reads CPU WINS / TRY AGAIN

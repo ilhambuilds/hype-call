@@ -5,7 +5,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>HYPE CALL</title>
-<meta name="version" content="9.4.3-rev185">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%23050a20%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-size=%2736%27 font-weight=%27900%27 fill=%27%23ffd23f%27 text-anchor=%27middle%27%3EH%3C/text%3E%3C/svg%3E">
+<meta name="version" content="9.4.3-rev186">
 <!-- rev59: merge sorak rev57 (startCheer) ke file Claude d3qj; live tetap rev35, file ini preview only -->
 <!-- rev60: integrasi musik esports (9 lagu EASY/NORMAL baru + drum beatbox, HEROIC=[7,7], music/ORIGINAL tidak disentuh); live tetap rev35, preview only -->
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1151,11 +1152,11 @@ addEventListener('pointerdown',()=>{if(PZ)return;interacted=1;aud();menuStart()}
    Slot P1/P2 = urutan gamepad pertama terhubung, lepas saat disconnect. */
 const padStat=document.createElement('div');padStat.id='padstat';document.querySelector('#menu').appendChild(padStat); /* rev141 indikator ikut bar menu, tidak menutupi judul/logo */
 /* rev151 drawer attract: QUICK+READY saja di area utama, sisanya di MORE */
-const drawerToggle=document.createElement('button');drawerToggle.id='drawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-expanded','false');drawerToggle.setAttribute('aria-controls','attractDrawer');drawerToggle.innerHTML='MORE ▸';
+const drawerToggle=document.createElement('button');drawerToggle.id='drawerToggle';drawerToggle.type='button';drawerToggle.setAttribute('aria-expanded','false');drawerToggle.setAttribute('aria-controls','attractDrawer');drawerToggle.innerHTML='MORE +' /* rev186 ascii glyph */;
 const attractDrawer=document.createElement('div');attractDrawer.id='attractDrawer';attractDrawer.setAttribute('role','group');attractDrawer.setAttribute('aria-label','More menu');
 {const menu=$('#menu'),names=$('#namesbtn');menu.insertBefore(drawerToggle,names.nextSibling);menu.insertBefore(attractDrawer,drawerToggle.nextSibling);['padstat','m2','m3','carddex','matchup'].forEach(id=>{const el=document.getElementById(id);if(el)attractDrawer.appendChild(el)})}
 let attractDrawerOpen=false;
-function setAttractDrawer(open,focusBack){attractDrawerOpen=!!open;attractDrawer.classList.toggle('open',attractDrawerOpen);drawerToggle.setAttribute('aria-expanded',String(attractDrawerOpen));drawerToggle.innerHTML=attractDrawerOpen?'MENU ▾':'MORE ▸';if(focusBack)drawerToggle.focus()}
+function setAttractDrawer(open,focusBack){attractDrawerOpen=!!open;attractDrawer.classList.toggle('open',attractDrawerOpen);drawerToggle.setAttribute('aria-expanded',String(attractDrawerOpen));drawerToggle.innerHTML=attractDrawerOpen?'MENU -':'MORE +';if(focusBack)drawerToggle.focus()}
 window.__setAttractDrawer=setAttractDrawer;window.__attractDrawerOpen=()=>attractDrawerOpen;
 drawerToggle.addEventListener('pointerdown',e=>{e.preventDefault();uiClick();setAttractDrawer(!attractDrawerOpen)});
 drawerToggle.addEventListener('click',e=>e.preventDefault());
@@ -2144,7 +2145,7 @@ function dBeams(n,pu,el){if(!discoOn())return; /* rev184 beam attract disco hany
 let heroMetrics=null;
 function dHero(n,pu){const el=n-st,tx='HYPE CALL',sub='THE 2-PLAYER ESPORTS BEAT DUEL';dBeams(n,pu,el);
  g.save();for(let i=0;i<(LOW?0:26);i++){g.fillStyle='rgba(255,255,255,' /* rev112 effect adaptif: debu hero mati di LOW */+(.1+.25*dh(i,6))+')';const r=(1+dh(i,5)*2)*u;g.fillRect(dh(i,3)*W+Math.sin(n/900+i)*14*u,H-((n*.02*u+dh(i,4)*H)%H),r,r)}g.restore();
- if(!heroMetrics||heroMetrics.w!=W||heroMetrics.u!=u||heroMetrics.th!=th){const wd=W>=900;let fs=(LS?42:wd?88:84)*u; /* rev172 judul landscape utuh tidak kepotong atas */ /* rev134 judul PC muat */g.font='900 '+fs+'px '+FONT;fs*=Math.min(1,(W-(wd?230:260)*u)/g.measureText(tx).width);g.font='900 '+fs+'px '+FONT;const ws=[...tx].map(c=>g.measureText(c).width);heroMetrics={w:W,u,th,fs,ws,tw:ws.reduce((a,b)=>a+b,0),letters:null};if(POT){const dd=cv.width/W,pad=14*u,lc={};for(let j=0;j<tx.length;j++){const ch2=tx[j];if(ch2==' '||lc[ch2])continue;const lw=ws[j]+2*pad,lh=fs+2*pad,c2=document.createElement('canvas');c2.width=Math.max(2,Math.ceil(lw*dd));c2.height=Math.max(2,Math.ceil(lh*dd));const o2=c2.getContext('2d');o2.setTransform(dd,0,0,dd,0,0);o2.font='900 '+fs+'px '+FONT;o2.textAlign='center';o2.textBaseline='middle';o2.lineJoin='round';o2.fillStyle=C1;o2.fillText(ch2,lw/2-6*u,lh/2+u);o2.fillStyle=C2;o2.fillText(ch2,lw/2+6*u,lh/2-u);o2.lineWidth=7*u;o2.strokeStyle=OL;o2.strokeText(ch2,lw/2,lh/2);o2.fillStyle=Y;o2.fillText(ch2,lw/2,lh/2);lc[ch2]={cv:c2,w:lw,h:lh}}heroMetrics.letters=lc}}const {fs,ws,tw}=heroMetrics;let x=W/2-tw/2;
+ if(!heroMetrics||heroMetrics.w!=W||heroMetrics.u!=u||heroMetrics.th!=th){const wd=W>=900;let fs=(LS?42:wd?88:84)*u; /* rev172 judul landscape utuh tidak kepotong atas */ /* rev134 judul PC muat */g.font='900 '+fs+'px '+FONT;fs*=Math.min(1,(W-(wd?340:260)*u)/g.measureText(tx).width) /* rev186 ruang badge JetBrains kanan */;g.font='900 '+fs+'px '+FONT;const ws=[...tx].map(c=>g.measureText(c).width);heroMetrics={w:W,u,th,fs,ws,tw:ws.reduce((a,b)=>a+b,0),letters:null};if(POT){const dd=cv.width/W,pad=14*u,lc={};for(let j=0;j<tx.length;j++){const ch2=tx[j];if(ch2==' '||lc[ch2])continue;const lw=ws[j]+2*pad,lh=fs+2*pad,c2=document.createElement('canvas');c2.width=Math.max(2,Math.ceil(lw*dd));c2.height=Math.max(2,Math.ceil(lh*dd));const o2=c2.getContext('2d');o2.setTransform(dd,0,0,dd,0,0);o2.font='900 '+fs+'px '+FONT;o2.textAlign='center';o2.textBaseline='middle';o2.lineJoin='round';o2.fillStyle=C1;o2.fillText(ch2,lw/2-6*u,lh/2+u);o2.fillStyle=C2;o2.fillText(ch2,lw/2+6*u,lh/2-u);o2.lineWidth=7*u;o2.strokeStyle=OL;o2.strokeText(ch2,lw/2,lh/2);o2.fillStyle=Y;o2.fillText(ch2,lw/2,lh/2);lc[ch2]={cv:c2,w:lw,h:lh}}heroMetrics.letters=lc}}const {fs,ws,tw}=heroMetrics;let x=W/2-tw/2-(W>=900?14*u:0); /* rev186 geser judul kiri */
  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
  for(let i=0;i<tx.length;i++){const cx=x+ws[i]/2,ch=tx[i];x+=ws[i];if(ch==' ')continue;const k=Math.max(0,Math.min(1,(el-450-i*85)/520));if(k<=0)continue;
   const dy=k<1?-(1-eob(k))*H*.45:Math.sin(n/330+i*.7)*3*u,rot=(1-k)*(i%2?.5:-.5)+Math.sin(n/500+i)*.045;

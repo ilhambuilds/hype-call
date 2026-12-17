@@ -1,16 +1,18 @@
-# Verification — HYPE CALL rev185 current live + historical audits
+# Verification — HYPE CALL rev186 current live + historical audits
 
 Current live build: game **v9.4.3 rev186** + coach card **rev140**
 unchanged (16 December 2026), with service-worker cache **rev186**,
 index md5 `8c7b31cbe6cfe4c603148fdded753617` (version meta
-`9.4.3-rev186`). The rev178–rev185 preview chain went live together. No stranger
+`9.4.3-rev186`). The rev178–rev185 preview chain landed together in
+rev185; rev186 is glyph/title-spacing/favicon polish only, gameplay
+unchanged. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev144–rev185 verification (16 December 2026)
+## Current rev144–rev186 verification (16 December 2026)
 
-The rev144–rev185 chain was verified revision by revision in headless
+The rev144–rev186 chain was verified revision by revision in headless
 Chromium (desktop, phone portrait 390x844 and phone landscape 844x390)
 before this push: early/late feedback, claim guard against rapid-Enter
 duplication, operator-only KOTH queue removal, operator panel locked

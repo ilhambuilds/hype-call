@@ -1,9 +1,11 @@
 # CREDITS — HYPE CALL
 
-Everything in HYPE CALL is either made by us or released into the public
-domain. Only one third-party asset is shipped in the game.
+Everything in HYPE CALL is either made by us or openly licensed. Two
+third-party assets are shipped in the game: one recorded audio track,
+"Chip Tune Beat" (CC0), and the Press Start 2P font (SIL Open Font
+License 1.1). No other third-party asset is shipped.
 
-## Third-party assets (1)
+## Third-party assets (2)
 
 ### Menu / attract music — "Chip Tune Beat"
 - **Title:** Chip Tune Beat

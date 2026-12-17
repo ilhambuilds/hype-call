@@ -1,9 +1,9 @@
-# Testing — HYPE CALL (game rev185 current live + coach card rev140)
+# Testing — HYPE CALL (game rev186 current live + coach card rev140)
 
 > Current live build: game **v9.4.3 rev186** (index md5
 > `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) +
 > coach card **rev140** unchanged (16 December 2026), with
-> service-worker cache **rev186**. Current rev144–rev185 verification
+> service-worker cache **rev186**. Current rev144–rev186 verification
 > is directly below (the rev178–rev185 preview chain went live together
 > in rev185); rev142/rev143 follows as
 > the previous live record. Booth soak + gamepad verification from
@@ -20,11 +20,12 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev144–rev185 (14–16 December 2026)
+## Current verification — rev144–rev186 (14–16 December 2026)
 
 Each revision was verified headless (Playwright Chromium, phone and/or
 desktop as stated) in its preview before joining the chain that became
-rev185. Counts below are exactly the counts in each revision's report;
+rev185; rev186 is glyph/title-spacing/favicon polish only on top of
+rev185, gameplay unchanged, with the live md5/meta/cache stated above. Counts below are exactly the counts in each revision's report;
 where a report states ALL PASS without a count, no count is invented.
 
 - **rev144–rev148:** EARLY/LATE feedback (GOOD · EARLY/LATE, EARLY/LATE

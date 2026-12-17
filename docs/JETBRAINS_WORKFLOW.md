@@ -11,17 +11,23 @@ against a commit, a file in this repo, or a screenshot are written here.
   the All Products Pack + AI Ultimate licences redeemed 1 December 2026.
   Evidence is preserved in `.junie/` (17 task briefs + 3 build reports, run logs,
   verification scripts, screenshots).
-- **rev14–rev127 (game) + rev117–rev125 (coach card):** built
+- **rev14–rev186 (game) + rev117–rev140 (coach card):** built
   **directly, without Junie** — Junie's quota ran out on 5 December 2026
   ("Insufficient account balance. All tokens in your account have been
   spent."), and the owner approved direct work while the quota is out.
   These revisions were verified the same way, in real headless Chromium,
-  and the live files are md5-verified. Current live build (12 December
-  2026): game rev127 + coach card rev125.
+  and the live files are md5-verified. Current live build (16 December
+  2026): game rev186 (index md5 `8c7b31cbe6cfe4c603148fdded753617`,
+  version meta `9.4.3-rev186`, service-worker cache rev186) + coach card
+  rev140 unchanged. No Junie build is claimed after rev13.
 - **Claude after v7.4:** review and assessment, plus the arena spectacle
   layer (rev113–rev114) built from a written brief and verified
   independently before merging. Claude never edits game code outside a
   briefed, verified merge.
+- **JetBrains WebStorm (from rev129):** used for inspection, refactor
+  fixes and verification of the rev128 codebase; the committed `.idea/`
+  project files are the IDE evidence. WebStorm did not replace Junie as
+  the builder after rev13, and no such claim is made.
 - **JetBrains Air:** not used.
 
 ## Timeline
@@ -36,7 +42,9 @@ against a commit, a file in this repo, or a screenshot are written here.
 | 4–5 Dec 2026 | v9.0–v9.3.0, rev13: attract mode, KOTH hardening, FOXY lines 13–27 | Junie |
 | 5 Dec 2026 ~22:44 | **Junie quota exhausted** — a rev14 relaunch failed at ~28 s with "Insufficient account balance". Re-probed 6 Dec ~16:09: authentication OK, quota still out. Not a login or certificate problem. | — |
 | 5–12 Dec 2026 | rev14–rev127 built directly (see the list below for the rev14–rev28 era), each verified by headless-Chromium probes and md5-checked on the live site; coach card rev117–rev125 on 11–12 Dec | Direct (Max/Muse) |
-| 7 Dec 2026 | This file written; rev28 live (updated 12 Dec 2026: rev127 game + rev125 card) | Direct (Max) |
+| 7 Dec 2026 | This file written; rev28 live | Direct (Max) |
+| 12 Dec 2026 | rev128 shipped; WebStorm 2026.3.1 inspection pass over the rev128 code, valid findings fixed as rev129, `.idea/` committed | WebStorm (inspection/refactor/verification) + Direct |
+| 12–16 Dec 2026 | rev130–rev186 built directly, Junie quota still out; rev178–rev185 preview chain landed together in rev185, rev186 is glyph/title-spacing/favicon polish only, gameplay unchanged | Direct (Max/Muse), WebStorm inspection evidence from rev129 |
 
 ## What Junie actually did (v7.4–rev13)
 
@@ -180,14 +188,27 @@ verified by headless-Chromium probes before push:
 |---|---|---|
 | Game code v1–v7.3 | Claude, from the author's design spec | Early commits |
 | Game code v7.4–rev13 | Junie | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
-| Game code rev14–rev127 + card rev117–rev125 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
+| Game code rev14–rev186 + card rev117–rev140 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
 | Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
 | Independent verification (all versions) | Max, headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
 | Decisions, briefs, finger playtests | ilham (solo builder, phone only) | Playtest record in `docs/playtest/PLAYTEST.md` |
 | Hosting | GitHub Pages | Live link, md5 checks |
 | Licences | JetBrains All Products Pack + AI Ultimate, redeemed 1 Dec 2026, expire ~1 Feb 2027 | Devpost redemption; Junie runs under the licence |
 | JetBrains Air | Not used | — |
-| WebStorm | Not used (Junie CLI only) | — |
+| WebStorm | Used from rev129 for inspection, refactor fixes and verification | `.idea/` project files, rev129 inspection-fix commit, README Built-with section |
+
+## Epilogue — rev128–rev186
+
+Junie's quota never recovered during this stretch, so rev128–rev186 were
+built directly by Muse with Claude review/polish and ilham's solo
+playtests as the gate — the same honest separation as rev14–rev127, with
+no Junie claim after rev13. The JetBrains IDE evidence for this stretch
+is WebStorm: opened on the rev128 code, its inspection findings fixed as
+rev129, and the `.idea/` project committed. The rev178–rev185 preview
+chain landed together in rev185; rev186 only fixes MORE/MENU glyphs,
+desktop title spacing and the inline SVG favicon, with gameplay
+unchanged (index md5 `8c7b31cbe6cfe4c603148fdded753617`, meta
+`9.4.3-rev186`, cache rev186, card rev140 unchanged).
 
 ## Setup problems worth recording
 

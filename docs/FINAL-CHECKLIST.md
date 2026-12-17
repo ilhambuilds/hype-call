@@ -1,13 +1,22 @@
 # HYPE CALL — Final checklist before submit (fix-plan §8)
 
+> **Status banner (17 December 2026): rev186 current, checklist below
+> historical / superseded.** Current live build is game v9.4.3 rev186
+> (index md5 `8c7b31cbe6cfe4c603148fdded753617`, meta `9.4.3-rev186`,
+> cache rev186) + coach card rev140. Public trailer:
+> https://youtu.be/l-hS79gTZqk — public AI Workflow Story:
+> https://youtu.be/EWWdNfMzo7U. The rev28/rev127 checklist and video
+> notes below are kept as history and no longer describe the current
+> submission state.
+
 Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 02:00 WIB**. Judging 28 Jan–4 Feb 2027, winners 9 Feb 2027 03:00 WIB.
 
-> Status update 12 December 2026: game **rev127** + coach card **rev125**
-> are live and final; demo trailer (https://youtu.be/rPvB1E7mz8Q) and AI
-> Workflow Story (https://youtu.be/wOolnYhb4RA) are uploaded. The rev28
-> checklist below is the historical record; the Devpost submission can be
-> edited until the deadline.
+> Historical status update 12 December 2026 (superseded by the rev186
+> banner above): game **rev127** + coach card **rev125** were live then.
+> Current public videos are the trailer and AI Workflow Story linked in
+> the banner. The rev28 checklist below is the historical record; the
+> Devpost submission can be edited until the deadline.
 
 ## Done (rev28, 7 Dec 2026)
 
@@ -83,9 +92,9 @@ Target: everything done ≥3 days before the submit deadline **13 Jan 2027
 - [ ] **§2.5 Peak-moment song variety:** HARD + sudden death still play
   the original pattern only. Needs ilham to choose the 2 songs — do not
   guess.
-- [x] **§6 Demo video:** DONE 11 Dec 2026 — trailer v8 recorded from
-  rev116 and uploaded public: https://youtu.be/rPvB1E7mz8Q ; AI Workflow
-  Story v15: https://youtu.be/wOolnYhb4RA
+- [x] **§6 Demo video:** DONE 11 Dec 2026 (historical rev116 trailer);
+  current public trailer: https://youtu.be/l-hS79gTZqk ; current public
+  AI Workflow Story: https://youtu.be/EWWdNfMzo7U
 - [x] **§7 Validation (solo, no stranger playtest):** builder two-thumb
   playtests plus automated audits — 1,200 simulated matches and the
   rev124 multi-touch stress audit (144/144, `VERIFICATION.md`). No

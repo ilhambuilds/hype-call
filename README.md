@@ -48,7 +48,7 @@ game honestly. Earlier captures remain in `docs/` as history.
 Current live build: **v9.4.3 rev186** (game, 16 December 2026, index md5
 `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) + coach
 card **rev140** (unchanged) — one self-contained HTML file, about
-**4.1 MB** (4,055,301 bytes), plus `sw.js` (service-worker cache
+**4.1 MB** (4,055,764 bytes), plus `sw.js` (service-worker cache
 **rev186**), `manifest.webmanifest` and `card.html` (~362 KB). The
 public live links above serve rev186: rev185 plus three small polish fixes (MORE + glyph instead of a missing-font box, desktop title spacing clear of the JetBrains badge, inline SVG favicon so the console has 0 errors; gameplay unchanged), which brings the whole
 rev178–rev185 preview chain live at once. Once

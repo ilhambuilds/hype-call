@@ -24,11 +24,13 @@ leaderboard for the booth. Play it here, no install:
 https://ilhambuilds.github.io/hype-call/ (booth mode `?booth=1`,
 second-monitor board `?board=1`).
 
-### What changed in rev178–rev185 (current, 16 December 2026)
+### What changed in rev178–rev186 (current, 16 December 2026)
 
-The rev178–rev185 preview chain goes live together in rev185 (index md5
-`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
-service-worker cache rev186, card.html rev140 unchanged).
+The rev178–rev185 preview chain landed together in rev185 (index md5
+`c6e684344b6ff970a9f8365fbcbe6b5a`), then rev186 added small polish only
+(index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta
+`9.4.3-rev186`, service-worker cache rev186, card.html rev140 unchanged,
+gameplay unchanged).
 
 - **Audit and KOTH hardening (rev178–rev179):** HOW TO PLAY skips with
   keyboard/gamepad after 1 s; solo CPU loss reads CPU WINS / TRY AGAIN
@@ -63,6 +65,9 @@ service-worker cache rev186, card.html rev140 unchanged).
   rebuild at most 30/s (4x CPU-throttled AUTO landscape attract 12.8 to
   19.7 fps, beat 16.6 to 26.0 fps; PERFORMANCE FULL and PC not
   reduced).
+- **Polish only (rev186):** MORE + / MENU - glyphs instead of
+  missing-font boxes, desktop title spacing clear of the JetBrains
+  badge, inline SVG favicon; gameplay unchanged from rev185.
 - **Verified:** rev185 headless **115 pass, 0 fail, 0 JS errors**, plus
   the per-revision rev178–rev184 checks in TESTING.md. Honest limits:
   headless is not a physical phone, gamepad is mock-tested only
@@ -105,7 +110,7 @@ service-worker cache rev186, card.html rev140 unchanged).
   AUTO / FULL lets a judge force full particles on a phone (AUTO
   default stays weak-phone safe), fullscreen is manual only,
   and tapping the attract screen no longer starts a match by accident.
-  There is no phone-controller mode in rev185 (the rev165–rev168
+  There is no phone-controller mode in rev186 (the rev165–rev168
   prototype was removed in rev169); the booth stays one screen,
   offline, keyboard / touch / gamepad.
 - **Verified:** each rev144–rev177 step headless in Chromium with the
@@ -401,7 +406,7 @@ service-worker cache rev186, card.html rev140 unchanged).
 
 - Play: https://ilhambuilds.github.io/hype-call/
 - Booth mode: https://ilhambuilds.github.io/hype-call/?booth=1
-- Trailer: https://youtu.be/rPvB1E7mz8Q
-- AI Workflow Story: https://youtu.be/iFzL-fE51-0
+- Trailer: https://youtu.be/l-hS79gTZqk
+- AI Workflow Story: https://youtu.be/EWWdNfMzo7U
 - Logic tests: `TESTING.md`
 - Design decisions: `docs/DESIGN_DECISIONS.md`

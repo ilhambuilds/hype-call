@@ -15,8 +15,8 @@ Event Mini Game**.
 - 🎪 **Play Booth Mode (1-tap QUICK DUEL):** https://ilhambuilds.github.io/hype-call/?booth=1
 - 📺 **Second-monitor leaderboard:** https://ilhambuilds.github.io/hype-call/?board=1
 - 🛠️ **Operator panel:** open Booth Mode, then tap the top-left corner 5 times quickly
-- 🎬 **Demo trailer:** https://youtu.be/rPvB1E7mz8Q
-- 🤖 **AI Workflow Story:** https://youtu.be/iFzL-fE51-0
+- 🎬 **Demo trailer:** https://youtu.be/l-hS79gTZqk
+- 🤖 **AI Workflow Story:** https://youtu.be/EWWdNfMzo7U
 
 ![HYPE CALL rev185 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev185-booth-attract.png)
 
@@ -27,11 +27,13 @@ Event Mini Game**.
 ![rev185 Circle Drop beat style](docs/screenshots/rev185-circle.png)
 
 Screenshots above are real gameplay captured from the rev185 build
-(16 December 2026, index md5 `8c7b31cbe6cfe4c603148fdded753617`): the booth
+(16 December 2026, rev185 index md5 `c6e684344b6ff970a9f8365fbcbe6b5a`): the booth
 attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
 badge, the BEAT phase, the second-monitor leaderboard, and Circle Drop,
-the official third beat style. Earlier captures remain in `docs/` as
-history.
+the official third beat style. The current live rev186 build only adds
+small polish on top of rev185 (glyph, title-spacing and favicon fixes;
+gameplay unchanged), so these rev185 screenshots still show the current
+game honestly. Earlier captures remain in `docs/` as history.
 
 ## Play in under 10 seconds
 
@@ -152,7 +154,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev185):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev186):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats. Rarity gates (rev128, earned not given): ROOKIE
   CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
@@ -249,7 +251,7 @@ itself while nobody is playing.
   release, after the tab becomes visible again, and on the next booth
   input. Rev143 also fixes FOXY's solo-CPU call-streak
   counter so two lost CALLs in a row trigger her contextual line.
-- **Rev144–rev185 chain (current):** EARLY/LATE timing feedback and a
+- **Rev144–rev186 chain (current):** EARLY/LATE timing feedback and a
   clearer visual hierarchy (rev144–rev145); claim anti-mistap confirmation
   plus a claim guard so Enter-spam cannot duplicate or skip the initials
   claim (rev146, rev159); the offline arena-poster photo card above
@@ -287,8 +289,10 @@ itself while nobody is playing.
   is no longer cut off (rev181), winner-first CSV rounds (rev182),
   warmer match chiptune (rev183), disco gated to PERFORMANCE FULL /
   full desktop booth (rev184), and playtest fixes plus the phone-lag
-  DPR cap (rev185; see Tests). There is **no
-  phone-controller mode** in rev185: the rev165–rev168 prototype was
+  DPR cap (rev185; see Tests), then small polish only in rev186
+  (MORE + / MENU - glyphs, desktop title spacing, inline SVG favicon;
+  gameplay unchanged). There is **no
+  phone-controller mode** in rev186: the rev165–rev168 prototype was
   removed in rev169, so the booth stays one screen with
   keyboard / touch / gamepad and needs no internet.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
@@ -464,7 +468,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version:
-  `rev185`.
+  `rev186`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -480,12 +484,13 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev144–rev185 + card rev140 (16 December 2026).
-Rev185 is the current public live build (index md5
+ships. Latest numbers, rev144–rev186 + card rev140 (16 December 2026).
+Rev186 is the current public live build (index md5
 `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
-service-worker cache rev186, card.html still rev140 unchanged), bringing
-the rev178–rev185 preview chain live at once. The rev144–rev185 checks
-below are the
+service-worker cache rev186, card.html still rev140 unchanged): rev185
+brought the rev178–rev185 preview chain live at once, and rev186 adds
+small polish only (glyph, title-spacing and favicon fixes; gameplay
+unchanged). The rev144–rev185 checks below are the
 preview-chain headless runs recorded in each revision's report; no new
 check counts are claimed beyond those reports.
 
@@ -955,7 +960,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
    first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
 4. **Operator panel:** tap the top-left corner 5 times quickly. In
-   rev185 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
+   rev186 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
    Circle Drop) and THEME for staff (disabled during a match/end
    screen, and the panel cannot be opened mid-match at all), KOTH
    DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,
@@ -1000,7 +1005,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
   icons, CALL/BEAT/Arrow/Circle inputs, operator tester) is verified
   headless with mocked pads; a physical stick has never been tested.
 - **No phone-controller mode.** The rev165–rev168 prototype was removed
-  in rev169 and is not in rev185; both coaches play on the one booth
+  in rev169 and is not in rev186; both coaches play on the one booth
   screen with keyboard, touch or gamepad.
 - **Arrow Dance and Circle Drop are PC / booth-monitor only (rev180).**
   Phones in portrait or landscape always play Classic Tap, including
@@ -1087,11 +1092,11 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   reviewing and polishing the code — no Junie build has run since rev13.
   In one line: Built with Claude and JetBrains Junie — and finished with
   my agent AI, Muse.
-- **Rev130–rev185:** built the same honest way — directly by Muse with
+- **Rev130–rev186:** built the same honest way — directly by Muse with
   Claude reviewing/polishing, verified headless per revision and
   playtested solo by the builder on his phone; Junie quota stayed out,
   so no Junie build is claimed for this stretch, and WebStorm inspection
-  (from rev129, below) is the JetBrains IDE evidence. Rev185 is the
+  (from rev129, below) is the JetBrains IDE evidence. Rev186 is the
   current live build; card.html stays rev140.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
@@ -1143,7 +1148,7 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
 
 ## Revision history (short)
 
-- **rev178–rev185 + card rev140** (16 Dec 2026, current): rev178 audit
+- **rev178–rev186 + card rev140** (16 Dec 2026, current): rev178 audit
   fixes (HOW TO PLAY keyboard/gamepad skip after 1 s, solo CPU loss
   CPU WINS / TRY AGAIN, winners-only leaderboard, FOXY bubble hidden on
   wheel/reveal/end, desktop QR clear of REMATCH/CONTINUE); rev179 KOTH
@@ -1163,8 +1168,11 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   behind attract panels, portrait NEXT DUEL whole, phone AUTO/LOW DPR
   cap 1.0 with shadowBlur off and background rebuild at most 30/s
   (throttled AUTO landscape attract 12.8 to 19.7 fps, beat 16.6 to
-  26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless.
-  Service-worker cache rev186; card.html rev140 unchanged.
+  26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless;
+  rev186 small polish only (MORE + / MENU - glyphs, desktop title
+  spacing clear of the JetBrains badge, inline SVG favicon, 0 console
+  errors; gameplay unchanged). Service-worker cache rev186; card.html
+  rev140 unchanged.
 - **rev144–rev177 + card rev140** (14–15 Dec 2026): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;
   rev147–rev148 polish/audit; rev149–rev152 offline arena-poster photo

@@ -1,18 +1,41 @@
-# Release notes draft — HYPE CALL v9.4.3 rev186 (DRAFT ONLY, do not publish yet)
+# Release notes draft — HYPE CALL v9.4.7 rev190 (DRAFT ONLY, do not publish yet)
+
+> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **v9.4.7 rev190** (pushed index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
+> `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
+> unchanged. This rev190 is the 18 December chain built on live rev189g
+> (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
+> and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
+> on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
+> NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
+> 17 December rev190 FOXY-speaking preview. The public live build is
+> now rev190; these docs and the rev190 screenshots are prepared
+> locally and still need their own docs push. **Open TODO:** the
+> service-worker cache is still rev189g (`sw.js` unchanged in the
+> rev190 index commit) — bump it to rev190 and md5-verify the live
+> site against the pushed index. Honest
+> limits: headless/solo playtest only; physical Infinix lag, real QR
+> camera scan, two-phone hotspot, booth monitor and physical gamepad
+> still unproven. The public trailer / AI Workflow Story links below
+> still show rev185-era footage; the rev189g recut exists locally but
+> has not been uploaded, so no new video URL is claimed here.
+>
 
 > **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
 
 > This file is a draft for the GitHub Release. Nothing here has been
 > published. Create the Release on GitHub only when the author approves.
-> Current build: game **v9.4.3 rev186** (16 December 2026, index md5
-> `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
-> service-worker cache rev186) +
-> coach card **rev140** unchanged. The v9.3.0 notes further down are
-> kept as history.
+> Current live build: game **v9.4.4 rev189g** (18 December 2026, index
+> md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`,
+> service-worker cache rev189g) + coach card **rev140** unchanged.
+> These notes draft rev190 on top of it (see banner); publish only
+> after live md5 verification and Ilham's approval. The rev186 and
+> v9.3.0 notes further down are kept as history.
 
 ## Title
 
-HYPE CALL v9.4.3 rev186 — 2-player offline rhythm duel built to hype event booths
+HYPE CALL v9.4.7 rev190 — 2-player offline rhythm duel built to hype event booths
 
 ## Body
 
@@ -26,7 +49,47 @@ leaderboard for the booth. Play it here, no install:
 https://ilhambuilds.github.io/hype-call/ (booth mode `?booth=1`,
 second-monitor board `?board=1`).
 
-### What changed in rev178–rev186 (current, 16 December 2026)
+### What changed in rev188–rev190 (18–19 December 2026)
+
+Rev188 was polished through rev189b–rev189f with the AI bot inside
+Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes),
+rev189g shipped live after Muse inspection (FOXY sad → point →
+motivating wave pose lock on CPU loss, portrait arena-poster/QR
+layout, landscape tutorial placement; gameplay/BPM/scoring/storage
+unchanged from rev189f), and rev190 adds on top:
+
+- **Celah/audit fixes:** KOTH champion rotation now retires the champion
+  when the operator max-defenses limit is reached, booth mode no longer
+  persists a visitor's colorblind toggle, the operator panel focuses
+  correctly, and the operator live view is throttled/encoded off the
+  render path instead of posting every frame.
+- **HARD portrait:** Classic Tap notes on a narrow portrait phone are
+  thinner with a clear gap between dense spam notes, hit/lane glow is
+  flattened in that mode, the attract tutorial sits below the JetBrains
+  flag, and the end-screen NEXT DUEL button stays whole in portrait
+  (label follows rotation).
+- **Operator panel + end screen:** the panel opens scrolled to the top,
+  the GAMEPAD TESTER title is fully visible in portrait, no raw comment
+  text leaks into the panel, quick-duel wins title correctly for both
+  coaches, and on CPU loss FOXY loops point-wave-point with the
+  existing frames (static wave under reduce motion, never back to sad)
+  under a GAME OVER / TRY AGAIN, COACH! title.
+- **Chiptune:** the 10 EASY (100 BPM) and NORMAL (120 BPM) songs now
+  play the pure sudden-death rhythm — same timbre, volume and pattern
+  as the sudden-death track, only the tempo and each song's
+  melody/root differ. HARD and sudden death are unchanged. BPM,
+  scoring and storage are unchanged everywhere.
+
+Screenshots for this release: `docs/screenshots/rev190-booth-attract.png`,
+`rev190-call.png`, `rev190-beat.png`, `rev190-board.png`,
+`rev190-circle.png`, `rev190-operator-portrait.png`,
+`rev190-end-cpu-loss.png` (captured from the rev190 final preview,
+0 page errors). Videos: the public trailer and AI Workflow Story
+linked at the end of this file still show rev185-era footage; the
+rev189g/rev190 recut is not uploaded yet, so the links stay until the
+new URLs exist.
+
+### What changed in rev178–rev186 (16 December 2026)
 
 The rev178–rev185 preview chain landed together in rev185 (index md5
 `c6e684344b6ff970a9f8365fbcbe6b5a`), then rev186 added small polish only
@@ -408,7 +471,7 @@ gameplay unchanged).
 
 - Play: https://ilhambuilds.github.io/hype-call/
 - Booth mode: https://ilhambuilds.github.io/hype-call/?booth=1
-- Trailer: https://youtu.be/l-hS79gTZqk
-- AI Workflow Story: https://youtu.be/EWWdNfMzo7U
+- Trailer: https://youtu.be/l-hS79gTZqk (rev185-era footage; recut not uploaded yet)
+- AI Workflow Story: https://youtu.be/EWWdNfMzo7U (rev185-era footage; recut not uploaded yet)
 - Logic tests: `TESTING.md`
 - Design decisions: `docs/DESIGN_DECISIONS.md`

@@ -1,13 +1,34 @@
-# Testing — HYPE CALL (game rev186 current live + coach card rev140)
+# Testing — HYPE CALL (game rev190 + coach card rev140)
+
+> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **v9.4.7 rev190** (pushed index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
+> `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
+> unchanged. This rev190 is the 18 December chain built on live rev189g
+> (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
+> and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
+> on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
+> NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
+> 17 December rev190 FOXY-speaking preview. The public live build is
+> now rev190; these docs and the rev190 screenshots are prepared
+> locally and still need their own docs push. **Open TODO:** the
+> service-worker cache is still rev189g (`sw.js` unchanged in the
+> rev190 index commit) — bump it to rev190 and md5-verify the live
+> site against the pushed index. Honest
+> limits: headless/solo playtest only; physical Infinix lag, real QR
+> camera scan, two-phone hotspot, booth monitor and physical gamepad
+> still unproven. The public trailer / AI Workflow Story links below
+> still show rev185-era footage; the rev189g recut exists locally but
+> has not been uploaded, so no new video URL is claimed here.
+>
 
 > **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
 
-> Current live build: game **v9.4.3 rev186** (index md5
-> `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) +
-> coach card **rev140** unchanged (16 December 2026), with
-> service-worker cache **rev186**. Current rev144–rev186 verification
-> is directly below (the rev178–rev185 preview chain went live together
-> in rev185); rev142/rev143 follows as
+> Current live build: game **v9.4.4 rev189g** (index md5
+> `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`,
+> service-worker cache rev189g) + coach card **rev140** unchanged
+> (18 December 2026). Rev190 verification is directly below;
+> rev144–rev186 follows as the previous live record and rev142/rev143 as
 > the previous live record. Booth soak + gamepad verification from
 > rev140/rev141 are at the end of this file as history. Sections dated
 > 3–7 December 2026 are the historical record of the v9.3.0 / rev14–rev29
@@ -22,7 +43,58 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev144–rev186 (14–16 December 2026)
+## Current verification — rev190 (18–19 December 2026)
+
+Preview file: `hype-call-rev190-final.html`, meta
+`9.4.7-rev190-final-preview`, md5 `74e795dc2876dedc67d5f0457c07f646`.
+Each harness drives the real preview file in headless Chromium
+(Playwright); counts are exactly what the run printed.
+
+- **celah harness:** booth colorblind toggle not persisted
+  (`stored: null`, `BOOTH: true`), KOTH champion retired at
+  max-defenses 3 (`retired: true`), operator panel focus lands on
+  `opsClose`, 0 page errors. Operator live-view measurement in this
+  headless run: interval 83 ms but encode average 2078 ms and only
+  1 `op-live` post in 3 s — that is **not** proof of a smooth booth
+  operator view; it stays an open booth-hardware check.
+- **operator-panel harness: ALL PASS, 0 page errors** (4/4 checks:
+  panel opens at scrollTop 0, no comment/`rev187` text leak, GAMEPAD
+  TESTER title fully visible in 360x800 portrait, force-end area
+  clean).
+- **end-title/FOXY harness: ALL PASS, 0 page errors** (quick-duel
+  champ correct for both coaches, CPU-loss FOXY lock, point-wave-point
+  loop with no sad frame, reduce-motion static wave).
+- **chiptune harness: PASS, 0 page errors** — EASY songs at 100 BPM
+  and NORMAL at 120 BPM schedule kick 20 / snare 10 / hat 20 /
+  bass 40 / arp 0 over 20 beats (pure sudden-death rhythm), HARD
+  unchanged at 140 BPM.
+- **pure-sudden offline render: PASS on rhythm counts, 0 page
+  errors** — same counts as above; RMS about -19.0 to -18.1 dB.
+  Honest flag: offline peak measures +2.45 to +3.87 dBFS for the
+  EASY/NORMAL songs, and the pre-existing sudden-death `music()`
+  baseline also peaks above 0 dBFS (+2.65 to +2.95 dBFS), so this is
+  existing gain staging to re-check by ear, not a rev190-only claim
+  of clean headroom.
+- **hard-portrait harness:** attract tutorial below the JetBrains
+  flag (top 128 at 360x800) and NEXT DUEL whole in portrait
+  (right 352/360, no scroll overflow) — both ok. HARD portrait note
+  size measured 13.2 vs 18 for EASY portrait. Under 4x CPU throttling
+  in headless Chromium the beat measured only 4.9 fps (HARD portrait)
+  and 6.8 fps (EASY portrait) — software-rendered headless numbers,
+  **not** a physical-phone lag verdict; Ilham's Infinix playtest
+  decides.
+
+Screenshots: `docs/screenshots/rev190-booth-attract.png`,
+`rev190-call.png`, `rev190-beat.png`, `rev190-board.png`,
+`rev190-circle.png` captured fresh from the preview file (1280x720,
+PERFORMANCE FULL, booth mode, 0 page errors; board seeded for display),
+plus `rev190-operator-portrait.png` and `rev190-end-cpu-loss.png` from
+the operator/end-title harnesses. Honest limits: headless is not a
+physical phone — Infinix lag/feel, real QR camera scan, two-phone
+hotspot, booth monitor and physical gamepad remain unproven, and
+Ilham's finger playtest verdict is still open.
+
+## Previous verification — rev144–rev186 (14–16 December 2026)
 
 Each revision was verified headless (Playwright Chromium, phone and/or
 desktop as stated) in its preview before joining the chain that became

@@ -1,18 +1,56 @@
-# Verification — HYPE CALL rev186 current live + historical audits
+# Verification — HYPE CALL rev190 + historical audits
+
+> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **v9.4.7 rev190** (pushed index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
+> `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
+> unchanged. This rev190 is the 18 December chain built on live rev189g
+> (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
+> and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
+> on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
+> NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
+> 17 December rev190 FOXY-speaking preview. The public live build is
+> now rev190; these docs and the rev190 screenshots are prepared
+> locally and still need their own docs push. **Open TODO:** the
+> service-worker cache is still rev189g (`sw.js` unchanged in the
+> rev190 index commit) — bump it to rev190 and md5-verify the live
+> site against the pushed index. Honest
+> limits: headless/solo playtest only; physical Infinix lag, real QR
+> camera scan, two-phone hotspot, booth monitor and physical gamepad
+> still unproven. The public trailer / AI Workflow Story links below
+> still show rev185-era footage; the rev189g recut exists locally but
+> has not been uploaded, so no new video URL is claimed here.
+>
 
 > **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
 
-Current live build: game **v9.4.3 rev186** + coach card **rev140**
-unchanged (16 December 2026), with service-worker cache **rev186**,
-index md5 `8c7b31cbe6cfe4c603148fdded753617` (version meta
-`9.4.3-rev186`). The rev178–rev185 preview chain landed together in
-rev185; rev186 is glyph/title-spacing/favicon polish only, gameplay
-unchanged. No stranger
+Current live build: game **v9.4.4 rev189g** + coach card **rev140**
+unchanged (18 December 2026), with service-worker cache **rev189g**,
+index md5 `89046c223f397bd4575c0ab78889a70c` (version meta
+`9.4.4-rev189g`). The rev190 index (meta `9.4.7-rev190`, md5
+`8f84e1e9de5c1bacf4d93713dcc03909`, commit `2e6e85c0`) sits on top of
+it; docs/screenshot sync and the sw.js cache bump are still open, see
+the banner above. No stranger
 playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev144–rev186 verification (16 December 2026)
+## Current rev190 verification (18–19 December 2026)
+
+Rev190 was verified revision by revision in headless Chromium before
+being assembled as the final preview: celah/audit fixes (KOTH
+max-defenses champion rotation, booth colorblind not persisted,
+operator focus and live-view throttling), HARD portrait Classic note
+spacing and NEXT DUEL wholeness under 4x CPU throttling, operator
+panel scroll-top/GAMEPAD TESTER visibility/no comment leak, end-title
+and FOXY point-wave-point loop (static wave under reduce motion), and
+the chiptune harnesses (EASY 100 / NORMAL 120 BPM pure sudden-death
+rhythm counts, offline-render peak/RMS). Exact run results are in
+TESTING.md. Honest limits: headless/solo only; physical Infinix,
+real QR scan, two-phone hotspot, booth monitor and physical gamepad
+unproven; live-site md5 verification still open.
+
+## Previous rev144–rev186 verification (16 December 2026)
 
 The rev144–rev186 chain was verified revision by revision in headless
 Chromium (desktop, phone portrait 390x844 and phone landscape 844x390)

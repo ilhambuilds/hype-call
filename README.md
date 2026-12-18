@@ -1,5 +1,27 @@
 # HYPE CALL
 
+> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **v9.4.7 rev190** (pushed index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
+> `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
+> unchanged. This rev190 is the 18 December chain built on live rev189g
+> (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
+> and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
+> on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
+> NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
+> 17 December rev190 FOXY-speaking preview. The public live build is
+> now rev190; these docs and the rev190 screenshots are prepared
+> locally and still need their own docs push. **Open TODO:** the
+> service-worker cache is still rev189g (`sw.js` unchanged in the
+> rev190 index commit) — bump it to rev190 and md5-verify the live
+> site against the pushed index. Honest
+> limits: headless/solo playtest only; physical Infinix lag, real QR
+> camera scan, two-phone hotspot, booth monitor and physical gamepad
+> still unproven. The public trailer / AI Workflow Story links below
+> still show rev185-era footage; the rev189g recut exists locally but
+> has not been uploaded, so no new video URL is claimed here.
+>
+
 > **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
 
 **2-player offline rhythm duel built to hype event booths.**
@@ -17,25 +39,28 @@ Event Mini Game**.
 - 🎪 **Play Booth Mode (1-tap QUICK DUEL):** https://ilhambuilds.github.io/hype-call/?booth=1
 - 📺 **Second-monitor leaderboard:** https://ilhambuilds.github.io/hype-call/?board=1
 - 🛠️ **Operator panel:** open Booth Mode, then tap the top-left corner 5 times quickly
-- 🎬 **Demo trailer:** https://youtu.be/l-hS79gTZqk
-- 🤖 **AI Workflow Story:** https://youtu.be/EWWdNfMzo7U
+- 🎬 **Demo trailer:** https://youtu.be/l-hS79gTZqk (public cut, rev185-era footage; rev189g/rev190 recut not uploaded yet)
+- 🤖 **AI Workflow Story:** https://youtu.be/EWWdNfMzo7U (public cut, rev185-era footage; rev189g/rev190 recut not uploaded yet)
 
-![HYPE CALL rev185 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev185-booth-attract.png)
+![HYPE CALL rev190 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev190-booth-attract.png)
 
-| ![rev185 CALL phase with counter-triangle badge](docs/screenshots/rev185-call.png) | ![rev185 BEAT phase](docs/screenshots/rev185-beat.png) | ![rev185 second-monitor leaderboard](docs/screenshots/rev185-board.png) |
+| ![rev190 CALL phase with counter-triangle badge](docs/screenshots/rev190-call.png) | ![rev190 BEAT phase](docs/screenshots/rev190-beat.png) | ![rev190 second-monitor leaderboard](docs/screenshots/rev190-board.png) |
 |---|---|---|
-| CALL phase (rev185) | BEAT phase (rev185) | Leaderboard board (rev185) |
+| CALL phase (rev190) | BEAT phase (rev190) | Leaderboard board (rev190) |
 
-![rev185 Circle Drop beat style](docs/screenshots/rev185-circle.png)
+![rev190 Circle Drop beat style](docs/screenshots/rev190-circle.png)
 
-Screenshots above are real gameplay captured from the rev185 build
-(16 December 2026, rev185 index md5 `c6e684344b6ff970a9f8365fbcbe6b5a`): the booth
-attract screen with 1-tap QUICK DUEL, a CALL phase with the counter-triangle
-badge, the BEAT phase, the second-monitor leaderboard, and Circle Drop,
-the official third beat style. The current live rev186 build only adds
-small polish on top of rev185 (glyph, title-spacing and favicon fixes;
-gameplay unchanged), so these rev185 screenshots still show the current
-game honestly. Earlier captures remain in `docs/` as history.
+Screenshots above are real gameplay captured headless (1280x720,
+PERFORMANCE FULL, booth mode, 0 page errors) from the rev190 final
+preview build (19 December 2026, preview index md5
+`74e795dc2876dedc67d5f0457c07f646`, meta `9.4.7-rev190-final-preview`;
+pushed index is the same code with meta `9.4.7-rev190`, md5
+`8f84e1e9de5c1bacf4d93713dcc03909`;
+board uses seeded local leaderboard/queue data for display): the booth
+attract screen with 1-tap QUICK DUEL, a CALL phase with the
+counter-triangle badge, the BEAT phase, the second-monitor leaderboard,
+and Circle Drop, the official third beat style. Earlier rev185/rev189g
+captures remain in `docs/` as history.
 
 ## Play in under 10 seconds
 
@@ -47,14 +72,39 @@ game honestly. Earlier captures remain in `docs/` as history.
    are PC / booth-monitor only, phones always play Classic Tap).
 4. Win 3 rounds to become Coach of the Booth.
 
-Current live build: **v9.4.3 rev186** (game, 16 December 2026, index md5
-`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`) + coach
-card **rev140** (unchanged) — one self-contained HTML file, about
-**4.1 MB** (4,055,764 bytes), plus `sw.js` (service-worker cache
-**rev186**), `manifest.webmanifest` and `card.html` (~362 KB). The
-public live links above serve rev186: rev185 plus three small polish fixes (MORE + glyph instead of a missing-font box, desktop title spacing clear of the JetBrains badge, inline SVG favicon so the console has 0 errors; gameplay unchanged), which brings the whole
-rev178–rev185 preview chain live at once. Once
-loaded it needs no internet to play.
+Current live build: **v9.4.4 rev189g** (game, 18 December 2026, index
+md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`,
+service-worker cache rev189g) + coach card **rev140** (unchanged) — one
+self-contained HTML file, about **4.8 MB** (4,754,517 bytes), plus
+`sw.js`, `manifest.webmanifest` and `card.html` (~362 KB). The rev190
+index on top of it (4,759,137 bytes, commit `2e6e85c0`) is documented
+in the banner at the top of this file; live-site md5 verification and
+the sw.js cache bump are still open. Once loaded it needs no internet to play.
+
+What rev190 changes on top of rev189g:
+
+- **Celah/audit fixes:** KOTH champion rotation now retires the champion
+  when the operator max-defenses limit is reached, booth mode no longer
+  persists a visitor's colorblind toggle, the operator panel focuses
+  correctly, and the operator live view is throttled/encoded off the
+  render path instead of posting every frame.
+- **HARD portrait:** Classic Tap notes on a narrow portrait phone are
+  thinner with a clear gap between dense spam notes, hit/lane glow is
+  flattened in that mode, the attract tutorial sits below the JetBrains
+  flag, and the end-screen NEXT DUEL button stays whole in portrait
+  (label follows rotation).
+- **Operator panel + end screen:** the panel opens scrolled to the top,
+  the GAMEPAD TESTER title is fully visible in portrait, no raw comment
+  text leaks into the panel, quick-duel wins title correctly for both
+  coaches, and on CPU loss FOXY loops point-wave-point with the
+  existing frames (static wave under reduce motion, never back to sad)
+  under a GAME OVER / TRY AGAIN, COACH! title.
+- **Chiptune:** the 10 EASY (100 BPM) and NORMAL (120 BPM) songs now
+  play the pure sudden-death rhythm — same timbre, volume and pattern
+  as the sudden-death track, only the tempo and each song's
+  melody/root differ. HARD and sudden death are unchanged. BPM,
+  scoring and storage are unchanged everywhere.
+
 
 ## How to play
 
@@ -253,7 +303,8 @@ itself while nobody is playing.
   release, after the tab becomes visible again, and on the next booth
   input. Rev143 also fixes FOXY's solo-CPU call-streak
   counter so two lost CALLs in a row trigger her contextual line.
-- **Rev144–rev186 chain (current):** EARLY/LATE timing feedback and a
+- **Rev188–rev190 chain (current line):** doodle crowd, splash FOXY and smooth Classic notes (rev189b–rev189f, Bash.tv polish), FOXY pose lock and portrait/landscape layout fixes (rev189g, live), then celah fixes, HARD portrait spacing, operator-panel fixes, FOXY point-wave-point loop and pure sudden-death chiptune for EASY/NORMAL (rev190 index pushed, docs sync pending — see banner).
+- **Rev144–rev186 chain:** EARLY/LATE timing feedback and a
   clearer visual hierarchy (rev144–rev145); claim anti-mistap confirmation
   plus a claim guard so Enter-spam cannot duplicate or skip the initials
   claim (rev146, rev159); the offline arena-poster photo card above
@@ -486,10 +537,11 @@ itself while nobody is playing.
 ## Tests (measured, not claimed)
 
 Every version is verified in a real browser (headless Chromium) before it
-ships. Latest numbers, rev144–rev186 + card rev140 (16 December 2026).
-Rev186 is the current public live build (index md5
-`8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`,
-service-worker cache rev186, card.html still rev140 unchanged): rev185
+ships. Latest numbers: rev190 verification in TESTING.md
+(18–19 December 2026); the rev144–rev186 numbers below are the
+16 December record. Rev190 is the current pushed build (see banner). Historically, rev186 was live
+(index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta
+`9.4.3-rev186`, service-worker cache rev186, card.html rev140): rev185
 brought the rev178–rev185 preview chain live at once, and rev186 adds
 small polish only (glyph, title-spacing and favicon fixes; gameplay
 unchanged). The rev144–rev185 checks below are the
@@ -1098,8 +1150,12 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   Claude reviewing/polishing, verified headless per revision and
   playtested solo by the builder on his phone; Junie quota stayed out,
   so no Junie build is claimed for this stretch, and WebStorm inspection
-  (from rev129, below) is the JetBrains IDE evidence. Rev186 is the
-  current live build; card.html stays rev140.
+  (from rev129, below) is the JetBrains IDE evidence.
+- **Rev188–rev190:** Ilham polished rev188 through rev189b–rev189f with
+  the AI bot inside Bash.tv; Muse inspected that chain and shipped
+  rev189g live, then built the rev190 preview directly. No Junie or
+  WebStorm build is claimed for rev189g/rev190. Rev189g is the current
+  live build, rev190 index pushed, docs sync pending; card.html stays rev140.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
   whenever Junie's quota runs out.
@@ -1150,7 +1206,8 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
 
 ## Revision history (short)
 
-- **rev178–rev186 + card rev140** (16 Dec 2026, current): rev178 audit
+- **rev188–rev190 + card rev140** (18–19 Dec 2026, rev189g, rev190 index pushed): rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes), rev189g FOXY sad → point → motivating wave pose lock on CPU loss plus portrait poster/QR and landscape tutorial layout (live, gameplay/BPM/scoring/storage unchanged from rev189f); rev190 celah/audit fixes, HARD portrait note spacing, operator-panel scroll/comment-leak fixes, FOXY point-wave-point loop and GAME OVER title on CPU loss, pure sudden-death chiptune rhythm for the 10 EASY/NORMAL songs at unchanged BPM (preview, not pushed yet — see banner). Numbering note: the abandoned 17 Dec rev187–rev207 crowd/mouth previews are a separate preview chain and never went live; this rev188–rev190 chain is the live line.
+- **rev178–rev186 + card rev140** (16 Dec 2026): rev178 audit
   fixes (HOW TO PLAY keyboard/gamepad skip after 1 s, solo CPU loss
   CPU WINS / TRY AGAIN, winners-only leaderboard, FOXY bubble hidden on
   wheel/reveal/end, desktop QR clear of REMATCH/CONTINUE); rev179 KOTH

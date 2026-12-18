@@ -1,5 +1,27 @@
 # How HYPE CALL was built with JetBrains tools
 
+> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **v9.4.7 rev190** (pushed index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
+> `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
+> unchanged. This rev190 is the 18 December chain built on live rev189g
+> (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
+> and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
+> on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
+> NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
+> 17 December rev190 FOXY-speaking preview. The public live build is
+> now rev190; these docs and the rev190 screenshots are prepared
+> locally and still need their own docs push. **Open TODO:** the
+> service-worker cache is still rev189g (`sw.js` unchanged in the
+> rev190 index commit) — bump it to rev190 and md5-verify the live
+> site against the pushed index. Honest
+> limits: headless/solo playtest only; physical Infinix lag, real QR
+> camera scan, two-phone hotspot, booth monitor and physical gamepad
+> still unproven. The public trailer / AI Workflow Story links below
+> still show rev185-era footage; the rev189g recut exists locally but
+> has not been uploaded, so no new video URL is claimed here.
+>
+
 > **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
 
 An honest record of which tools did what, for the Cloud9 x JetBrains
@@ -18,10 +40,11 @@ against a commit, a file in this repo, or a screenshot are written here.
   ("Insufficient account balance. All tokens in your account have been
   spent."), and the owner approved direct work while the quota is out.
   These revisions were verified the same way, in real headless Chromium,
-  and the live files are md5-verified. Current live build (16 December
-  2026): game rev186 (index md5 `8c7b31cbe6cfe4c603148fdded753617`,
-  version meta `9.4.3-rev186`, service-worker cache rev186) + coach card
-  rev140 unchanged. No Junie build is claimed after rev13.
+  and the live files are md5-verified. Current live build (18 December
+  2026): game rev189g (index md5 `89046c223f397bd4575c0ab78889a70c`,
+  version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach
+  card rev140 unchanged, rev190 index pushed on top. No Junie build is
+  claimed after rev13.
 - **Claude after v7.4:** review and assessment, plus the arena spectacle
   layer (rev113–rev114) built from a written brief and verified
   independently before merging. Claude never edits game code outside a
@@ -30,6 +53,14 @@ against a commit, a file in this repo, or a screenshot are written here.
   fixes and verification of the rev128 codebase; the committed `.idea/`
   project files are the IDE evidence. WebStorm did not replace Junie as
   the builder after rev13, and no such claim is made.
+- **rev187–rev190:** the 17 December rev187–rev207 crowd/mouth
+  previews were abandoned and never went live. Ilham polished rev188
+  through rev189b–rev189f with the AI bot inside **Bash.tv**; Muse
+  inspected that chain outside Bash.tv and shipped rev189g live, then
+  built rev190 directly (celah fixes, HARD portrait,
+  operator panel, FOXY loop, pure sudden-death chiptune), verified
+  headless. **No Junie build and no WebStorm build is claimed for
+  rev189g/rev190** — Junie's quota was still out.
 - **JetBrains Air:** not used.
 
 ## Timeline
@@ -47,6 +78,9 @@ against a commit, a file in this repo, or a screenshot are written here.
 | 7 Dec 2026 | This file written; rev28 live | Direct (Max) |
 | 12 Dec 2026 | rev128 shipped; WebStorm 2026.3.1 inspection pass over the rev128 code, valid findings fixed as rev129, `.idea/` committed | WebStorm (inspection/refactor/verification) + Direct |
 | 12–16 Dec 2026 | rev130–rev186 built directly, Junie quota still out; rev178–rev185 preview chain landed together in rev185, rev186 is glyph/title-spacing/favicon polish only, gameplay unchanged | Direct (Max/Muse), WebStorm inspection evidence from rev129 |
+| 17 Dec 2026 | rev187–rev207 crowd/mouth previews explored and abandoned, never live | Direct (Muse) + Cerry previews |
+| 18 Dec 2026 | rev188 polished through rev189b–rev189f (doodle crowd, splash FOXY, smooth Classic notes); rev189g inspection/fixes shipped live | AI bot inside Bash.tv (rev189b–rev189f) + Direct (Muse, rev189g) |
+| 18–19 Dec 2026 | rev190: celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune EASY/NORMAL; index pushed `2e6e85c0`, docs sync pending | Direct (Muse), headless verification |
 
 ## What Junie actually did (v7.4–rev13)
 
@@ -211,6 +245,16 @@ chain landed together in rev185; rev186 only fixes MORE/MENU glyphs,
 desktop title spacing and the inline SVG favicon, with gameplay
 unchanged (index md5 `8c7b31cbe6cfe4c603148fdded753617`, meta
 `9.4.3-rev186`, cache rev186, card rev140 unchanged).
+
+## Epilogue — rev187–rev190
+
+Junie's quota never recovered during this stretch either, so no Junie
+claim is made after rev13. The honest split for the live line is:
+Bash.tv's AI bot for Ilham's rev189b–rev189f polish, Muse direct
+for the rev189g inspection/fixes that went live and for rev190,
+Ilham's solo playtest verdict still open. WebStorm evidence remains
+the rev129 inspection stretch; it is not claimed as the builder for
+rev189g/rev190.
 
 ## Setup problems worth recording
 

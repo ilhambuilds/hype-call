@@ -1,5 +1,7 @@
 # HYPE CALL — AI Workflow Story (a comic in words)
 
+> **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `3159fcde0b50b852aa719cd279097fa6`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
+
 *How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
 > **Current build:** game **v9.4.3 rev186** (16 December 2026, index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta `9.4.3-rev186`, service-worker cache rev186) + coach card **rev140** unchanged. The rev178–rev185 preview chain went live together in rev185. The comic below is the 1 December story; the epilogue records honestly how rev14–rev186 were built after Junie's quota ran out.

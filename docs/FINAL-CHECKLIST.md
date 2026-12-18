@@ -1,5 +1,7 @@
 # HYPE CALL — Final checklist before submit (fix-plan §8)
 
+> **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `3159fcde0b50b852aa719cd279097fa6`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
+
 > **Status banner (17 December 2026): rev186 current, checklist below
 > historical / superseded.** Current live build is game v9.4.3 rev186
 > (index md5 `8c7b31cbe6cfe4c603148fdded753617`, meta `9.4.3-rev186`,

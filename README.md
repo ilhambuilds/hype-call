@@ -345,7 +345,7 @@ itself while nobody is playing.
   DPR cap (rev185; see Tests), then small polish only in rev186
   (MORE + / MENU - glyphs, desktop title spacing, inline SVG favicon;
   gameplay unchanged). There is **no
-  phone-controller mode** in rev186: the rev165–rev168 prototype was
+  phone-controller mode** in rev190: the rev165–rev168 prototype was
   removed in rev169, so the booth stays one screen with
   keyboard / touch / gamepad and needs no internet.
 - **CSV export** (`hypecall-booth-<event>.csv`) of booth results from the operator
@@ -521,7 +521,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version:
-  `rev186`.
+  `rev189g`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -1014,7 +1014,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
 3. For the event floor, use `?booth=1`: QUICK DUEL is a 1-tap
    first-to-2 duel, ENTER NAMES / KOTH QUEUE is first-to-3.
 4. **Operator panel:** tap the top-left corner 5 times quickly. In
-   rev186 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
+   rev190 it holds MODE, BEAT STYLE (Classic Tap / Arrow Dance /
    Circle Drop) and THEME for staff (disabled during a match/end
    screen, and the panel cannot be opened mid-match at all), KOTH
    DIFFICULTY (EASY/NORMAL/HARD for King of the Hill matches,

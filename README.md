@@ -206,7 +206,7 @@ itself while nobody is playing.
   **KOTH DIFFICULTY** (EASY 100 BPM / NORMAL 120 / HARD 140) in the
   operator panel, it is saved on the booth device and applies from the
   next KOTH match.
-- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev186):** after a
+- **Coach card (`card.html`, ~362 KB, self-contained, rev140, unchanged in rev190):** after a
   match, the end screen shows a QR code linking to a shareable coach card
   with your match stats. Rarity gates (rev128, earned not given): ROOKIE
   CALLER win EASY, TACTICAL COACH win NORMAL, CLUTCH MASTER win HARD,
@@ -267,7 +267,7 @@ itself while nobody is playing.
   score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (service-worker cache rev186; index.html +
+  `card.html` is cached too (service-worker cache rev189g; index.html +
   card.html are network-first, the manifest cache-first), so a previously
   opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -541,7 +541,7 @@ ships. Latest numbers: rev190 verification in TESTING.md
 (18–19 December 2026); the rev144–rev186 numbers below are the
 16 December record. Rev190 is the current pushed build (see banner). Historically, rev186 was live
 (index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta
-`9.4.3-rev186`, service-worker cache rev186, card.html rev140): rev185
+`9.4.3-rev186`, service-worker cache rev189g, card.html rev140): rev185
 brought the rev178–rev185 preview chain live at once, and rev186 adds
 small polish only (glyph, title-spacing and favicon fixes; gameplay
 unchanged). The rev144–rev185 checks below are the
@@ -1059,7 +1059,7 @@ playtests on a real phone are recorded in `docs/playtest/PLAYTEST.md`.
   icons, CALL/BEAT/Arrow/Circle inputs, operator tester) is verified
   headless with mocked pads; a physical stick has never been tested.
 - **No phone-controller mode.** The rev165–rev168 prototype was removed
-  in rev169 and is not in rev186; both coaches play on the one booth
+  in rev169 and is not in rev190; both coaches play on the one booth
   screen with keyboard, touch or gamepad.
 - **Arrow Dance and Circle Drop are PC / booth-monitor only (rev180).**
   Phones in portrait or landscape always play Classic Tap, including
@@ -1230,7 +1230,7 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless;
   rev186 small polish only (MORE + / MENU - glyphs, desktop title
   spacing clear of the JetBrains badge, inline SVG favicon, 0 console
-  errors; gameplay unchanged). Service-worker cache rev186; card.html
+  errors; gameplay unchanged). Service-worker cache rev189g; card.html
   rev140 unchanged.
 - **rev144–rev177 + card rev140** (14–15 Dec 2026): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;

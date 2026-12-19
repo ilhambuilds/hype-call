@@ -1,33 +1,33 @@
 # Testing — HYPE CALL (game rev190 + coach card rev140)
 
-> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5
 > `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
 > `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
-> unchanged. This rev190 is the 18 December chain built on live rev189g
+> unchanged. This rev190 is the 18 December chain built on rev189g
 > (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
 > and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
 > on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
 > NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
 > 17 December rev190 FOXY-speaking preview. The public live build is
-> now rev190; these docs and the rev190 screenshots are prepared
-> locally and still need their own docs push. **Open TODO:** the
-> service-worker cache is still rev189g (`sw.js` unchanged in the
-> rev190 index commit) — bump it to rev190 and md5-verify the live
-> site against the pushed index. Honest
+> now rev190; these docs, the rev190 screenshots, the public HD
+> rev190 trailer / AI Workflow videos and the Devpost page are synced.
+> The service-worker cache is rev190.
+> Live-site verification:
+> game and sw.js checked 19 December 2026. Honest
 > limits: headless/solo playtest only; physical Infinix lag, real QR
 > camera scan, two-phone hotspot, booth monitor and physical gamepad
-> still unproven. The public trailer / AI Workflow Story links below
-> still show rev185-era footage; the rev189g recut exists locally but
-> has not been uploaded, so no new video URL is claimed here.
+> still unproven. The public HD rev190 trailer / AI Workflow Story
+> links below are the current cuts; the older rev189g cuts are unlisted.
+> Trailer: https://youtu.be/fT1UCJBCwIM — Workflow: https://youtu.be/mPN0CvgLuqQ.
 >
 
-> **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
+> **Archive — Update 18 December 2026 — rev189g (superseded by rev190):** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. At that time screenshots/video links still showed rev185/rev186; they have since been replaced by the rev190 set above.
 
-> Current live build: game **v9.4.4 rev189g** (index md5
-> `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`,
-> service-worker cache rev189g) + coach card **rev140** unchanged
-> (18 December 2026). Rev190 verification is directly below;
+> Current live build: game **v9.4.7 rev190** (index md5
+> `8f84e1e9de5c1bacf4d93713dcc03909`, version meta `9.4.7-rev190`,
+> service-worker cache rev190) + coach card **rev140** unchanged
+> (19 December 2026). Rev190 verification is directly below; rev189g is archive history above;
 > rev144–rev186 follows as the previous live record and rev142/rev143 as
 > the previous live record. Booth soak + gamepad verification from
 > rev140/rev141 are at the end of this file as history. Sections dated

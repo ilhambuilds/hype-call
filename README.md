@@ -1,28 +1,28 @@
 # HYPE CALL
 
-> **Update 19 December 2026 — rev190 index pushed, docs sync pending:** game
+> **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5
 > `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
 > `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
-> unchanged. This rev190 is the 18 December chain built on live rev189g
+> unchanged. This rev190 is the 18 December chain built on rev189g
 > (celah/audit fixes, HARD portrait note spacing, operator-panel scroll
 > and comment-leak fixes, FOXY point-wave-point loop and GAME OVER title
 > on CPU loss, and pure sudden-death chiptune rhythm for the 10 EASY /
 > NORMAL songs at unchanged 100 / 120 BPM) — it is **not** the abandoned
 > 17 December rev190 FOXY-speaking preview. The public live build is
-> now rev190; these docs and the rev190 screenshots are prepared
-> locally and still need their own docs push. **Open TODO:** the
-> service-worker cache is still rev189g (`sw.js` unchanged in the
-> rev190 index commit) — bump it to rev190 and md5-verify the live
-> site against the pushed index. Honest
+> now rev190; these docs, the rev190 screenshots, the public HD
+> rev190 trailer / AI Workflow videos and the Devpost page are synced.
+> The service-worker cache is rev190.
+> Live-site verification:
+> game and sw.js checked 19 December 2026. Honest
 > limits: headless/solo playtest only; physical Infinix lag, real QR
 > camera scan, two-phone hotspot, booth monitor and physical gamepad
-> still unproven. The public trailer / AI Workflow Story links below
-> still show rev185-era footage; the rev189g recut exists locally but
-> has not been uploaded, so no new video URL is claimed here.
+> still unproven. The public HD rev190 trailer / AI Workflow Story
+> links below are the current cuts; the older rev189g cuts are unlisted.
+> Trailer: https://youtu.be/fT1UCJBCwIM — Workflow: https://youtu.be/mPN0CvgLuqQ.
 >
 
-> **Update 18 December 2026 — rev189g live:** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. Screenshots/video links below may still show rev185/rev186 until the rev189g recut is uploaded.
+> **Archive — Update 18 December 2026 — rev189g (superseded by rev190):** game **v9.4.4 rev189g** (index md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`, service-worker cache rev189g) + coach card rev140 unchanged. Basis: Ilham's rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth notes), then rev189g inspection/fixes with Muse outside Bash.tv (FOXY sad → point → motivating wave pose locked on CPU loss, portrait arena-poster/QR layout, landscape tutorial placement). Gameplay/BPM/scoring/storage unchanged from rev189f. Verified headless: fresh FOXY-lock harness 24 assertions pass, 0 page errors. Honest limits: headless/solo playtest only; physical Infinix lag, real QR camera scan, two-phone hotspot, booth monitor and physical gamepad still unproven. At that time screenshots/video links still showed rev185/rev186; they have since been replaced by the rev190 set above.
 
 **2-player offline rhythm duel built to hype event booths.**
 
@@ -39,8 +39,8 @@ Event Mini Game**.
 - 🎪 **Play Booth Mode (1-tap QUICK DUEL):** https://ilhambuilds.github.io/hype-call/?booth=1
 - 📺 **Second-monitor leaderboard:** https://ilhambuilds.github.io/hype-call/?board=1
 - 🛠️ **Operator panel:** open Booth Mode, then tap the top-left corner 5 times quickly
-- 🎬 **Demo trailer:** https://youtu.be/l-hS79gTZqk (public cut, rev185-era footage; rev189g/rev190 recut not uploaded yet)
-- 🤖 **AI Workflow Story:** https://youtu.be/EWWdNfMzo7U (public cut, rev185-era footage; rev189g/rev190 recut not uploaded yet)
+- 🎬 **Demo trailer:** https://youtu.be/fT1UCJBCwIM (HD, public, rev190)
+- 🤖 **AI Workflow Story:** https://youtu.be/mPN0CvgLuqQ (HD, public, rev190)
 
 ![HYPE CALL rev190 booth attract screen with 1-tap QUICK DUEL](docs/screenshots/rev190-booth-attract.png)
 
@@ -72,14 +72,14 @@ captures remain in `docs/` as history.
    are PC / booth-monitor only, phones always play Classic Tap).
 4. Win 3 rounds to become Coach of the Booth.
 
-Current live build: **v9.4.4 rev189g** (game, 18 December 2026, index
-md5 `89046c223f397bd4575c0ab78889a70c`, version meta `9.4.4-rev189g`,
-service-worker cache rev189g) + coach card **rev140** (unchanged) — one
-self-contained HTML file, about **4.8 MB** (4,754,517 bytes), plus
-`sw.js`, `manifest.webmanifest` and `card.html` (~362 KB). The rev190
-index on top of it (4,759,137 bytes, commit `2e6e85c0`) is documented
-in the banner at the top of this file; live-site md5 verification and
-the sw.js cache bump are still open. Once loaded it needs no internet to play.
+Current live build: **v9.4.7 rev190** (game, 19 December 2026, index
+md5 `8f84e1e9de5c1bacf4d93713dcc03909`, version meta `9.4.7-rev190`,
+service-worker cache rev190) + coach card **rev140** (unchanged) — one
+self-contained HTML file, about **4.8 MB** (4,759,137 bytes), plus
+`sw.js`, `manifest.webmanifest` and `card.html` (~362 KB). The rev189g
+build below it (4,754,517 bytes) is archive history, documented
+in the archive banner at the top of this file; the live game and
+sw.js cache were verified at rev190 on 19 December 2026. Once loaded it needs no internet to play.
 
 What rev190 changes on top of rev189g:
 
@@ -267,7 +267,7 @@ itself while nobody is playing.
   score are unchanged.
 - **Offline:** a service worker + manifest cache the game after the first
   load — the single file makes zero network requests while playing.
-  `card.html` is cached too (service-worker cache rev189g; index.html +
+  `card.html` is cached too (service-worker cache rev190; index.html +
   card.html are network-first, the manifest cache-first), so a previously
   opened card loads offline; the first scan still needs internet on the player's phone (see
   Honest limits).
@@ -303,7 +303,7 @@ itself while nobody is playing.
   release, after the tab becomes visible again, and on the next booth
   input. Rev143 also fixes FOXY's solo-CPU call-streak
   counter so two lost CALLs in a row trigger her contextual line.
-- **Rev188–rev190 chain (current line):** doodle crowd, splash FOXY and smooth Classic notes (rev189b–rev189f, Bash.tv polish), FOXY pose lock and portrait/landscape layout fixes (rev189g, live), then celah fixes, HARD portrait spacing, operator-panel fixes, FOXY point-wave-point loop and pure sudden-death chiptune for EASY/NORMAL (rev190 index pushed, docs sync pending — see banner).
+- **Rev188–rev190 chain (current line):** doodle crowd, splash FOXY and smooth Classic notes (rev189b–rev189f, Bash.tv polish), FOXY pose lock and portrait/landscape layout fixes (rev189g, archive), then celah fixes, HARD portrait spacing, operator-panel fixes, FOXY point-wave-point loop and pure sudden-death chiptune for EASY/NORMAL (rev190, live — see banner).
 - **Rev144–rev186 chain:** EARLY/LATE timing feedback and a
   clearer visual hierarchy (rev144–rev145); claim anti-mistap confirmation
   plus a claim guard so Enter-spam cannot duplicate or skip the initials
@@ -521,7 +521,7 @@ itself while nobody is playing.
   `ignoreSearch`, so `card.html` matches the cached card with any query
   string — and with any `#c=...` fragment too (fragments are never sent to
   the server or the cache). The manifest is cache-first. Cache version:
-  `rev189g`.
+  `rev190`.
 - **Deploy check (runbook):** install uses `cache.addAll`
   (all-or-nothing — if one asset 404s, the whole install fails silently
   and the old worker keeps serving the old game), so after every push
@@ -541,7 +541,7 @@ ships. Latest numbers: rev190 verification in TESTING.md
 (18–19 December 2026); the rev144–rev186 numbers below are the
 16 December record. Rev190 is the current pushed build (see banner). Historically, rev186 was live
 (index md5 `8c7b31cbe6cfe4c603148fdded753617`, version meta
-`9.4.3-rev186`, service-worker cache rev189g, card.html rev140): rev185
+`9.4.3-rev186`, card.html rev140): rev185
 brought the rev178–rev185 preview chain live at once, and rev186 adds
 small polish only (glyph, title-spacing and favicon fixes; gameplay
 unchanged). The rev144–rev185 checks below are the
@@ -1154,8 +1154,8 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
 - **Rev188–rev190:** Ilham polished rev188 through rev189b–rev189f with
   the AI bot inside Bash.tv; Muse inspected that chain and shipped
   rev189g live, then built the rev190 preview directly. No Junie or
-  WebStorm build is claimed for rev189g/rev190. Rev189g is the current
-  live build, rev190 index pushed, docs sync pending; card.html stays rev140.
+  WebStorm build is claimed for rev189g/rev190. Rev190 is the current
+  live build, docs/videos/Devpost synced; card.html stays rev140.
 - **Claude (Anthropic)** was the AI pair-programmer for the early builds
   (v1–v7.3) and a reviewer afterwards — and it still helps polish the code
   whenever Junie's quota runs out.
@@ -1206,7 +1206,7 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
 
 ## Revision history (short)
 
-- **rev188–rev190 + card rev140** (18–19 Dec 2026, rev189g, rev190 index pushed): rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes), rev189g FOXY sad → point → motivating wave pose lock on CPU loss plus portrait poster/QR and landscape tutorial layout (live, gameplay/BPM/scoring/storage unchanged from rev189f); rev190 celah/audit fixes, HARD portrait note spacing, operator-panel scroll/comment-leak fixes, FOXY point-wave-point loop and GAME OVER title on CPU loss, pure sudden-death chiptune rhythm for the 10 EASY/NORMAL songs at unchanged BPM (preview, not pushed yet — see banner). Numbering note: the abandoned 17 Dec rev187–rev207 crowd/mouth previews are a separate preview chain and never went live; this rev188–rev190 chain is the live line.
+- **rev188–rev190 + card rev140** (18–19 Dec 2026, rev190 live; rev189g archive): rev188 polished through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes), rev189g FOXY sad → point → motivating wave pose lock on CPU loss plus portrait poster/QR and landscape tutorial layout (archive, gameplay/BPM/scoring/storage unchanged from rev189f); rev190 celah/audit fixes, HARD portrait note spacing, operator-panel scroll/comment-leak fixes, FOXY point-wave-point loop and GAME OVER title on CPU loss, pure sudden-death chiptune rhythm for the 10 EASY/NORMAL songs at unchanged BPM (live — see banner). Numbering note: the abandoned 17 Dec rev187–rev207 crowd/mouth previews are a separate preview chain and never went live; this rev188–rev190 chain is the live line.
 - **rev178–rev186 + card rev140** (16 Dec 2026): rev178 audit
   fixes (HOW TO PLAY keyboard/gamepad skip after 1 s, solo CPU loss
   CPU WINS / TRY AGAIN, winners-only leaderboard, FOXY bubble hidden on
@@ -1230,7 +1230,7 @@ Ilham/Jolly track and is credited in `CREDITS.md`. No code or assets were copied
   26.0 fps; FULL/PC not reduced), 115 pass 0 fail 0 JS errors headless;
   rev186 small polish only (MORE + / MENU - glyphs, desktop title
   spacing clear of the JetBrains badge, inline SVG favicon, 0 console
-  errors; gameplay unchanged). Service-worker cache rev189g; card.html
+  errors; gameplay unchanged). Service-worker cache rev190 (current); card.html
   rev140 unchanged.
 - **rev144–rev177 + card rev140** (14–15 Dec 2026): rev144
   EARLY/LATE feedback; rev145 visual hierarchy; rev146 claim anti-mistap;

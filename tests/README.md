@@ -1,12 +1,12 @@
 # Tests — HYPE CALL
 
 Automated checks for the game, run in real headless Chromium
-(Playwright). Current live build: **v9.4.4 rev189g** + coach card
-**rev140** (18 December 2026), with service-worker cache **rev189g**;
+(Playwright). Current live build: **v9.4.7 rev190** + coach card
+**rev140** (19 December 2026), with service-worker cache **rev190**;
 rev190 verification is recorded in `TESTING.md`. The rev190
 harnesses (celah, hard-portrait, operator-panel, end-title-foxy,
-chiptune, pure-sudden) still live with the preview build and should be
-copied into `tests/` when rev190 is pushed. The rev142/rev143 checks
+chiptune, pure-sudden) were recorded in `TESTING.md` for the rev190 build;
+rev189g is archive history. The rev142/rev143 checks
 below are the historical record.
 
 ## Current rev142/rev143 checks

@@ -1,6 +1,33 @@
 # Changelog
 
-## Unreleased — rev197 candidate: Cloud9 center logo visible again (local, not pushed)
+## rev197 — live 20 December 2026 (v9.4.14-rev197)
+
+- The rev191–rev197 chain below went live together on
+  20 December 2026 at https://ilhambuilds.github.io/hype-call/
+  (version meta `9.4.14-rev197`, index md5
+  `13b01b7aa35874f01f243b7f7bc7a46c`, service-worker cache rev197,
+  coach card rev140 unchanged; main commit `c320d456`, parent
+  rev190). Gameplay, BPM and scoring are unchanged from rev190;
+  the chain is console-clean, Booth Clean, anonymous playtest log,
+  `npm test`, KOTH phone/leaderboard/FOXY fixes, weak-phone
+  performance, decorative-particle removal, single-channel FOXY
+  hype-burst voice, and the visible Cloud9 center emblem.
+- Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
+  (20 December 2026); `audit-overlap` = 1438 checks passed,
+  0 failures. Full `npm test` runs 6 suites (quick 5 + audit).
+- Videos synced 20 December 2026: rev197 trailer https://youtu.be/wptmxQyNsWo and
+  AI Workflow Story https://youtu.be/_MDGC4gXPhU are public, replacing the rev190 cuts.
+  Not done yet, stated plainly: the CI workflow file
+  (`.github/workflows/test.yml`) is prepared locally but has not
+  reached GitHub main (push token has no `workflow` scope), so
+  GitHub Actions has not run it and the README badge is not active
+  yet.
+- Honest limits unchanged: headless and solo playtest only so far;
+  physical Infinix lag feel, a real QR camera scan, two phones on
+  one hotspot, a real booth monitor, a physical gamepad and a
+  people playtest at a real booth are still unproven.
+
+## rev197 (shipped in rev197, live 20 December 2026): Cloud9 center logo visible again
 
 - Center emblem was effectively missing in gameplay: q5 white mark at y112
   sat under the SHARED HYPE pill and white clouds; portrait attract emblem
@@ -10,13 +37,14 @@
   emblem in the center gap between panels (y320, r14) for attract + gameplay.
 - Verified by deterministic screenshots: attract + beat at 1280x720 and
   390x844, logo visible center in all four, zero page errors.
-- Visual only; gameplay/BPM/scoring/storage unchanged. Live remains rev190.
-  Service-worker cache rev197.
+- Visual only; gameplay/BPM/scoring/storage unchanged. Shipped
+  live as rev197 on 20 December 2026. Service-worker cache rev197.
 
-## Unreleased — rev196 candidate: FOXY hype-burst voice never doubles (local, not pushed)
+## rev196 (shipped in rev197, live 20 December 2026): FOXY hype-burst voice never doubles
 
-- Basis: rev195 candidate below. Live build remains rev190; rev196
-  awaits Ilham's approval, nothing pushed, Devpost/YouTube untouched.
+- Basis: rev195 below. At the time this was a local candidate on
+  top of live rev190; it shipped live inside rev197 on
+  20 December 2026. YouTube rev197 videos are public (see top).
 - Bug (Ilham, physical phone): FOXY voice often doubled / overlapped
   at hype burst. Cause: the crowd-burst line played on a separate
   Audio element while the main FOXY line kept speaking.
@@ -30,10 +58,11 @@
   Service-worker cache rev196.
 - Not verified: physical Infinix speaker check by Ilham.
 
-## Unreleased — rev195 candidate: decorative/UI particles removed, lamps and crowd remain (local, not pushed)
+## rev195 (shipped in rev197, live 20 December 2026): decorative/UI particles removed, lamps and crowd remain
 
-- Basis: rev194 candidate below. Live build remains rev190; rev195
-  awaits Ilham's approval, nothing pushed, Devpost/YouTube untouched.
+- Basis: rev194 below. At the time this was a local candidate on
+  top of live rev190; it shipped live inside rev197 on
+  20 December 2026. YouTube rev197 videos are public (see top).
 - Removed on every device and performance mode, including FULL:
   splash sparkles/doodles, title and lane-end doodles, hit-pop
   doodles, crowd doodle bursts, confetti/celebration particles,
@@ -53,10 +82,11 @@
   Service-worker cache rev195.
 - Not verified: physical Infinix frame rate or speaker volume.
 
-## Unreleased — rev194 candidate: KOTH phone overlap, FOXY dubbing/leaderboard, weak-phone performance (local, not pushed)
+## rev194 (shipped in rev197, live 20 December 2026): KOTH phone overlap, FOXY dubbing/leaderboard, weak-phone performance
 
-- Basis: rev193 candidate below. Live build remains rev190; rev194
-  awaits Ilham's approval, nothing pushed, Devpost/YouTube untouched.
+- Basis: rev193 below. At the time this was a local candidate on
+  top of live rev190; it shipped live inside rev197 on
+  20 December 2026. YouTube rev197 videos are public (see top).
 - Booth attract KOTH-live on phones (Ilham's screenshots, champion
   ILH x2, empty queue): FOXY speech bubble no longer covers the
   KOTH CHAMPION banner in portrait (hidden in KOTH-live portrait,
@@ -93,11 +123,12 @@
 - Not verified: physical Infinix frame rate, real-speaker FOXY
   dubbing audibility, gamepad, QR camera, booth monitor.
 
-## Unreleased — rev193 candidate: playtest log + npm test/CI + JetBrains proof (local, not pushed)
+## rev193 (shipped in rev197, live 20 December 2026): playtest log + npm test/CI + JetBrains proof
 
-- Basis: rev192 Booth Clean candidate below (which already carries
-  rev191 console-clean and the tidy docs layout). Live build remains
-  rev190; rev193 awaits Ilham's approval, nothing pushed.
+- Basis: rev192 Booth Clean below (which already carries rev191
+  console-clean and the tidy docs layout). At the time this was a
+  local candidate on top of live rev190; it shipped live inside
+  rev197 on 20 December 2026.
 - Anonymous playtest log (Cerry task 5): one row per finished match
   in `hc_playtest` localStorage (cap 1000, own key so booth reset /
   leaderboard clear never touches it): timestamp, mode 2P/CPU, booth,
@@ -115,7 +146,10 @@
   "N passed, M failed, T s"; historical rev142/rev143 and archive
   probes stay as record, excluded (they assert old build metas).
   CI: `.github/workflows/test.yml` (ubuntu-24.04, Node 20, Playwright
-  Chromium, `npm test`); badge in README activates after push.
+  Chromium, `npm test`); as of 20 December 2026 the workflow file
+  still has not reached GitHub main (push token has no `workflow`
+  scope), so Actions has not run it and the README badge is not
+  active yet.
   Service-worker cache rev193; gameplay/BPM/scoring unchanged.
 - JetBrains proof (Cerry task 9): shared WebStorm run configurations
   in `.run/` (Serve locally, All tests, Overlap audit, Playtest log
@@ -124,22 +158,25 @@
   versions to rev13, quota out 5 December 2026, nothing after that
   claimed as Junie.
 - Verified headless (Muse, 19 December 2026): `npm test` =
-  3 passed, 0 failed, 99 s (console-clean 4/4 zero console errors;
+  3 passed, 0 failed, 99 s at that stage (the suite later grew to
+  6; console-clean 4/4 zero console errors;
   playtest-log 9/9: 3 simulated matches -> 3 CSV rows, no name
   column, escaping, stats, cap, survives reload, operator stats,
   screenshot `docs/screenshots/playtest-log-operator.png`;
-  audit-overlap 680 checks, 0 failures). Not verified: real people,
-  Infinix, QR camera, gamepad, booth monitor, WebStorm run configs
-  in Ilham's WebStorm, CI run on GitHub (needs push).
+  audit-overlap 680 checks at that stage, 0 failures; the audit
+  later grew with the rev194 KOTH-phone cases to 1438 checks).
+  Not verified: real people, Infinix, QR camera, gamepad, booth
+  monitor, WebStorm run configs in Ilham's own WebStorm, CI run on
+  GitHub (workflow file still not on GitHub main, see above).
 
-## Unreleased — rev192 candidate: Booth Clean + overlap fixes (local, not pushed)
+## rev192 (shipped in rev197, live 20 December 2026): Booth Clean + overlap fixes
 
 - Basis: rev191 console-clean (local commit `e3d72d7`: gate booth server
   `/api/info` probe to localhost/private LAN/`.local` hosts so public
   GitHub Pages has zero 404 console errors; phone-vs-phone mabar
   detection preserved on booth LAN) combined with the slim tidy docs
-  layout. Live build remains rev190 below; rev191 was never released
-  separately and rev192 is a candidate awaiting Ilham's approval.
+  layout. Rev191 was never released separately; rev192 shipped live
+  inside rev197 on 20 December 2026.
 - Booth Clean is now the default attract layout in `?booth=1`
   (operator toggle BOOTH CLEAN in the operator panel, persisted;
   `?clean=0`/`?clean=1` override): title, one-line pitch, centered
@@ -163,7 +200,8 @@
   `node tests/audit-overlap.mjs --shots=before` on the rev191 basis
   failed with 16 failures (bubble over JetBrains flag, steps over
   flags at 1920x1080/390x844, DOUBLE label clipped, 1080p button /
-  carousel size); `--shots=after` on rev192 passes 680 checks,
+  carousel size); `--shots=after` on rev192 passed 680 checks then
+  (1438 by rev197 after the rev194 KOTH-phone cases),
   0 failures across 1280x720, 1366x768, 1920x1080, 390x844 and
   844x390 booth attract, KOTH-live attract, longest FOXY bubble and
   the forced twist-wheel intro. Before/after screenshots:
@@ -179,9 +217,14 @@
   Not verified: physical Infinix, real booth monitor at 3 m, real
   people, physical gamepad, QR camera scan.
 
-## Release notes history
+## Release notes history (archive — superseded by rev197 above)
 
-# Release notes draft — HYPE CALL v9.4.7 rev190 (DRAFT ONLY, do not publish yet)
+Everything below this heading is the historical record as written
+at the time (rev190 and earlier). Statements like "current live
+build rev190" were true on their dates and are kept as history;
+the current live build is rev197, see the top of this file.
+
+# Release notes draft — HYPE CALL v9.4.7 rev190 (archive, superseded by rev197)
 
 > **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5

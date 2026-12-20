@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Serve locally" type="NodeJSConfigurationType" application-parameters="" path-to-js-file="tests/serve.mjs" working-dir="$PROJECT_DIR$">
+    <node-interpreter value="project" />
+    <envs><env name="PORT" value="8765" /></envs>
+    <method v="2" />
+  </configuration>
+</component>

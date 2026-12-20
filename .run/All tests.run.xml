@@ -1,0 +1,6 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="All tests" type="NodeJSConfigurationType" application-parameters="" path-to-js-file="tests/run-all.mjs" working-dir="$PROJECT_DIR$">
+    <node-interpreter value="project" />
+    <method v="2" />
+  </configuration>
+</component>

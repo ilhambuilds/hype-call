@@ -3,11 +3,51 @@
 Automated checks for the game, run in real headless Chromium
 (Playwright). Current live build: **v9.4.7 rev190** + coach card
 **rev140** (19 December 2026), with service-worker cache **rev190**;
-rev190 verification is recorded in `TESTING.md`. The rev190
+rev190 verification is recorded in `docs/TESTING.md`. The rev190
 harnesses (celah, hard-portrait, operator-panel, end-title-foxy,
-chiptune, pure-sudden) were recorded in `TESTING.md` for the rev190 build;
+chiptune, pure-sudden) were recorded in `docs/TESTING.md` for the rev190 build;
 rev189g is archive history. The rev142/rev143 checks
 below are the historical record.
+
+## Current candidate checks (rev196, local, not pushed)
+
+One command (Cerry task 3):
+
+```sh
+npm install && npx playwright install chromium
+npm test          # all current suites, prints "N passed, M failed, T s"
+npm run test:quick  # console-clean + playtest-log + koth-end + particles-removed + fox-burst
+npm run serve     # local static server on 127.0.0.1:8765
+```
+
+Suites: `console-clean.mjs` (rev191, zero console errors on a public
+host, local booth probe preserved), `playtest-log.mjs` (rev193,
+anonymous log: 3 simulated matches -> 3 CSV rows, no names, CSV
+escaping, stats math, 1000-row cap, log survives reload, operator
+stats), `koth-end-rev194.mjs` (rev194: defending-champion FOXY dubbing,
+winner row on end leaderboard, FOXY on end screens, reduce-motion
+background cache), `particles-removed-rev195.mjs` (rev195: splash/UI/
+ambient/confetti particles stay zero even in FULL; lamp objects,
+stage beams, crowd and held lightsticks remain),
+`fox-burst-single-voice-rev196.mjs` (rev196: hype-burst FOXY line
+interrupts on the single voice channel, repeat bursts skipped,
+queued burst duplicates dropped, no separate burst Audio),
+`audit-overlap.mjs` (rev192 Booth Clean +
+rev194 KOTH-live phones). CI runs `npm test`
+on push (`.github/workflows/test.yml`). Historical rev142/rev143 and
+archive probes below assert old build metas and are not part of
+`npm test`.
+
+`audit-overlap.mjs` checks booth attract at 1280x720, 1366x768,
+1920x1080, 390x844 and 844x390, KOTH-live attract, the longest FOXY
+bubble against the JetBrains flag, and the forced twist-wheel intro
+(wild SLOW MO + GOLDEN twist): no important element pair may overlap
+by more than 2 px and no text may be clipped. On the rev191 basis it
+failed with 16 failures; on rev192 it passes 680 checks. Screenshots:
+`docs/screenshots/booth-clean-before-*.png` /
+`booth-clean-after-*.png`. `console-clean.mjs` simulates a public
+host as `public.test`; if your environment sets an HTTP proxy, add
+`public.test` to `NO_PROXY` first.
 
 ## Current rev142/rev143 checks
 
@@ -47,14 +87,14 @@ The scripts below are kept as the historical record for the rev27/rev28
 era. They are not the current rev143 release gate.
 
 ```sh
-node tests/probe-rev27.mjs        # historical release gate (66 checks)
-node tests/probe-rev19.mjs        # historical regression (42 checks)
-node tests/probe-rev21-menu-music.mjs  # menu track (38 checks)
-node tests/probe-2-2.mjs          # first-time hint screen (7 checks)
-node tests/probe-2-7.mjs          # service worker + end screen (13 checks)
-node tests/gate-listen-rev27.mjs  # render all 10 songs, check volumes/lead
-node tests/gate-balance-rev27.mjs # CPU-vs-CPU balance simulation (measure only)
-node tests/gate-flash-rev27.mjs   # photosensitivity flash rate (measure only)
+node tests/archive/probe-rev27.mjs        # historical release gate (66 checks)
+node tests/archive/probe-rev19.mjs        # historical regression (42 checks)
+node tests/archive/probe-rev21-menu-music.mjs  # menu track (38 checks)
+node tests/archive/probe-2-2.mjs          # first-time hint screen (7 checks)
+node tests/archive/probe-2-7.mjs          # service worker + end screen (13 checks)
+node tests/archive/gate-listen-rev27.mjs  # render all 10 songs, check volumes/lead
+node tests/archive/gate-balance-rev27.mjs # CPU-vs-CPU balance simulation (measure only)
+node tests/archive/gate-flash-rev27.mjs   # photosensitivity flash rate (measure only)
 ```
 
 Historical probes must print `0 FAIL` and `0 browser errors` when run in
@@ -90,7 +130,7 @@ are timing-sensitive say so in their comments.
   music (deleted in rev24). Historical record only.
 - `run-tests.html` / `run-tests.mjs` / `verify.mjs` — the older logic
   suite (41 cases, RPS / timing windows / hype / sudden death / KOTH /
-  first-to-3). See `TESTING.md` for the case list.
+  first-to-3). See `docs/TESTING.md` for the case list.
 
 ## Notes for future test authors
 

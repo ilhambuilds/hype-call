@@ -3,25 +3,26 @@
 **Read your rival, then prove it on the beat — a two-player rhythm duel
 built for a Cloud9 event booth line.**
 
-Current live build: **v9.4.7 rev190** (19 December 2026). Build history,
-hashes and sizes live only in [CHANGELOG.md](CHANGELOG.md).
-Local candidate (not pushed, awaiting approval): **rev197** —
-rev191 console-clean + rev192 Booth Clean (readable booth attract
-layout, default ON in `?booth=1`, operator toggle) + anonymous
-playtest log in the operator panel + one-command `npm test` with CI
-+ KOTH phone fixes (champion banner/queue overlap, defending-champion
-FOXY dubbing, winner always on the end leaderboard, FOXY on the end
-screen) and weak-phone performance (static reduce-motion background,
-30 fps attract/end draw cap, bubble layout cache) +
-decorative/UI particles removed on every device and mode (splash,
-title/lane/pop/crowd doodles, confetti, gold rain, ambient theme
-dust, particle rings, tap ripple), while lamp objects, stage beams,
-crowd, flags and held lightsticks remain +
-FOXY hype-burst voice on one channel only (burst interrupts the
-current line, never doubles over it) + Cloud9 center emblem visible
-again in gameplay and portrait (it was hidden under the SHARED HYPE
-pill, clouds and lane panels).
-See the Unreleased entry in [CHANGELOG.md](CHANGELOG.md).
+Current live build: **v9.4.14 rev197** (20 December 2026,
+version meta `9.4.14-rev197`). Build history, hashes and sizes live
+only in [CHANGELOG.md](CHANGELOG.md). What rev191–rev197 added on
+top of rev190: console-clean on public hosts (rev191), Booth Clean
+readable booth attract layout, default ON in `?booth=1` with an
+operator toggle (rev192), an anonymous playtest log in the operator
+panel plus one-command `npm test` and shared JetBrains run configs
+(rev193), KOTH phone fixes (champion banner/queue overlap,
+defending-champion FOXY dubbing, winner always on the end
+leaderboard, FOXY whole on the end screen) and weak-phone
+performance (rev194), decorative/UI particles removed on every
+device and mode while lamp objects, stage beams, crowd, flags and
+held lightsticks remain (rev195), FOXY's hype-burst voice on one
+channel only so it never doubles over itself (rev196), and the
+Cloud9 center emblem visible again in gameplay and portrait
+(rev197).
+
+Trailer and AI Workflow Story cuts for rev197 are public on
+YouTube (uploaded 20 December 2026): trailer https://youtu.be/wptmxQyNsWo and workflow
+https://youtu.be/_MDGC4gXPhU. The old rev190 cuts are superseded.
 
 Built solo for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 —
 Category 3, Event Mini Game**. Two attendees face off on one screen:
@@ -36,8 +37,8 @@ line moving and the crowd cheering. A full match lasts about
 - Booth mode (1-tap QUICK DUEL): https://ilhambuilds.github.io/hype-call/?booth=1
 - Second-monitor leaderboard: https://ilhambuilds.github.io/hype-call/?board=1
 - Operator panel: open booth mode, tap the top-left corner 5 times
-- Trailer (HD, public): https://youtu.be/fT1UCJBCwIM
-- AI Workflow Story (HD, public): https://youtu.be/mPN0CvgLuqQ
+- Trailer (HD, public, **rev197**): https://youtu.be/wptmxQyNsWo
+- AI Workflow Story (HD, public, **rev197**): https://youtu.be/_MDGC4gXPhU
 - Devpost: https://devpost.com/software/hype-call
 
 No install, no account, no download. Once loaded, the game plays
@@ -95,11 +96,20 @@ One command runs the current checks in headless Chromium:
 
 ```sh
 npm install && npx playwright install chromium
-npm test   # console-clean + playtest-log + audit-overlap (680 checks)
+npm test            # 6 suites: console-clean, playtest-log, koth-end,
+                    # particles-removed, fox-burst-single-voice,
+                    # audit-overlap (1438 checks, 0 failures)
+npm run test:quick  # the same minus audit-overlap: 5 suites
 ```
 
-CI (`.github/workflows/test.yml`) runs the same suite on push; the
-badge activates once this candidate is pushed:
+Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
+(20 December 2026) and `audit-overlap` re-run = 1438 checks passed,
+0 failures. The CI workflow file (`.github/workflows/test.yml`)
+is prepared locally and would run the same `npm test` on push,
+but it has **not reached GitHub main yet** (the push token has no
+`workflow` scope), so GitHub Actions has not run it and the badge
+below is **not active yet**; it activates once the workflow file
+is pushed with a token that has workflow scope:
 ![tests](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml/badge.svg)
 
 The operator panel also keeps an anonymous playtest log (one row per
@@ -110,12 +120,35 @@ numbers. Details: [docs/TESTING.md](docs/TESTING.md),
 
 ## Built with JetBrains
 
-Junie built the early versions until its quota ran out on
-5 December 2026; WebStorm was used for inspection, refactoring and
-verification from then on, alongside the AI bot inside Bash.tv,
-Claude and Muse, all directed and playtested by Ilham. The honest
-full story: [docs/WORKFLOW.md](docs/WORKFLOW.md); checkable proof
-list and shared WebStorm run configs (`.run/`):
+No single tool built everything, and the split is kept honest:
+
+- **JetBrains Junie** built the early versions (v7.4 up to rev13)
+  from written briefs; its AI quota ran out on 5 December 2026 and
+  was never topped up, so **no Junie build is claimed after rev13**.
+  Briefs, logs and verification evidence live in `.junie/`.
+- **JetBrains WebStorm** has been used since rev129 for code
+  inspection, refactor fixes and verification, with shared run
+  configurations committed in `.run/` (Serve locally, All tests,
+  Overlap audit, Playtest log test); the WebStorm GUI has been
+  opened live and activated on the rev197 code for the workflow
+  proof footage. WebStorm is inspection/verification evidence, not
+  a claim that it authored the later revisions.
+- **The AI bot inside Bash.tv** polished Ilham's rev188 basis
+  through rev189b–rev189f (doodle crowd, splash FOXY, smooth
+  Classic notes).
+- **Claude** built the v1–v7.3 core loop and later reviewed and
+  polished specific layers from written briefs, verified before
+  merging.
+- **Muse** (Ilham's personal agent AI) directed the verification
+  loop, built the post-quota revisions directly with Ilham's
+  approval, and re-verifies everything in headless Chromium before
+  anything ships.
+- **Ilham** is the director and final playtester: design calls,
+  phone playtests on his Infinix, and the ship/no-ship verdict are
+  his.
+
+The honest full story: [docs/WORKFLOW.md](docs/WORKFLOW.md);
+checkable proof list and shared WebStorm run configs (`.run/`):
 [docs/JETBRAINS_WORKFLOW.md](docs/JETBRAINS_WORKFLOW.md). Design decisions:
 [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -133,7 +166,7 @@ list and shared WebStorm run configs (`.run/`):
 All art, cards, themes, crowd and match music are original or
 synthesized in code. Two third-party assets ship with open licenses
 (a CC0 menu track and the Press Start 2P font): see
-[CREDITS.md](CREDITS.md). Licensed under [LICENSE](LICENSE).
+[CREDITS.md](CREDITS.md). Licensed under the MIT License: see [LICENSE](LICENSE).
 
 ## Repository map
 

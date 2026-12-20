@@ -1,14 +1,16 @@
 # Workflow — AI and JetBrains
 
-One honest story, current live build **v9.4.14 rev197**
-(20 December 2026). Junie built the early versions (v7.4–rev13)
+One honest story, current live build **v9.4.15 rev198**
+(21 December 2026; rev198 = Circle Drop key letters, built
+directly by Muse directed by Ilham, no Junie). Junie built the early versions (v7.4–rev13)
 until its quota ran out on 5 December 2026, and no Junie build is
 claimed after rev13; later work used WebStorm inspection/
 verification (from rev129, GUI opened live and activated on the
 rev197 code for the workflow proof), the AI bot inside Bash.tv,
 Claude and Muse, all directed and playtested by Ilham, as
 recorded below. The rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow
-(https://youtu.be/_MDGC4gXPhU) are public on YouTube; links also live in
+(https://youtu.be/_MDGC4gXPhU) are public on YouTube and predate
+rev198; links also live in
 [README](../README.md).
 Sections below that say "current build rev190" are the historical
 record as written on 19 December 2026 and are labelled archive

@@ -3,9 +3,13 @@
 **Read your rival, then prove it on the beat — a two-player rhythm duel
 built for a Cloud9 event booth line.**
 
-Current live build: **v9.4.14 rev197** (20 December 2026,
-version meta `9.4.14-rev197`). Build history, hashes and sizes live
-only in [CHANGELOG.md](CHANGELOG.md). What rev191–rev197 added on
+Current live build: **v9.4.15 rev198** (21 December 2026,
+version meta `9.4.15-rev198`). Build history, hashes and sizes live
+only in [CHANGELOG.md](CHANGELOG.md). Rev198 makes Circle Drop
+keyboard-readable: big white key letters inside the falling notes,
+the target rings, the GET READY preview and the bottom pads
+(P1 A S D F, P2 H J K L), always shown even after a pad click.
+What rev191–rev197 added on
 top of rev190: console-clean on public hosts (rev191), Booth Clean
 readable booth attract layout, default ON in `?booth=1` with an
 operator toggle (rev192), an anonymous playtest log in the operator
@@ -20,9 +24,10 @@ channel only so it never doubles over itself (rev196), and the
 Cloud9 center emblem visible again in gameplay and portrait
 (rev197).
 
-Trailer and AI Workflow Story cuts for rev197 are public on
+Trailer and AI Workflow Story cuts are the rev197 cuts, public on
 YouTube (uploaded 20 December 2026): trailer https://youtu.be/wptmxQyNsWo and workflow
-https://youtu.be/_MDGC4gXPhU. The old rev190 cuts are superseded.
+https://youtu.be/_MDGC4gXPhU. They predate the rev198 Circle Drop
+key letters; the live game is rev198. The old rev190 cuts are superseded.
 
 Built solo for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 —
 Category 3, Event Mini Game**. Two attendees face off on one screen:
@@ -102,8 +107,9 @@ npm test            # 6 suites: console-clean, playtest-log, koth-end,
 npm run test:quick  # the same minus audit-overlap: 5 suites
 ```
 
-Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
-(20 December 2026) and `audit-overlap` re-run = 1438 checks passed,
+Verified on rev198: `npm run test:quick` = 5 passed, 0 failed
+(21 December 2026); the `audit-overlap` 1438-check run was on the
+rev197 basis (20 December 2026),
 0 failures. The CI workflow file (`.github/workflows/test.yml`)
 is prepared locally and would run the same `npm test` on push,
 but it has **not reached GitHub main yet** (the push token has no

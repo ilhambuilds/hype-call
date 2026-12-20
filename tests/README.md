@@ -1,15 +1,15 @@
 # Tests — HYPE CALL
 
 Automated checks for the game, run in real headless Chromium
-(Playwright). Current live build: **v9.4.14 rev197** + coach card
-**rev140** (20 December 2026), with service-worker cache **rev197**;
-rev197 verification is recorded in `docs/TESTING.md`. The rev190
+(Playwright). Current live build: **v9.4.15 rev198** + coach card
+**rev140** (21 December 2026), with service-worker cache **rev198**;
+rev198 verification is recorded in `docs/TESTING.md`. The rev190
 harnesses (celah, hard-portrait, operator-panel, end-title-foxy,
 chiptune, pure-sudden) were recorded in `docs/TESTING.md` for the
 rev190 build and are archive history now, as is rev189g. The
 rev142/rev143 checks below are the historical record.
 
-## Current checks (rev197, live)
+## Current checks (rev198, live)
 
 One command (Cerry task 3):
 
@@ -33,9 +33,9 @@ stage beams, crowd and held lightsticks remain),
 interrupts on the single voice channel, repeat bursts skipped,
 queued burst duplicates dropped, no separate burst Audio),
 `audit-overlap.mjs` (rev192 Booth Clean +
-rev194 KOTH-live phones; **1438 checks, 0 failures** on rev197).
-Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
-(20 December 2026) and the overlap audit re-run = 1438/0. The CI
+rev194 KOTH-live phones; **1438 checks, 0 failures** on the rev197 basis).
+Verified on rev198: `npm run test:quick` = 5 passed, 0 failed
+(21 December 2026); the overlap audit 1438/0 run was on rev197. The CI
 workflow file (`.github/workflows/test.yml`) would run `npm test`
 on push, but it has not reached GitHub main yet (push token has
 no `workflow` scope), so GitHub Actions has not run it. Historical rev142/rev143 and

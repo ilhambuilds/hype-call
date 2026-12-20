@@ -2,22 +2,27 @@
 
 Current build and test evidence. Video links live only in [README](../README.md); build history and hashes live only in [CHANGELOG](../CHANGELOG.md).
 
-## Current verification — rev197 live (20 December 2026)
+## Current verification — rev198 live (21 December 2026)
 
-Current live build: **v9.4.14 rev197** (version meta
-`9.4.14-rev197`, index md5 `13b01b7aa35874f01f243b7f7bc7a46c`,
-service-worker cache rev197, coach card rev140 unchanged), live
-20 December 2026. The rev191–rev197 chain (console-clean, Booth
+Current live build: **v9.4.15 rev198** (version meta
+`9.4.15-rev198`, index md5 `e4397458b84d489dc76710cae6bdf5c6`,
+service-worker cache rev198, coach card rev140 unchanged), live
+21 December 2026. Rev198 adds big white Circle Drop key letters
+(P1 A S D F, P2 H J K L) inside falling notes, target rings, the
+GET READY preview and the bottom pads (always shown, even after a
+pad click); verified by deterministic 1280x720 screenshots, zero
+page errors. The rev191–rev197 chain (console-clean, Booth
 Clean, anonymous playtest log, `npm test`, KOTH phone/leaderboard/
 FOXY fixes, weak-phone performance, decorative-particle removal,
 single-channel FOXY hype-burst voice, visible Cloud9 center
 emblem) is recorded revision by revision in
 [CHANGELOG.md](../CHANGELOG.md).
 
-Verified on rev197: `npm run test:quick` = **5 passed, 0 failed**
-(20 December 2026; console-clean, playtest-log, koth-end,
-particles-removed, fox-burst-single-voice) and `audit-overlap`
-re-run = **1438 checks passed, 0 failures** across 1280x720,
+Verified on rev198: `npm run test:quick` = **5 passed, 0 failed**
+(21 December 2026; console-clean, playtest-log, koth-end,
+particles-removed, fox-burst-single-voice). The `audit-overlap`
+**1438 checks passed, 0 failures** run was on the rev197 basis
+(20 December 2026) across 1280x720,
 1366x768, 1920x1080, 390x844 and 844x390 booth attract, KOTH-live
 attract, the longest FOXY bubble and the forced twist-wheel
 intro. Full `npm test` runs those 6 suites together. The CI
@@ -36,9 +41,9 @@ Everything below this section is the historical record as written
 at the time (rev190 and earlier, including the merged verification
 record). Statements like "current live build rev190" were true on
 their dates and are kept as history; the current live build is
-rev197 above.
+rev198 above.
 
-# Testing — HYPE CALL (archive: game rev190 + coach card rev140, superseded by rev197 above)
+# Testing — HYPE CALL (archive: game rev190 + coach card rev140, superseded by rev198 above)
 
 > **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5

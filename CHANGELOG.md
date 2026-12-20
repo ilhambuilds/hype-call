@@ -1,5 +1,29 @@
 # Changelog
 
+## rev198 — live 21 December 2026 (v9.4.15-rev198)
+
+- Circle Drop is keyboard-readable now: big white key letters inside
+  the falling notes, the target rings, the GET READY preview and the
+  bottom pads (P1 A S D F, P2 H J K L). The bottom-pad letters always
+  show, including after a pad click switches the last input to touch
+  (before, they fell back to a dot). Notes stay coloured per lane;
+  only the letters are white. Colorblind shape glyphs stay as a small
+  label under the pad letter. Gameplay, BPM and scoring unchanged.
+- Version meta `9.4.15-rev198`, index md5 `e4397458b84d489dc76710cae6bdf5c6`,
+  service-worker cache rev198, coach card rev140 unchanged.
+- Verified on rev198: `npm run test:quick` = 5 passed, 0 failed
+  (21 December 2026); deterministic Circle Drop screenshots at
+  1280x720 (pads, rings and falling notes all lettered, zero page
+  errors). Full `npm test` (with `audit-overlap`) was last run on the
+  rev197 basis: 6 passed, 0 failed, 1438 checks.
+- Videos remain the rev197 cuts (trailer https://youtu.be/wptmxQyNsWo,
+  workflow https://youtu.be/_MDGC4gXPhU); they predate rev198 and are
+  labelled rev197, not claimed as rev198 footage.
+- Honest limits unchanged: headless and solo playtest only so far;
+  physical booth/gamepad/QR/two-phone proof still unproven; CI
+  workflow file still not on GitHub main (token has no `workflow`
+  scope), so the badge is not active.
+
 ## rev197 — live 20 December 2026 (v9.4.14-rev197)
 
 - The rev191–rev197 chain below went live together on
@@ -222,7 +246,7 @@
 Everything below this heading is the historical record as written
 at the time (rev190 and earlier). Statements like "current live
 build rev190" were true on their dates and are kept as history;
-the current live build is rev197, see the top of this file.
+the current live build is rev198, see the top of this file.
 
 # Release notes draft — HYPE CALL v9.4.7 rev190 (archive, superseded by rev197)
 

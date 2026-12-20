@@ -55,7 +55,7 @@ for (const [w, h, name] of [[1280, 720, 'pc'], [390, 844, 'portrait']]) {
     };
   });
   console.log(name, JSON.stringify(info));
-  ok(info.meta === '9.4.14-rev197', `${name}: meta rev197`);
+  ok(info.meta === '9.4.15-rev198', `${name}: meta rev198`);
   ok(info.removed && info.noPart && info.count === 0 && info.flames === 0, `${name}: particle/flame sources stay zero in FULL`);
   ok(info.lampObject && info.beams, `${name}: lamp objects and stage beams remain`);
   ok(info.crowd && info.lightsticks, `${name}: crowd and held lightsticks remain`);

@@ -2,7 +2,7 @@
 
 Honest history lives in [WORKFLOW.md](WORKFLOW.md). This file is the
 concrete, checkable proof list for the current live build
-**v9.4.14 rev197** (20 December 2026). The checklist below is for
+**v9.4.15 rev198** (21 December 2026). The checklist below is for
 Ilham's own WebStorm; nothing in it is claimed done until Ilham
 runs it and ticks it with a screenshot. Separately, the WebStorm
 GUI has been opened live and activated on the rev197 code on the
@@ -44,9 +44,9 @@ Facts that never change:
 
 ## What is already proven without WebStorm
 
-- `npm test` runs 6 suites; on rev197 `npm run test:quick` =
-  5 passed, 0 failed (20 December 2026) and `audit-overlap` =
-  1438 checks, 0 failures (see
+- `npm test` runs 6 suites; on rev198 `npm run test:quick` =
+  5 passed, 0 failed (21 December 2026); `audit-overlap` =
+  1438 checks, 0 failures on the rev197 basis (see
   [../tests/README.md](../tests/README.md)).
 - CI workflow `.github/workflows/test.yml` is prepared locally and
   would run the same suite on push, but it has not reached GitHub

@@ -2,23 +2,43 @@
 
 Current build and test evidence. Video links live only in [README](../README.md); build history and hashes live only in [CHANGELOG](../CHANGELOG.md).
 
-## Candidate verification — rev192 Booth Clean (19 December 2026, local, not pushed)
+## Current verification — rev197 live (20 December 2026)
 
-Live build remains rev190 below. Rev192 (Booth Clean default ON in
-`?booth=1` with operator toggle, overlap fixes, rev191 console-clean
-included; gameplay/BPM/scoring unchanged) was verified headless:
-`tests/audit-overlap.mjs` went from 16 failures on the rev191 basis
-to **680 checks passed, 0 failures** across the five booth
-viewports, KOTH-live attract, FOXY bubble vs JetBrains flag and the
-twist-wheel intro, with before/after screenshots in
-`docs/screenshots/booth-clean-*.png`. `tests/console-clean.mjs`
-passes 4/4. Operator toggle/persistence, drawer, carousel rotation
-and QUICK DUEL start were probe-verified, 0 page errors. Historical
-rev143 harnesses show the same pre-existing failures as on rev190.
-Physical Infinix, booth monitor, real people, gamepad and QR camera
-remain unproven.
+Current live build: **v9.4.14 rev197** (version meta
+`9.4.14-rev197`, index md5 `13b01b7aa35874f01f243b7f7bc7a46c`,
+service-worker cache rev197, coach card rev140 unchanged), live
+20 December 2026. The rev191–rev197 chain (console-clean, Booth
+Clean, anonymous playtest log, `npm test`, KOTH phone/leaderboard/
+FOXY fixes, weak-phone performance, decorative-particle removal,
+single-channel FOXY hype-burst voice, visible Cloud9 center
+emblem) is recorded revision by revision in
+[CHANGELOG.md](../CHANGELOG.md).
 
-# Testing — HYPE CALL (game rev190 + coach card rev140)
+Verified on rev197: `npm run test:quick` = **5 passed, 0 failed**
+(20 December 2026; console-clean, playtest-log, koth-end,
+particles-removed, fox-burst-single-voice) and `audit-overlap`
+re-run = **1438 checks passed, 0 failures** across 1280x720,
+1366x768, 1920x1080, 390x844 and 844x390 booth attract, KOTH-live
+attract, the longest FOXY bubble and the forced twist-wheel
+intro. Full `npm test` runs those 6 suites together. The CI
+workflow file (`.github/workflows/test.yml`) has not reached
+GitHub main yet (push token has no `workflow` scope), so GitHub
+Actions has not run it; local runs are the evidence, not CI.
+
+Historical note: on the rev191 basis the overlap audit failed
+with 16 failures; on rev192 it passed 680 checks, before the
+rev194 KOTH-phone cases grew it to 1438. Physical Infinix lag
+feel, booth monitor, real people, physical gamepad, real QR
+camera scan and two-phone hotspot remain unproven; playtesting so
+far is headless and solo.
+
+Everything below this section is the historical record as written
+at the time (rev190 and earlier, including the merged verification
+record). Statements like "current live build rev190" were true on
+their dates and are kept as history; the current live build is
+rev197 above.
+
+# Testing — HYPE CALL (archive: game rev190 + coach card rev140, superseded by rev197 above)
 
 > **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5
@@ -63,7 +83,7 @@ example WakeLock and gamepads); game logic is not re-implemented in the
 test files. Test setup may write the game's own globals to isolate a
 branch, and accelerated booth simulations state exactly what was forced.
 
-## Current verification — rev190 (18–19 December 2026)
+## Verification at the time — rev190 (18–19 December 2026, archive)
 
 Preview file: `hype-call-rev190-final.html`, meta
 `9.4.7-rev190-final-preview`, md5 `74e795dc2876dedc67d5f0457c07f646`.
@@ -737,7 +757,7 @@ the builder does not own one; that limit is stated, not hidden.
 
 ## Verification record (merged from VERIFICATION.md)
 
-# Verification — HYPE CALL rev190 + historical audits
+# Verification — HYPE CALL rev190 + historical audits (archive, superseded by rev197)
 
 > **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5
@@ -774,7 +794,7 @@ playtest and no two-human playtest are claimed: the builder playtested
 solo on phone and
 PC, and the checks below are automated headless-Chromium verification.
 
-## Current rev190 verification (18–19 December 2026)
+## Rev190 verification at the time (18–19 December 2026, archive)
 
 Rev190 was verified revision by revision in headless Chromium before
 being assembled as the final preview: celah/audit fixes (KOTH

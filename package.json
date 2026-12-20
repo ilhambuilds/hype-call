@@ -1,0 +1,18 @@
+{
+  "name": "hype-call",
+  "version": "9.4.14-rev197",
+  "private": true,
+  "type": "module",
+  "description": "HYPE CALL \u2014 2-coach CALL + BEAT rhythm duel for Cloud9 x JetBrains booths. One self-contained index.html, offline PWA.",
+  "scripts": {
+    "test": "node tests/run-all.mjs",
+    "test:quick": "node tests/run-all.mjs --quick",
+    "serve": "node tests/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

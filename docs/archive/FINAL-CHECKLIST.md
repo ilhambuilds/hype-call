@@ -1,5 +1,9 @@
 # HYPE CALL — Final checklist before submit (fix-plan §8)
 
+> Archive note (20 December 2026): this checklist records the
+> rev190 sync of 19 December 2026 and is superseded by rev197
+> live; kept as history, not current status.
+
 > **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
 > **v9.4.7 rev190** (pushed index md5
 > `8f84e1e9de5c1bacf4d93713dcc03909`, version meta

@@ -1,22 +1,22 @@
 # Tests — HYPE CALL
 
 Automated checks for the game, run in real headless Chromium
-(Playwright). Current live build: **v9.4.7 rev190** + coach card
-**rev140** (19 December 2026), with service-worker cache **rev190**;
-rev190 verification is recorded in `docs/TESTING.md`. The rev190
+(Playwright). Current live build: **v9.4.14 rev197** + coach card
+**rev140** (20 December 2026), with service-worker cache **rev197**;
+rev197 verification is recorded in `docs/TESTING.md`. The rev190
 harnesses (celah, hard-portrait, operator-panel, end-title-foxy,
-chiptune, pure-sudden) were recorded in `docs/TESTING.md` for the rev190 build;
-rev189g is archive history. The rev142/rev143 checks
-below are the historical record.
+chiptune, pure-sudden) were recorded in `docs/TESTING.md` for the
+rev190 build and are archive history now, as is rev189g. The
+rev142/rev143 checks below are the historical record.
 
-## Current candidate checks (rev196, local, not pushed)
+## Current checks (rev197, live)
 
 One command (Cerry task 3):
 
 ```sh
 npm install && npx playwright install chromium
-npm test          # all current suites, prints "N passed, M failed, T s"
-npm run test:quick  # console-clean + playtest-log + koth-end + particles-removed + fox-burst
+npm test          # all 6 current suites, prints "N passed, M failed, T s"
+npm run test:quick  # 5 suites: console-clean + playtest-log + koth-end + particles-removed + fox-burst
 npm run serve     # local static server on 127.0.0.1:8765
 ```
 
@@ -33,8 +33,12 @@ stage beams, crowd and held lightsticks remain),
 interrupts on the single voice channel, repeat bursts skipped,
 queued burst duplicates dropped, no separate burst Audio),
 `audit-overlap.mjs` (rev192 Booth Clean +
-rev194 KOTH-live phones). CI runs `npm test`
-on push (`.github/workflows/test.yml`). Historical rev142/rev143 and
+rev194 KOTH-live phones; **1438 checks, 0 failures** on rev197).
+Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
+(20 December 2026) and the overlap audit re-run = 1438/0. The CI
+workflow file (`.github/workflows/test.yml`) would run `npm test`
+on push, but it has not reached GitHub main yet (push token has
+no `workflow` scope), so GitHub Actions has not run it. Historical rev142/rev143 and
 archive probes below assert old build metas and are not part of
 `npm test`.
 
@@ -43,7 +47,9 @@ archive probes below assert old build metas and are not part of
 bubble against the JetBrains flag, and the forced twist-wheel intro
 (wild SLOW MO + GOLDEN twist): no important element pair may overlap
 by more than 2 px and no text may be clipped. On the rev191 basis it
-failed with 16 failures; on rev192 it passes 680 checks. Screenshots:
+failed with 16 failures; on rev192 it passed 680 checks, and with
+the rev194 KOTH-phone cases added it now passes 1438 checks on
+rev197. Screenshots:
 `docs/screenshots/booth-clean-before-*.png` /
 `booth-clean-after-*.png`. `console-clean.mjs` simulates a public
 host as `public.test`; if your environment sets an HTTP proxy, add

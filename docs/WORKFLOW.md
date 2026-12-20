@@ -1,12 +1,24 @@
 # Workflow — AI and JetBrains
 
-One honest story. Junie built early versions until its quota ran out on 5 Dec 2026; later work used WebStorm, the AI bot inside Bash.tv, Muse and Claude as recorded below. Video links live only in [README](../README.md).
+One honest story, current live build **v9.4.14 rev197**
+(20 December 2026). Junie built the early versions (v7.4–rev13)
+until its quota ran out on 5 December 2026, and no Junie build is
+claimed after rev13; later work used WebStorm inspection/
+verification (from rev129, GUI opened live and activated on the
+rev197 code for the workflow proof), the AI bot inside Bash.tv,
+Claude and Muse, all directed and playtested by Ilham, as
+recorded below. The rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow
+(https://youtu.be/_MDGC4gXPhU) are public on YouTube; links also live in
+[README](../README.md).
+Sections below that say "current build rev190" are the historical
+record as written on 19 December 2026 and are labelled archive
+where they appear.
 
 ## AI showcase (merged from AI_SHOWCASE.md)
 
 # HYPE CALL — AI Workflow Story (a comic in words)
 
-> **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
+> **Archive — Update 19 December 2026 — rev190 live then, superseded by rev197 on 20 December 2026 — docs, videos and Devpost synced then:** game
 > **v9.4.7 rev190** (pushed index md5
 > `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
 > `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
@@ -32,7 +44,7 @@ One honest story. Junie built early versions until its quota ran out on 5 Dec 20
 
 *How one solo builder, a borrowed JetBrains licence, and an AI coding agent shipped 8 game versions in a single day — told as a comic. All facts are real; all numbers were measured.*
 
-> **Current build:** game **v9.4.7 rev190 live** (19 December 2026, index md5 `8f84e1e9de5c1bacf4d93713dcc03909`, version meta `9.4.7-rev190`, service-worker cache rev190) + coach card **rev140** unchanged; docs, public HD rev190 videos and Devpost are synced (see banner above). The comic below is the 1 December story; the epilogue records honestly how rev14–rev190 were built after Junie's quota ran out.
+> **Build at the time (archive):** game **v9.4.7 rev190 live then** (19 December 2026, index md5 `8f84e1e9de5c1bacf4d93713dcc03909`, version meta `9.4.7-rev190`, service-worker cache rev190) + coach card **rev140** unchanged; docs, public HD rev190 videos and Devpost are synced (see banner above). The comic below is the 1 December story; the epilogue records honestly how rev14–rev190 were built after Junie's quota ran out.
 
 > **A note on two different December days — read this first:** This comic tells the story of **1 December 2026**: the day Junie would not start because of a licence/CA-TLS trust problem ("no licence", Panel 1) and 8 game versions shipped in a single day. A **different** thing happened four days later: on **5 December 2026 (~22:44 WIB)** Junie's AI quota ran out ("Insufficient account balance. All tokens in your account have been spent.") — the quota is still 0, never topped up. Revisions 14–186 (5–16 Dec) were built after the quota ran out by Ilham and his agent AI, Muse, with Claude helping polish the code. Both events are real; they are not the same event.
 
@@ -140,7 +152,24 @@ One honest story. Junie built early versions until its quota ran out on 5 Dec 20
 
 **Tools used:** Junie (JetBrains AI Ultimate) for the v7.4–rev13 builds, under the All Products Pack + AI Ultimate licences redeemed 1 December 2026. After Junie's quota ran out on 5 December 2026, rev14–rev186 were built directly by Muse, with Claude reviewing and polishing — including the game rev125 (Claude v10 base at rev110, arena spectacle by Claude at rev113–rev114, verified before merging; rev116 clearer HOW TO PLAY screen; rev119 KOTH end screen without a timer; rev120 operator KOTH DIFFICULTY control; rev121 event name in CSV export; rev122 OK → PLAY → READY! initials button; rev123 CALL counter-triangle, CLOUD9 ARENA booth theme, 5 Cloud9 situation cards; rev124 booth QUICK DUEL 1-tap start, dynamic first-to-2/first-to-3, end screen only leaves via CONTINUE or REMATCH; rev125 full-audit fixes, desktop QR beside CONTINUE, Cloud9 attract logo restored; rev126 Cloud9 centre emblem in gameplay, mobile HUD tidy, initials Player 2 block lowered; rev127 Cloud9 emblem moved behind the gameplay panels so ROUND stays clear, pause clear of the emblem), the rev117–rev125 coach-card redesign (15-crowd group-selfie front, pixel trophy FOXY only for a top champion streak, rarity ladder up to a holographic legendary card with esports titles and a CLOUD9 BOOTH EDITION badge, front and back the same size on screen and in A4 print; card.html stays rev140 in rev186), rev128–rev143 (Quick Duel initials claim and Card Dex, WebStorm inspection fixes at rev129, attract/FOXY/SFX polish, Arrow Dance, gamepad support mock-tested with no physical stick ever tested, booth hardening), and rev144–rev186 (EARLY/LATE feedback, visual hierarchy, claim anti-mistap and claim guard, offline arena-poster photo card design B for all named winners, 15 new chiptune tracks for 25 patterns in total, phone audio/perf and audit fixes, operator English confirmation popups, operator-only KOTH queue removal, operator panel closed mid-match, Circle Drop as the official third beat style with mirrored lanes and gold glow, mirrored Arrow Dance, operator gamepad tester, the rev165–rev168 phone-controller prototype removed in rev169 so rev186 has no phone-controller mode, landscape/portrait tidy, crowd and spin wheel alive in reduced motion, manual-only fullscreen, 190 ms early catch, genuinely easy CPU EASY, the Classic Tap spam penalty, the rev177 PERFORMANCE AUTO / FULL judge toggle, and rev178–rev186 (audit and KOTH/booth hardening, Arrow Dance and Circle Drop PC / booth-monitor only with phones forced to Classic Tap, FOXY KOTH voice not cut off, winner-first CSV rounds, warmer match chiptune, disco gated to PERFORMANCE FULL / full desktop booth, and rev185 playtest fixes plus the phone AUTO/LOW DPR 1.0 lag fix, verified headless 115 pass 0 fail 0 JS errors, then rev186 glyph/title-spacing/favicon polish only with gameplay unchanged; headless is not a physical phone and gamepad evidence stays mock-only)). JetBrains WebStorm inspection from rev129 is the IDE evidence for the later stretch; no Junie build is claimed after rev13. Built with Claude and JetBrains Junie — and finished with my agent AI, Muse. Verification in real Chromium via Playwright, plus solo finger-playtests by Ilham on his phone. Hosting: GitHub Pages, one offline HTML file.
 
-**Epilogue update — rev187–rev190 (17–19 December 2026):** the 17 December rev187–rev207 crowd/mouth previews were explored and abandoned (sticker-like crowd, FOXY mouth overlay removed) and never went live. Ilham then polished his rev188 basis through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes); Muse inspected that chain outside Bash.tv and shipped rev189g live (FOXY pose lock, portrait poster/QR, landscape tutorial). Rev190 (celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune for EASY/NORMAL) was built directly by Muse in preview and verified headless; no Junie or WebStorm build is claimed for rev189g/rev190, and Junie's quota was still out. The rev190 index was pushed as commit `2e6e85c0`; Ilham's playtest verdict, live md5 verification and the docs/screenshot sync are still open.
+**Epilogue update — rev191–rev197 (19–20 December 2026):** the
+rev191–rev197 chain (console-clean, Booth Clean, anonymous
+playtest log, `npm test` + shared JetBrains run configs, KOTH
+phone/leaderboard/FOXY fixes, weak-phone performance,
+decorative-particle removal, single-channel FOXY hype-burst
+voice, visible Cloud9 center emblem) shipped live as rev197 on
+20 December 2026, built directly by Muse under Ilham's direction
+and phone playtests; no Junie build is claimed (quota still out
+since 5 December). WebStorm inspection evidence dates from
+rev129, and the WebStorm GUI was opened live and activated on the
+rev197 code for the workflow proof footage. The rev197 trailer
+(https://youtu.be/wptmxQyNsWo) and workflow (https://youtu.be/_MDGC4gXPhU) are public. The CI
+workflow file is prepared locally but has not reached GitHub main
+(push token has no `workflow` scope), so Actions has not run it.
+
+**Epilogue update — rev187–rev190 (17–19 December 2026):** the 17 December rev187–rev207 crowd/mouth previews were explored and abandoned (sticker-like crowd, FOXY mouth overlay removed) and never went live. Ilham then polished his rev188 basis through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes); Muse inspected that chain outside Bash.tv and shipped rev189g live (FOXY pose lock, portrait poster/QR, landscape tutorial). Rev190 (celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune for EASY/NORMAL) was built directly by Muse in preview and verified headless; no Junie or WebStorm build is claimed for rev189g/rev190, and Junie's quota was still out. The rev190 index was pushed as commit `2e6e85c0` and went live
+19 December 2026 with docs/videos/Devpost synced then; it was
+superseded by rev197 on 20 December 2026 (see above).
 
 *— Ilham (solo builder) & Max (teammate), 1 December 2026*
 
@@ -153,7 +182,7 @@ One honest story. Junie built early versions until its quota ran out on 5 Dec 20
 
 # How HYPE CALL was built with JetBrains tools
 
-> **Update 19 December 2026 — rev190 live — docs, videos and Devpost synced:** game
+> **Archive — Update 19 December 2026 — rev190 live then, superseded by rev197 on 20 December 2026 — docs, videos and Devpost synced then:** game
 > **v9.4.7 rev190** (pushed index md5
 > `8f84e1e9de5c1bacf4d93713dcc03909`, version meta
 > `9.4.7-rev190`, 4,759,137 bytes; commit `2e6e85c0`) + coach card rev140
@@ -193,10 +222,13 @@ against a commit, a file in this repo, or a screenshot are written here.
   ("Insufficient account balance. All tokens in your account have been
   spent."), and the owner approved direct work while the quota is out.
   These revisions were verified the same way, in real headless Chromium,
-  and the live files are md5-verified. Current live build (19 December
-  2026): game rev190 (index md5 `8f84e1e9de5c1bacf4d93713dcc03909`,
-  version meta `9.4.7-rev190`, service-worker cache rev190) + coach
-  card rev140 unchanged; docs/videos/Devpost synced. No Junie build is
+  and the live files are md5-verified. Live build at that stage
+  (19 December 2026) was game rev190; the current live build is
+  rev197 (20 December 2026, version meta `9.4.14-rev197`, index
+  md5 `13b01b7aa35874f01f243b7f7bc7a46c`, service-worker cache
+  rev197) + coach card rev140 unchanged. Rev197 docs and videos
+  are synced: trailer https://youtu.be/wptmxQyNsWo, workflow https://youtu.be/_MDGC4gXPhU.
+  No Junie build is
   claimed after rev13.
 - **Claude after v7.4:** review and assessment, plus the arena spectacle
   layer (rev113–rev114) built from a written brief and verified
@@ -204,8 +236,20 @@ against a commit, a file in this repo, or a screenshot are written here.
   briefed, verified merge.
 - **JetBrains WebStorm (from rev129):** used for inspection, refactor
   fixes and verification of the rev128 codebase; the committed `.idea/`
-  project files are the IDE evidence. WebStorm did not replace Junie as
-  the builder after rev13, and no such claim is made.
+  project files and shared `.run/` configurations are the IDE
+  evidence, and the WebStorm GUI was opened live and activated on
+  the rev197 code for the workflow proof footage. WebStorm did not
+  replace Junie as the builder after rev13, and no such claim is
+  made.
+- **rev191–rev197:** console-clean, Booth Clean, anonymous playtest
+  log, `npm test`, KOTH phone/leaderboard/FOXY fixes, weak-phone
+  performance, decorative-particle removal, single-channel FOXY
+  hype-burst voice and the visible Cloud9 center emblem, shipped
+  live as rev197 on 20 December 2026. Built directly by Muse
+  under Ilham's direction and phone playtests; Junie quota still
+  out, no Junie claim. Rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow
+  (https://youtu.be/_MDGC4gXPhU) are public; CI workflow file not yet on GitHub main
+  (token has no `workflow` scope), so Actions has not run it.
 - **rev187–rev190:** the 17 December rev187–rev207 crowd/mouth
   previews were abandoned and never went live. Ilham polished rev188
   through rev189b–rev189f with the AI bot inside **Bash.tv**; Muse
@@ -233,7 +277,8 @@ against a commit, a file in this repo, or a screenshot are written here.
 | 12–16 Dec 2026 | rev130–rev186 built directly, Junie quota still out; rev178–rev185 preview chain landed together in rev185, rev186 is glyph/title-spacing/favicon polish only, gameplay unchanged | Direct (Max/Muse), WebStorm inspection evidence from rev129 |
 | 17 Dec 2026 | rev187–rev207 crowd/mouth previews explored and abandoned, never live | Direct (Muse) + Cerry previews |
 | 18 Dec 2026 | rev188 polished through rev189b–rev189f (doodle crowd, splash FOXY, smooth Classic notes); rev189g inspection/fixes shipped live | AI bot inside Bash.tv (rev189b–rev189f) + Direct (Muse, rev189g) |
-| 18–19 Dec 2026 | rev190: celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune EASY/NORMAL; index pushed `2e6e85c0`, docs sync pending | Direct (Muse), headless verification |
+| 18–19 Dec 2026 | rev190: celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune EASY/NORMAL; index pushed `2e6e85c0`, live 19 Dec with docs/videos/Devpost synced then | Direct (Muse), headless verification |
+| 19–20 Dec 2026 | rev191–rev197 chain shipped live as rev197 (20 Dec): console-clean, Booth Clean, playtest log, `npm test`, KOTH/FOXY/leaderboard fixes, weak-phone perf, particle removal, single-voice FOXY burst, Cloud9 center emblem; rev197 videos preview-only, CI workflow not yet on GitHub main | Direct (Muse) directed/playtested by Ilham; WebStorm inspection from rev129 + GUI live/activated on rev197; no Junie (quota out) |
 
 ## What Junie actually did (v7.4–rev13)
 
@@ -399,15 +444,28 @@ desktop title spacing and the inline SVG favicon, with gameplay
 unchanged (index md5 `8c7b31cbe6cfe4c603148fdded753617`, meta
 `9.4.3-rev186`, cache rev186, card rev140 unchanged).
 
-## Epilogue — rev187–rev190
+## Epilogue — rev191–rev197 (live 20 December 2026)
+
+Junie's quota never recovered, so no Junie claim is made after
+rev13. The rev191–rev197 chain shipped live as rev197 on
+20 December 2026, built directly by Muse under Ilham's direction
+and phone playtests (his screenshots found the KOTH overlap, the
+silent defending champion, the hidden winner and the doubled FOXY
+voice). WebStorm evidence is inspection from rev129 plus the GUI
+opened live and activated on the rev197 code for the workflow
+proof; WebStorm is not claimed as the author of these revisions.
+Rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow (https://youtu.be/_MDGC4gXPhU) are public,
+and the CI workflow file has not
+reached GitHub main yet (token scope), so Actions has not run it.
+
+## Epilogue — rev187–rev190 (archive)
 
 Junie's quota never recovered during this stretch either, so no Junie
-claim is made after rev13. The honest split for the live line is:
+claim is made after rev13. The honest split for that live line was:
 Bash.tv's AI bot for Ilham's rev189b–rev189f polish, Muse direct
-for the rev189g inspection/fixes that went live and for rev190,
-Ilham's solo playtest verdict still open. WebStorm evidence remains
-the rev129 inspection stretch; it is not claimed as the builder for
-rev189g/rev190.
+for the rev189g inspection/fixes that went live and for rev190.
+WebStorm evidence remained the rev129 inspection stretch; it was
+not claimed as the builder for rev189g/rev190.
 
 ## Setup problems worth recording
 

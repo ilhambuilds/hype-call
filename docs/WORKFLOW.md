@@ -8,9 +8,8 @@ claimed after rev13; later work used WebStorm inspection/
 verification (from rev129, GUI opened live and activated on the
 rev197 code for the workflow proof), the AI bot inside Bash.tv,
 Claude and Muse, all directed and playtested by Ilham, as
-recorded below. The rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow
-(https://youtu.be/_MDGC4gXPhU) are public on YouTube and predate
-rev198; links also live in
+recorded below. The rev198 trailer (https://youtu.be/-uYeI4u4TUc) and workflow
+(https://youtu.be/l0BEaqWGHXU) are public on YouTube; links also live in
 [README](../README.md).
 Sections below that say "current build rev190" are the historical
 record as written on 19 December 2026 and are labelled archive
@@ -165,7 +164,8 @@ and phone playtests; no Junie build is claimed (quota still out
 since 5 December). WebStorm inspection evidence dates from
 rev129, and the WebStorm GUI was opened live and activated on the
 rev197 code for the workflow proof footage. The rev197 trailer
-(https://youtu.be/wptmxQyNsWo) and workflow (https://youtu.be/_MDGC4gXPhU) are public. The CI
+and workflow went public then (superseded by the rev198 cuts linked
+at the top). The CI
 workflow file is prepared locally but has not reached GitHub main
 (push token has no `workflow` scope), so Actions has not run it.
 
@@ -228,8 +228,9 @@ against a commit, a file in this repo, or a screenshot are written here.
   (19 December 2026) was game rev190; the current live build is
   rev197 (20 December 2026, version meta `9.4.14-rev197`, index
   md5 `13b01b7aa35874f01f243b7f7bc7a46c`, service-worker cache
-  rev197) + coach card rev140 unchanged. Rev197 docs and videos
-  are synced: trailer https://youtu.be/wptmxQyNsWo, workflow https://youtu.be/_MDGC4gXPhU.
+  rev197) + coach card rev140 unchanged; current live build is
+  rev198 (21 December 2026, version meta `9.4.15-rev198`). Rev197 docs and videos
+  were synced then (superseded by the rev198 cuts linked at the top).
   No Junie build is
   claimed after rev13.
 - **Claude after v7.4:** review and assessment, plus the arena spectacle
@@ -249,8 +250,8 @@ against a commit, a file in this repo, or a screenshot are written here.
   hype-burst voice and the visible Cloud9 center emblem, shipped
   live as rev197 on 20 December 2026. Built directly by Muse
   under Ilham's direction and phone playtests; Junie quota still
-  out, no Junie claim. Rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow
-  (https://youtu.be/_MDGC4gXPhU) are public; CI workflow file not yet on GitHub main
+  out, no Junie claim. Rev197 trailer and workflow went public then
+  (superseded by the rev198 cuts linked at the top); CI workflow file not yet on GitHub main
   (token has no `workflow` scope), so Actions has not run it.
 - **rev187–rev190:** the 17 December rev187–rev207 crowd/mouth
   previews were abandoned and never went live. Ilham polished rev188
@@ -456,7 +457,8 @@ silent defending champion, the hidden winner and the doubled FOXY
 voice). WebStorm evidence is inspection from rev129 plus the GUI
 opened live and activated on the rev197 code for the workflow
 proof; WebStorm is not claimed as the author of these revisions.
-Rev197 trailer (https://youtu.be/wptmxQyNsWo) and workflow (https://youtu.be/_MDGC4gXPhU) are public,
+Rev197 trailer and workflow went public then (superseded by the
+rev198 cuts linked at the top),
 and the CI workflow file has not
 reached GitHub main yet (token scope), so Actions has not run it.
 

@@ -24,10 +24,10 @@ channel only so it never doubles over itself (rev196), and the
 Cloud9 center emblem visible again in gameplay and portrait
 (rev197).
 
-Trailer and AI Workflow Story cuts are the rev197 cuts, public on
-YouTube (uploaded 20 December 2026): trailer https://youtu.be/wptmxQyNsWo and workflow
-https://youtu.be/_MDGC4gXPhU. They predate the rev198 Circle Drop
-key letters; the live game is rev198. The old rev190 cuts are superseded.
+Trailer and AI Workflow Story cuts are the rev198 cuts, public on
+YouTube (uploaded 21 December 2026): trailer https://youtu.be/-uYeI4u4TUc and workflow
+https://youtu.be/l0BEaqWGHXU. They show the rev198 Circle Drop
+key letters; the live game is rev198. The old rev197 cuts are superseded.
 
 Built solo for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 —
 Category 3, Event Mini Game**. Two attendees face off on one screen:
@@ -42,8 +42,8 @@ line moving and the crowd cheering. A full match lasts about
 - Booth mode (1-tap QUICK DUEL): https://ilhambuilds.github.io/hype-call/?booth=1
 - Second-monitor leaderboard: https://ilhambuilds.github.io/hype-call/?board=1
 - Operator panel: open booth mode, tap the top-left corner 5 times
-- Trailer (HD, public, **rev197**): https://youtu.be/wptmxQyNsWo
-- AI Workflow Story (HD, public, **rev197**): https://youtu.be/_MDGC4gXPhU
+- Trailer (HD, public, **rev198**): https://youtu.be/-uYeI4u4TUc
+- AI Workflow Story (HD, public, **rev198**): https://youtu.be/l0BEaqWGHXU
 - Devpost: https://devpost.com/software/hype-call
 
 No install, no account, no download. Once loaded, the game plays

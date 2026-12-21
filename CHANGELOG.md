@@ -16,9 +16,9 @@
   1280x720 (pads, rings and falling notes all lettered, zero page
   errors). Full `npm test` (with `audit-overlap`) was last run on the
   rev197 basis: 6 passed, 0 failed, 1438 checks.
-- Videos remain the rev197 cuts (trailer https://youtu.be/wptmxQyNsWo,
-  workflow https://youtu.be/_MDGC4gXPhU); they predate rev198 and are
-  labelled rev197, not claimed as rev198 footage.
+- Videos synced 21 December 2026: rev198 trailer https://youtu.be/-uYeI4u4TUc and
+  AI Workflow Story https://youtu.be/l0BEaqWGHXU are public, showing the Circle Drop key
+  letters; the rev197 cuts are superseded.
 - Honest limits unchanged: headless and solo playtest only so far;
   physical booth/gamepad/QR/two-phone proof still unproven; CI
   workflow file still not on GitHub main (token has no `workflow`
@@ -39,8 +39,9 @@
 - Verified on rev197: `npm run test:quick` = 5 passed, 0 failed
   (20 December 2026); `audit-overlap` = 1438 checks passed,
   0 failures. Full `npm test` runs 6 suites (quick 5 + audit).
-- Videos synced 20 December 2026: rev197 trailer https://youtu.be/wptmxQyNsWo and
-  AI Workflow Story https://youtu.be/_MDGC4gXPhU are public, replacing the rev190 cuts.
+- Videos synced 20 December 2026: rev197 trailer and
+  AI Workflow Story went public then, replacing the rev190 cuts
+  (superseded by the rev198 cuts above on 21 December 2026).
   Not done yet, stated plainly: the CI workflow file
   (`.github/workflows/test.yml`) is prepared locally but has not
   reached GitHub main (push token has no `workflow` scope), so
@@ -68,7 +69,7 @@
 
 - Basis: rev195 below. At the time this was a local candidate on
   top of live rev190; it shipped live inside rev197 on
-  20 December 2026. YouTube rev197 videos are public (see top).
+  20 December 2026. YouTube videos are public (rev198 cuts, see top).
 - Bug (Ilham, physical phone): FOXY voice often doubled / overlapped
   at hype burst. Cause: the crowd-burst line played on a separate
   Audio element while the main FOXY line kept speaking.
@@ -86,7 +87,7 @@
 
 - Basis: rev194 below. At the time this was a local candidate on
   top of live rev190; it shipped live inside rev197 on
-  20 December 2026. YouTube rev197 videos are public (see top).
+  20 December 2026. YouTube videos are public (rev198 cuts, see top).
 - Removed on every device and performance mode, including FULL:
   splash sparkles/doodles, title and lane-end doodles, hit-pop
   doodles, crowd doodle bursts, confetti/celebration particles,
@@ -110,7 +111,7 @@
 
 - Basis: rev193 below. At the time this was a local candidate on
   top of live rev190; it shipped live inside rev197 on
-  20 December 2026. YouTube rev197 videos are public (see top).
+  20 December 2026. YouTube videos are public (rev198 cuts, see top).
 - Booth attract KOTH-live on phones (Ilham's screenshots, champion
   ILH x2, empty queue): FOXY speech bubble no longer covers the
   KOTH CHAMPION banner in portrait (hidden in KOTH-live portrait,

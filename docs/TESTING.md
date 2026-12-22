@@ -30,12 +30,16 @@ workflow file (`.github/workflows/test.yml`) has not reached
 GitHub main yet (push token has no `workflow` scope), so GitHub
 Actions has not run it; local runs are the evidence, not CI.
 
+Human playtest proof: Ilham personally playtested HYPE CALL on his
+Infinix phone and at a PC cafe, and reported
+on 22 December 2026 that both felt safe and smooth enough in his own
+hands. No FPS figure or session duration is claimed from that report.
+
 Historical note: on the rev191 basis the overlap audit failed
 with 16 failures; on rev192 it passed 680 checks, before the
-rev194 KOTH-phone cases grew it to 1438. Physical Infinix lag
-feel, booth monitor, real people, physical gamepad, real QR
-camera scan and two-phone hotspot remain unproven; playtesting so
-far is headless and solo.
+rev194 KOTH-phone cases grew it to 1438. Booth monitor, real
+people, physical gamepad, real QR camera scan, two-phone hotspot
+and a long booth soak remain unproven; playtesting so far is solo.
 
 Everything below this section is the historical record as written
 at the time (rev190 and earlier, including the merged verification

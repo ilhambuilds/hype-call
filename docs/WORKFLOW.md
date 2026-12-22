@@ -9,7 +9,7 @@ verification (from rev129, GUI opened live and activated on the
 rev197 code for the workflow proof), the AI bot inside Bash.tv,
 Claude and Muse, all directed and playtested by Ilham, as
 recorded below. Ilham personally playtested on his Infinix phone
-and on a PC at a warnet (internet café) and reported on
+and at a PC cafe and reported on
 22 December 2026 that both felt safe and smooth enough in his own
 hands; no FPS figure or session duration is claimed, and physical
 gamepad, real QR scan, two-phone and long booth soak proof remain
@@ -433,7 +433,7 @@ verified by headless-Chromium probes before push:
 | Game code rev14–rev186 + card rev117–rev140 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
 | Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
 | Independent verification (all versions) | Max, headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
-| Decisions, briefs, finger playtests | ilham (solo builder; Infinix phone + warnet PC) | Playtest record in `docs/PLAYTEST.md` |
+| Decisions, briefs, finger playtests | ilham (solo builder; Infinix phone + PC cafe) | Playtest record in `docs/PLAYTEST.md` |
 | Hosting | GitHub Pages | Live link, md5 checks |
 | Licences | JetBrains All Products Pack + AI Ultimate, redeemed 1 Dec 2026, expire ~1 Feb 2027 | Devpost redemption; Junie runs under the licence |
 | JetBrains Air | Not used | — |

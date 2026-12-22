@@ -31,7 +31,7 @@ GitHub main yet (push token has no `workflow` scope), so GitHub
 Actions has not run it; local runs are the evidence, not CI.
 
 Human playtest proof: Ilham personally playtested HYPE CALL on his
-Infinix phone and on a PC at a warnet (internet café), and reported
+Infinix phone and at a PC cafe, and reported
 on 22 December 2026 that both felt safe and smooth enough in his own
 hands. No FPS figure or session duration is claimed from that report.
 

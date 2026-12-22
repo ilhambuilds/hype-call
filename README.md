@@ -117,7 +117,7 @@ is pushed with a token that has workflow scope:
 ![tests](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml/badge.svg)
 
 Human playtest proof: Ilham personally playtested HYPE CALL on his
-Infinix phone and on a PC at a warnet (internet café), and reported
+Infinix phone and at a PC cafe, and reported
 on 22 December 2026 that both felt safe and smooth enough in his own
 hands. No FPS figure or session duration is claimed from that report.
 
@@ -153,7 +153,7 @@ No single tool built everything, and the split is kept honest:
   approval, and re-verifies everything in headless Chromium before
   anything ships.
 - **Ilham** is the director and final playtester: design calls,
-  playtests on his Infinix phone and on a warnet PC, and the
+  playtests on his Infinix phone and at a PC cafe, and the
   ship/no-ship verdict are his.
 
 The honest full story: [docs/WORKFLOW.md](docs/WORKFLOW.md);
@@ -164,7 +164,7 @@ checkable proof list and shared WebStorm run configs (`.run/`):
 ## Honest limits
 
 - Playtesting so far is solo (headless checks plus Ilham's own
-  Infinix phone and warnet PC playtests); a session with other
+  Infinix phone and PC cafe playtests); a session with other
   people at a real booth has not happened yet.
 - A real QR camera scan, two phones on one hotspot, a real booth
   monitor, a physical gamepad and a long booth soak are still

@@ -57,10 +57,8 @@ offline from one self-contained HTML file plus a service worker.
 
 ![Circle Drop beat style](docs/screenshots/circle.webp)
 
-![Gameplay](docs/gameplay.gif)
-
-Screenshots are real headless captures (1280x720, booth mode); the
-board shot uses seeded local leaderboard data for display.
+Screenshots are real headless captures of rev198 (1280x720, booth
+mode); the board shot uses seeded local leaderboard data for display.
 
 ## How to play
 
@@ -118,6 +116,11 @@ below is **not active yet**; it activates once the workflow file
 is pushed with a token that has workflow scope:
 ![tests](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml/badge.svg)
 
+Human playtest proof: Ilham personally playtested HYPE CALL on his
+Infinix phone and on a PC at a warnet (internet café), and reported
+on 22 December 2026 that both felt safe and smooth enough in his own
+hands. No FPS figure or session duration is claimed from that report.
+
 The operator panel also keeps an anonymous playtest log (one row per
 match, no names, CSV export) so real booth sessions produce real
 numbers. Details: [docs/TESTING.md](docs/TESTING.md),
@@ -150,8 +153,8 @@ No single tool built everything, and the split is kept honest:
   approval, and re-verifies everything in headless Chromium before
   anything ships.
 - **Ilham** is the director and final playtester: design calls,
-  phone playtests on his Infinix, and the ship/no-ship verdict are
-  his.
+  playtests on his Infinix phone and on a warnet PC, and the
+  ship/no-ship verdict are his.
 
 The honest full story: [docs/WORKFLOW.md](docs/WORKFLOW.md);
 checkable proof list and shared WebStorm run configs (`.run/`):
@@ -160,11 +163,12 @@ checkable proof list and shared WebStorm run configs (`.run/`):
 
 ## Honest limits
 
-- Playtesting so far is headless and solo; a session with other
+- Playtesting so far is solo (headless checks plus Ilham's own
+  Infinix phone and warnet PC playtests); a session with other
   people at a real booth has not happened yet.
-- Physical Infinix lag feel, a real QR camera scan, two phones on
-  one hotspot, a real booth monitor and a physical gamepad are
-  still unproven.
+- A real QR camera scan, two phones on one hotspot, a real booth
+  monitor, a physical gamepad and a long booth soak are still
+  unproven.
 - The QR coach card is a souvenir, not a signed credential.
 
 ## Originality, credits, license

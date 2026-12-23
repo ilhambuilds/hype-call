@@ -1,7 +1,8 @@
 # Workflow — AI and JetBrains
 
-One honest story, current live build **v9.4.15 rev198**
-(21 December 2026; rev198 = Circle Drop key letters, built
+One honest story, current live build **v9.4.16 rev199**
+(23 December 2026; rev199 = booth panel, FOXY bubble and
+HYPE BURST label overlap fixes, built
 directly by Muse directed by Ilham, no Junie). Junie built the early versions (v7.4–rev13)
 until its quota ran out on 5 December 2026, and no Junie build is
 claimed after rev13; later work used WebStorm inspection/

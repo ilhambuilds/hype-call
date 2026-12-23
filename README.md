@@ -3,9 +3,14 @@
 **Read your rival, then prove it on the beat — a two-player rhythm duel
 built for a Cloud9 event booth line.**
 
-Current live build: **v9.4.15 rev198** (21 December 2026,
-version meta `9.4.15-rev198`). Build history, hashes and sizes live
-only in [CHANGELOG.md](CHANGELOG.md). Rev198 makes Circle Drop
+Current live build: **v9.4.16 rev199** (23 December 2026,
+version meta `9.4.16-rev199`). Build history, hashes and sizes live
+only in [CHANGELOG.md](CHANGELOG.md). Rev199 shrinks the booth
+challenge panel in landscape and portrait so it no longer covers
+QUICK DUEL, moves FOXY's bubble below FOXY in portrait, removes
+duplicate yellow CALL labels, puts SONG/TWIST ready text and the
+HYPE BURST label on dark backgrounds below the white text, and
+hides the arena pill in portrait. Rev198 made Circle Drop
 keyboard-readable: big white key letters inside the falling notes,
 the target rings, the GET READY preview and the bottom pads
 (P1 A S D F, P2 H J K L), always shown even after a pad click.
@@ -27,7 +32,8 @@ Cloud9 center emblem visible again in gameplay and portrait
 Trailer and AI Workflow Story cuts are the rev198 cuts, public on
 YouTube (uploaded 21 December 2026): trailer https://youtu.be/-uYeI4u4TUc and workflow
 https://youtu.be/l0BEaqWGHXU. They show the rev198 Circle Drop
-key letters; the live game is rev198. The old rev197 cuts are superseded.
+key letters; the live game is rev199 (panel/bubble/HYPE BURST
+label fixes only, gameplay unchanged). The old rev197 cuts are superseded.
 
 Built solo for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 —
 Category 3, Event Mini Game**. Two attendees face off on one screen:
@@ -58,7 +64,9 @@ offline from one self-contained HTML file plus a service worker.
 ![Circle Drop beat style](docs/screenshots/circle.webp)
 
 Screenshots are real headless captures of rev198 (1280x720, booth
-mode); the board shot uses seeded local leaderboard data for display.
+mode), labelled rev198; rev199 only shrinks/moves panel, bubble
+and label elements. The board shot uses seeded local leaderboard
+data for display.
 
 ## How to play
 

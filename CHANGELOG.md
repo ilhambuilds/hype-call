@@ -1,5 +1,25 @@
 # Changelog
 
+## rev199 — live 23 December 2026 (v9.4.16-rev199)
+
+- Booth panel/bubble/label overlap fixes from Ilham's phone checks:
+  booth challenge panel shrunk in landscape and portrait so it no
+  longer covers QUICK DUEL, FOXY bubble below FOXY in portrait,
+  duplicate yellow CALL labels removed, SONG/TWIST ready text and
+  HYPE BURST label on dark backgrounds below the white text,
+  countdown moved and shrunk, arena pill hidden in portrait.
+  Gameplay, BPM and scoring unchanged.
+- Version meta `9.4.16-rev199`, index md5
+  `e40e98420d6b5635bd6d3106a8579ac9`, service-worker cache rev199,
+  coach card rev140 unchanged.
+- Verified headless 1280x720 and 360x720 booth attract, zero
+  page/console errors, match starts. Soak on the rev198 basis
+  23 December 2026: 345.41 minutes across four continuous booth
+  sessions (longest 119.9 minutes), 310 matches, zero page/console
+  errors, no game crash; sessions ended by test-VM restarts.
+- Trailer/workflow videos and screenshots remain the labelled
+  rev198 cuts/captures; rev199 is panel/bubble/label layout only.
+
 ## rev198 — live 21 December 2026 (v9.4.15-rev198)
 
 - Circle Drop is keyboard-readable now: big white key letters inside

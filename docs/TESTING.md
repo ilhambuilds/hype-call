@@ -2,12 +2,24 @@
 
 Current build and test evidence. Video links live only in [README](../README.md); build history and hashes live only in [CHANGELOG](../CHANGELOG.md).
 
-## Current verification — rev198 live (21 December 2026)
+## Current verification — rev199 live (23 December 2026)
 
-Current live build: **v9.4.15 rev198** (version meta
-`9.4.15-rev198`, index md5 `e4397458b84d489dc76710cae6bdf5c6`,
-service-worker cache rev198, coach card rev140 unchanged), live
-21 December 2026. Rev198 adds big white Circle Drop key letters
+Current live build: **v9.4.16 rev199** (version meta
+`9.4.16-rev199`, index md5 `e40e98420d6b5635bd6d3106a8579ac9`,
+service-worker cache rev199, coach card rev140 unchanged), live
+23 December 2026. Rev199 shrinks the booth challenge panel in
+landscape and portrait, moves FOXY's bubble below FOXY in portrait,
+removes duplicate yellow CALL labels, and puts SONG/TWIST ready
+text and the HYPE BURST label on dark backgrounds below the white
+text; gameplay, BPM and scoring unchanged. Verified headless
+1280x720 and 360x720 booth attract, zero page/console errors,
+match starts to the twist wheel. Soak evidence on the rev198 basis
+23 December 2026: four continuous booth sessions of 20.01, 87.81,
+119.9 and 117.69 minutes (345.41 minutes total, longest single
+session 119.9 minutes), 310 matches completed, zero page errors,
+zero console errors, no game crash; each session ended by the
+test VM restarting, not by the game. JS heap stayed roughly
+16–19 MB. Rev198 added big white Circle Drop key letters
 (P1 A S D F, P2 H J K L) inside falling notes, target rings, the
 GET READY preview and the bottom pads (always shown, even after a
 pad click); verified by deterministic 1280x720 screenshots, zero
@@ -39,13 +51,14 @@ Historical note: on the rev191 basis the overlap audit failed
 with 16 failures; on rev192 it passed 680 checks, before the
 rev194 KOTH-phone cases grew it to 1438. Booth monitor, real
 people, physical gamepad, real QR camera scan, two-phone hotspot
-and a long booth soak remain unproven; playtesting so far is solo.
+remain unproven; the soak above is headless VM evidence, not a
+physical booth, and playtesting so far is solo.
 
 Everything below this section is the historical record as written
 at the time (rev190 and earlier, including the merged verification
 record). Statements like "current live build rev190" were true on
 their dates and are kept as history; the current live build is
-rev198 above.
+rev199 above.
 
 # Testing — HYPE CALL (archive: game rev190 + coach card rev140, superseded by rev198 above)
 

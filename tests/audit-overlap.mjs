@@ -130,6 +130,10 @@ async function attractPage(vp, extraSeed) {
   await page.goto(`http://127.0.0.1:${port}/index.html?splash=0&booth=1${q}`);
   // attract idle, before the 9s CPU demo starts; bubble text cycles 3.5s
   await page.waitForTimeout(2400);
+  // Measure with the real embedded pixel font, not a fallback: CI runners
+  // can otherwise report a few px of phantom text overflow.
+  await page.evaluate(async () => { try { await document.fonts.load('12px "Press Start 2P"'); await document.fonts.ready; } catch (e) {} });
+  await page.waitForTimeout(300);
   return { ctx, page, errs };
 }
 

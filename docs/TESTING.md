@@ -49,9 +49,8 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
   leaderboard="PL1:5,AAA:1,ZZZ:0"), then step-over and resume exited 0.
   Patches were script-applied while WebStorm was open; manual editor
   typing is not claimed.
-- CI: the GitHub Actions workflow is added with rev201 so it runs
-  against the new build. CI is **not** claimed active or green until
-  the first run is seen green.
+- CI: GitHub Actions is green. [Run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed
+  `npm test` (6 suites) on commit `f37f9fe` (26 December 2026).
 - Still unproven: real-person duel, physical gamepad, QR camera scan,
   two phones, physical second monitor/board sync, physical booth soak.
   Soak evidence remains the rev198-basis headless sessions recorded

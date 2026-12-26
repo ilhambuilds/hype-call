@@ -16,8 +16,7 @@ not faked or gamed. Patches were script-applied while WebStorm was
 open, so manual editor typing is not claimed. The trailer and workflow
 videos still honestly show rev198. Physical gamepad, QR camera scan,
 two phones, physical board sync and real-person play remain unproven.
-CI is added with rev201 and is not claimed green until its first
-GitHub Actions run is seen green.
+CI is green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` on commit `f37f9fe`.
 
 Sections below are the historical record as written at the time.
 

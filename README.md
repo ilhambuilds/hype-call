@@ -1,5 +1,7 @@
 # HYPE CALL
 
+[![HYPE CALL tests](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml/badge.svg)](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml)
+
 **Read your rival. Then beat them on the beat.**
 
 Two people, one screen, about a minute and a half. First you try to outsmart
@@ -157,8 +159,8 @@ with 1,426 layout checks; the [CSV/leaderboard probe](tests/evidence/csvfix2-pro
 [extra rev201 checks](tests/evidence/supplement.mjs) 35/35, the booth
 [event-default probe](tests/evidence/event-probe.mjs) 20/20, and the 6-tier card checks
 passed portrait and landscape with QR decode 12/12. GitHub Actions CI is
-being activated with this revision and is not claimed green until its first
-run is seen green.
+green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` (6 suites) on commit
+`f37f9fe` (26 December 2026).
 
 ## Honest limits
 

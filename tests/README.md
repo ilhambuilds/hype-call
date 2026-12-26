@@ -42,8 +42,7 @@ decode 12/12 (headless, see `docs/TESTING.md`). Older figures keep
 their basis: `npm run test:quick` 5 passed on rev198 (21 December
 2026); overlap audit 1438/0 on rev197. The CI workflow
 (`.github/workflows/test.yml`) is added with rev201 and runs
-`npm test` on push; CI is not claimed green until the first run is
-seen green. Historical rev142/rev143 and
+`npm test` on push; CI is green ([run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944), commit `f37f9fe`). Historical rev142/rev143 and
 archive probes below assert old build metas and are not part of
 `npm test`.
 

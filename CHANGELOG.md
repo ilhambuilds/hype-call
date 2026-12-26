@@ -32,8 +32,8 @@
   final facts), this changelog, testing and workflow records. Trailer and
   workflow videos still honestly show rev198.
 - CI workflow added in the same revision so it runs against the rev201
-  build; CI is not claimed green until the first GitHub Actions run is
-  seen green.
+  build; GitHub Actions is green ([run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944), commit
+  `f37f9fe`, 26 December 2026).
 - CI suite brought up to rev201: the particles check now asserts the
   rev201 version meta, and the playtest-log simulation sets the active
   match duration the rev201 CSV uses instead of wall-clock time. The

@@ -64,7 +64,6 @@ Facts that never change:
   [event-default probe](../tests/evidence/event-probe.mjs)
   20/20, card QR decode 12/12. Older rev197/rev198 figures below in
   the historical record keep their original basis labels.
-- CI workflow `.github/workflows/test.yml` is added with rev201 so it
-  runs against the new build; it is not claimed green until the first
-  GitHub Actions run is seen green, and no CI badge is shown before
-  that.
+- CI workflow `.github/workflows/test.yml` is green:
+  [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` on commit `f37f9fe`;
+  the README badge is active.

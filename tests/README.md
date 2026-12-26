@@ -35,7 +35,9 @@ queued burst duplicates dropped, no separate burst Audio),
 `audit-overlap.mjs` (rev192 Booth Clean +
 rev194 KOTH-live phones; **1438 checks, 0 failures** on the rev197 basis).
 Rev201 evidence: rev201 package suite 6 passed with 1,426 layout checks, CSV
-probe 10/10, supplement 35/35, event-default probe 20/20, card QR
+probe 10/10 ([evidence/csvfix2-probe.mjs](evidence/csvfix2-probe.mjs)), extra
+rev201 checks 35/35 ([evidence/supplement.mjs](evidence/supplement.mjs)),
+event-default probe 20/20 ([evidence/event-probe.mjs](evidence/event-probe.mjs)), card QR
 decode 12/12 (headless, see `docs/TESTING.md`). Older figures keep
 their basis: `npm run test:quick` 5 passed on rev198 (21 December
 2026); overlap audit 1438/0 on rev197. The CI workflow

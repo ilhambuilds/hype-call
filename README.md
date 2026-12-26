@@ -105,7 +105,7 @@ notes and rules described below.
   revision is credited to Junie.
 - **WebStorm** is genuinely used for inspection, tests and debugging: the
   rev201 CSV/leaderboard fix was verified in the WebStorm terminal, and a
-  breakpoint session stopped in `debug-probe.mjs` with Variables inspected
+  breakpoint session stopped in [`tests/evidence/debug-probe.mjs`](tests/evidence/debug-probe.mjs) with Variables inspected
   (rows, totalWins, event, leaderboard) before step-over and resume. A
   mutation check on a throwaway copy proved the CSV probe catches the PL1
   leaderboard bug (mutant 8/10, original 10/10). Run configurations are in
@@ -153,8 +153,9 @@ npm test         # browser suites
 
 Rev201 evidence (headless, labelled by basis in
 [docs/TESTING.md](docs/TESTING.md)): the rev201 package suite passed 6 suites
-with 1,426 layout checks; the CSV-fix probe passed 10/10, the supplement
-35/35, the booth event-default probe 20/20, and the 6-tier card checks
+with 1,426 layout checks; the [CSV/leaderboard probe](tests/evidence/csvfix2-probe.mjs) passed 10/10, the
+[extra rev201 checks](tests/evidence/supplement.mjs) 35/35, the booth
+[event-default probe](tests/evidence/event-probe.mjs) 20/20, and the 6-tier card checks
 passed portrait and landscape with QR decode 12/12. GitHub Actions CI is
 being activated with this revision and is not claimed green until its first
 run is seen green.

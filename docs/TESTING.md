@@ -44,7 +44,7 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
   QR payload decodes with the Cloud9xJetbrains Event name.
 - WebStorm: licence active for Ilham Only (valid to 31 January 2027),
   CSV tests run in the WebStorm terminal (10/10), and a breakpoint
-  session stopped in `debug-probe.mjs` with Variables inspected
+  session stopped in [`tests/evidence/debug-probe.mjs`](../tests/evidence/debug-probe.mjs) with Variables inspected
   (rows=Array(3), totalWins=6, event="BOOTH",
   leaderboard="PL1:5,AAA:1,ZZZ:0"), then step-over and resume exited 0.
   Patches were script-applied while WebStorm was open; manual editor

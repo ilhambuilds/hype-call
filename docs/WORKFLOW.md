@@ -9,7 +9,7 @@ booth event default (Cloud9xJetbrains Event), FOXY "hear that roar"
 removal, clean arena poster and the 6-tier coach card. WebStorm was
 genuinely used, not just displayed: editor inspection, tests in the
 WebStorm terminal (CSV probe 10/10), and a breakpoint session that
-stopped in `debug-probe.mjs` with Variables inspected before
+stopped in [`tests/evidence/debug-probe.mjs`](../tests/evidence/debug-probe.mjs) with Variables inspected before
 step-over/resume. A mutation check on a throwaway copy proved the CSV
 probe catches the PL1 bug (mutant 8/10, original 10/10); evidence was
 not faked or gamed. Patches were script-applied while WebStorm was

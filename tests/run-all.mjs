@@ -14,8 +14,10 @@ const suite=[
 const t0=Date.now();let passed=0,failed=0;
 for(const [name,args] of suite){
   console.log('\n=== '+name+' ===');
-  const code=await new Promise(res=>{const p=spawn(process.execPath,args,{stdio:'inherit',env:{...process.env,HTTP_PROXY:'',HTTPS_PROXY:'',http_proxy:'',https_proxy:'',ALL_PROXY:'',all_proxy:'',NO_PROXY:'*',no_proxy:'*'}}) /* local-only tests: never route public.test through a proxy */;p.on('close',res);p.on('error',()=>res(1))});
-  if(code===0)passed++;else{failed++;console.log('FAILED: '+name+' (exit '+code+')')}
+  let out='';
+  const code=await new Promise(res=>{const p=spawn(process.execPath,args,{env:{...process.env,TZ:'Asia/Jakarta',HTTP_PROXY:'',HTTPS_PROXY:'',http_proxy:'',https_proxy:'',ALL_PROXY:'',all_proxy:'',NO_PROXY:'*',no_proxy:'*'}}) /* local-only tests: never route public.test through a proxy */;p.stdout.on('data',d=>{process.stdout.write(d);out+=d});p.stderr.on('data',d=>{process.stderr.write(d);out+=d});p.on('close',res);p.on('error',()=>res(1))});
+  if(code===0)passed++;else{failed++;console.log('FAILED: '+name+' (exit '+code+')');
+    if(process.env.GITHUB_ACTIONS){const tail=out.split('\n').filter(l=>/FAIL|Error|error/.test(l)).slice(-12).join(' | ').replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');console.log('::error title='+name+'::'+(tail||'exit '+code))}}
 }
 console.log(`\n${passed} passed, ${failed} failed, ${Math.round((Date.now()-t0)/1000)} s`);
 process.exit(failed?1:0);

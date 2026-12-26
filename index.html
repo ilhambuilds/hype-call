@@ -725,7 +725,7 @@ function matchTick(t){const dt=t-matchLastTick;matchLastTick=t;if(!matchStarted|
 const matchDurationS=()=>Math.max(0,Math.round(matchActiveMs/1000));
 const matchComplete=()=>wins[champ]>=WT;
 function logMatch(){const l=matches();l.push({timestamp:csvTime(),timezone:csvTz(),event:csvEvent(),winner:quick&&!claimName?'QUICK DUEL':nmS(champ),p1:quick?'P1':nmS(0),p2:quick?'P2':cpu?'CPU':nmS(1),rounds:wins[champ]+'-'+wins[1-champ],winnerSide:champ,scoreP1:wins[0],scoreP2:wins[1],winTarget:WT,quick:quick?1:0,status:matchComplete()?'completed':'incomplete',duration:matchDurationS(),mode:hillMatch?'KOTH':cpu?'CPU':'2 PLAYER'});try{localStorage.setItem('hc_matches',JSON.stringify(pruneMatches(l)))}catch(e){}}
-/* rev193 anonymous playtest log (Cerry task 5): one row per finished match, NO names/initials, cap 1000, survives booth reset (own key) */
+/* rev193 anonymous playtest log: one row per finished match, NO names/initials, cap 1000, survives booth reset (own key) */
 let ptAttractTap=0,ptFirstCall=0,ptIdleReset=false;
 const PT_COLS=['timestamp','mode','booth','koth','quick','difficulty','beat_style','duration_s','rounds_played','score_p1','score_p2','sudden_death','winner_side','accuracy_p1','accuracy_p2','tap_to_call_s','rematch','idle_reset','device','avg_fps','event','timezone','win_target','status'];
 function ptRows(){try{const a=JSON.parse(localStorage.getItem('hc_playtest'));return Array.isArray(a)?a.filter(r=>r&&typeof r=='object'&&!Array.isArray(r)).slice(-1000):[]}catch(e){return[]}}

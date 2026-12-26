@@ -2,13 +2,14 @@
 
 Honest history lives in [WORKFLOW.md](WORKFLOW.md). This file is the
 concrete, checkable proof list for the current live build
-**v9.4.15 rev198** (21 December 2026). The checklist below is for
-Ilham's own WebStorm; nothing in it is claimed done until Ilham
-runs it and ticks it with a screenshot. Separately, the WebStorm
-GUI has been opened live and activated on the rev197 code on the
-agent machine for the workflow proof footage (inspection from
-rev129 is the older IDE evidence); that does not tick Ilham's
-checklist for him.
+**v9.4.18 rev201** (26 December 2026). Proven on the agent machine
+with Ilham's licence (Ilham Only, valid to 31 January 2027): WebStorm
+editor inspection, CSV tests in the WebStorm terminal (10/10), and a
+breakpoint session stopped in `debug-probe.mjs` with Variables
+inspected (rows, totalWins, event, leaderboard) before step-over and
+resume. Patches were script-applied while WebStorm was open; manual
+editor typing is not claimed. The checklist below is for Ilham's own
+WebStorm and is not ticked for him.
 
 Facts that never change:
 - Junie built the early versions (v7.4 up to rev13). Its AI quota ran
@@ -44,11 +45,12 @@ Facts that never change:
 
 ## What is already proven without WebStorm
 
-- `npm test` runs 6 suites; on rev198 `npm run test:quick` =
-  5 passed, 0 failed (21 December 2026); `audit-overlap` =
-  1438 checks, 0 failures on the rev197 basis (see
-  [../tests/README.md](../tests/README.md)).
-- CI workflow `.github/workflows/test.yml` is prepared locally and
-  would run the same suite on push, but it has not reached GitHub
-  main yet (push token has no `workflow` scope), so GitHub Actions
-  has not run it and the README badge is not active yet.
+- Rev201 headless evidence is recorded in
+  [TESTING.md](TESTING.md): Cerry suite 6 passed with 1,426 layout
+  checks, CSV probe 10/10, supplement 35/35, event-default probe
+  20/20, card QR decode 12/12. Older rev197/rev198 figures below in
+  the historical record keep their original basis labels.
+- CI workflow `.github/workflows/test.yml` is added with rev201 so it
+  runs against the new build; it is not claimed green until the first
+  GitHub Actions run is seen green, and no CI badge is shown before
+  that.

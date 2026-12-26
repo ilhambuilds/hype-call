@@ -1,15 +1,15 @@
 # Tests — HYPE CALL
 
 Automated checks for the game, run in real headless Chromium
-(Playwright). Current live build: **v9.4.15 rev198** + coach card
-**rev140** (21 December 2026), with service-worker cache **rev198**;
-rev198 verification is recorded in `docs/TESTING.md`. The rev190
+(Playwright). Current live build: **v9.4.18 rev201** (26 December 2026) with the
+redesigned 6-tier coach card and service-worker cache **rev201**;
+rev201 verification is recorded in `docs/TESTING.md`. The rev190
 harnesses (celah, hard-portrait, operator-panel, end-title-foxy,
 chiptune, pure-sudden) were recorded in `docs/TESTING.md` for the
 rev190 build and are archive history now, as is rev189g. The
 rev142/rev143 checks below are the historical record.
 
-## Current checks (rev198, live)
+## Current checks (rev201, live)
 
 One command (Cerry task 3):
 
@@ -34,11 +34,14 @@ interrupts on the single voice channel, repeat bursts skipped,
 queued burst duplicates dropped, no separate burst Audio),
 `audit-overlap.mjs` (rev192 Booth Clean +
 rev194 KOTH-live phones; **1438 checks, 0 failures** on the rev197 basis).
-Verified on rev198: `npm run test:quick` = 5 passed, 0 failed
-(21 December 2026); the overlap audit 1438/0 run was on rev197. The CI
-workflow file (`.github/workflows/test.yml`) would run `npm test`
-on push, but it has not reached GitHub main yet (push token has
-no `workflow` scope), so GitHub Actions has not run it. Historical rev142/rev143 and
+Rev201 evidence: Cerry suite 6 passed with 1,426 layout checks, CSV
+probe 10/10, supplement 35/35, event-default probe 20/20, card QR
+decode 12/12 (headless, see `docs/TESTING.md`). Older figures keep
+their basis: `npm run test:quick` 5 passed on rev198 (21 December
+2026); overlap audit 1438/0 on rev197. The CI workflow
+(`.github/workflows/test.yml`) is added with rev201 and runs
+`npm test` on push; CI is not claimed green until the first run is
+seen green. Historical rev142/rev143 and
 archive probes below assert old build metas and are not part of
 `npm test`.
 

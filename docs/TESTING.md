@@ -2,7 +2,68 @@
 
 Current build and test evidence. Video links live only in [README](../README.md); build history and hashes live only in [CHANGELOG](../CHANGELOG.md).
 
-## Current verification — rev199 live (23 December 2026)
+## Current verification — rev201 live (26 December 2026)
+
+Current live build: **v9.4.18 rev201** (version meta `9.4.18-rev201`,
+service-worker cache rev201, 6-tier coach card redesigned). All evidence
+below is headless unless stated, labelled by revision basis; headless
+passes are not a physical booth, gamepad, QR-camera or two-phone claim.
+
+- Cerry rev201 package suite: 6 suites passed, 0 failed, 1,426 layout
+  checks (25 December 2026). Balance is simulation only: CALL winner
+  about 70-75% of rounds after the rebalance, previously about 94%.
+- CSV/leaderboard fix: probe 10/10, older CSV probe 5/5, supplement
+  35/35, particles test passed. A mutation check on a throwaway copy
+  (PL1 renamed to PLX) failed exactly the 2 PL1 checks (mutant 8/10,
+  exit 1) while the original passed 10/10, proving the probe catches
+  the bug. The original file was not changed by the mutation check.
+- Booth event default: probe 20/20 (blank/spaces become
+  Cloud9xJetbrains Event in operator, CSV, filename, board and QR;
+  custom names respected, storage not overwritten). CSV 10/10 and
+  supplement 35/35 re-passed on that basis.
+- FOXY "hear that roar" removal: probe passed, line text empty, guarded
+  in `foxSay`, other round-win lines still work, zero page errors.
+- Pre-push audit: 53 screenshots across portrait, landscape, booth
+  attract, More, leaderboard, How To Play, Twist Wheel, CALL, REVEAL,
+  ready, BEAT (Classic/Arrow/Circle), demo, Card Dex and Game Over,
+  zero page errors. Flicker check over 90 animation frames per viewport
+  found no HUD/ROUND flicker. Theme-lock attempts during wheel, CALL,
+  REVEAL, ready, BEAT, resolve, end and sudden death were all rejected
+  in booth and standard mode. Known visual notes: portrait Game Over
+  flags are covered by the end panel, and booth attract FOXY touches
+  the JetBrains flag edge while the flag stays whole and readable.
+- 6-tier coach card: 6 tiers portrait 390 and landscape 1280x720,
+  front and back, zero page errors, overflow 0, still posed mascot
+  crowd, FOXY beside the title, big photo frame, BOOTH EDITION beside
+  the JetBrains logo, QR decode 12/12. Print checks: A4 exactly
+  2 pages with stats/footer inside the card; ISO A6 fits with stats
+  not cut off. Real-camera QR scan and printing from a real Android
+  phone are not verified yet.
+- Arena poster: Game Over probe portrait and landscape confirms no
+  crowd inside the poster, trophy/name/stats intact, zero page errors,
+  QR payload decodes with the Cloud9xJetbrains Event name.
+- WebStorm: licence active for Ilham Only (valid to 31 January 2027),
+  CSV tests run in the WebStorm terminal (10/10), and a breakpoint
+  session stopped in `debug-probe.mjs` with Variables inspected
+  (rows=Array(3), totalWins=6, event="BOOTH",
+  leaderboard="PL1:5,AAA:1,ZZZ:0"), then step-over and resume exited 0.
+  Patches were script-applied while WebStorm was open; manual editor
+  typing is not claimed.
+- CI: the GitHub Actions workflow is added with rev201 so it runs
+  against the new build. CI is **not** claimed active or green until
+  the first run is seen green.
+- Still unproven: real-person duel, physical gamepad, QR camera scan,
+  two phones, physical second monitor/board sync, physical booth soak.
+  Soak evidence remains the rev198-basis headless sessions recorded
+  below, not a rev201 soak.
+
+Everything below is the previous record (rev199 and earlier), kept as
+history. Statements like "current live build rev199" were true on their
+dates; the current live build is rev201 above.
+
+---
+
+## Previous verification — rev199 (23 December 2026, superseded by rev201 above)
 
 Current live build: **v9.4.16 rev199** (version meta
 `9.4.16-rev199`, index md5 `e40e98420d6b5635bd6d3106a8579ac9`,

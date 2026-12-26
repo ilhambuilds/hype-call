@@ -1,6 +1,6 @@
 {
   "name": "hype-call",
-  "version": "9.4.15-rev198",
+  "version": "9.4.18-rev201",
   "private": true,
   "type": "module",
   "description": "HYPE CALL \u2014 2-coach CALL + BEAT rhythm duel for Cloud9 x JetBrains booths. One self-contained index.html, offline PWA.",

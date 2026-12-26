@@ -1,201 +1,182 @@
 # HYPE CALL
 
-**Read your rival, then prove it on the beat — a two-player rhythm duel
-built for a Cloud9 event booth line.**
+**Read your rival. Then beat them on the beat.**
 
-Current live build: **v9.4.16 rev199** (23 December 2026,
-version meta `9.4.16-rev199`). Build history, hashes and sizes live
-only in [CHANGELOG.md](CHANGELOG.md). Rev199 shrinks the booth
-challenge panel in landscape and portrait so it no longer covers
-QUICK DUEL, moves FOXY's bubble below FOXY in portrait, removes
-duplicate yellow CALL labels, puts SONG/TWIST ready text and the
-HYPE BURST label on dark backgrounds below the white text, and
-hides the arena pill in portrait. Rev198 made Circle Drop
-keyboard-readable: big white key letters inside the falling notes,
-the target rings, the GET READY preview and the bottom pads
-(P1 A S D F, P2 H J K L), always shown even after a pad click.
-What rev191–rev197 added on
-top of rev190: console-clean on public hosts (rev191), Booth Clean
-readable booth attract layout, default ON in `?booth=1` with an
-operator toggle (rev192), an anonymous playtest log in the operator
-panel plus one-command `npm test` and shared JetBrains run configs
-(rev193), KOTH phone fixes (champion banner/queue overlap,
-defending-champion FOXY dubbing, winner always on the end
-leaderboard, FOXY whole on the end screen) and weak-phone
-performance (rev194), decorative/UI particles removed on every
-device and mode while lamp objects, stage beams, crowd, flags and
-held lightsticks remain (rev195), FOXY's hype-burst voice on one
-channel only so it never doubles over itself (rev196), and the
-Cloud9 center emblem visible again in gameplay and portrait
-(rev197).
+Two people, one screen, about a minute and a half. First you try to outsmart
+each other. Then you have to prove it in rhythm, with a crowd watching.
 
-Trailer and AI Workflow Story cuts are the rev198 cuts, public on
-YouTube (uploaded 21 December 2026): trailer https://youtu.be/-uYeI4u4TUc and workflow
-https://youtu.be/l0BEaqWGHXU. They show the rev198 Circle Drop
-key letters; the live game is rev199 (panel/bubble/HYPE BURST
-label fixes only, gameplay unchanged). The old rev197 cuts are superseded.
+[**Play now**](https://ilhambuilds.github.io/hype-call/) ·
+[Booth mode](https://ilhambuilds.github.io/hype-call/?booth=1) ·
+[Second-monitor board](https://ilhambuilds.github.io/hype-call/?board=1) ·
+[Coach card](https://ilhambuilds.github.io/hype-call/card.html?demo=1&tier=legend) ·
+[Trailer](https://youtu.be/-uYeI4u4TUc) ·
+[AI workflow video](https://youtu.be/l0BEaqWGHXU) ·
+[Devpost](https://devpost.com/software/hype-call)
 
-Built solo for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 —
-Category 3, Event Mini Game**. Two attendees face off on one screen:
-first they CALL rock-paper-scissors mind games, then they BEAT the
-rhythm to prove it, while an 8-player King of the Hill queue keeps the
-line moving and the crowd cheering. A full match lasts about
-60–100 seconds and resets cleanly for the next pair.
+Current live build: **v9.4.18 rev201** (26 December 2026, version meta
+`9.4.18-rev201`, service-worker cache rev201).
 
-## Play and watch
+![Booth attract screen](docs/screenshots/booth-attract.webp)
 
-- Play: https://ilhambuilds.github.io/hype-call/
-- Booth mode (1-tap QUICK DUEL): https://ilhambuilds.github.io/hype-call/?booth=1
-- Second-monitor leaderboard: https://ilhambuilds.github.io/hype-call/?board=1
-- Operator panel: open booth mode, tap the top-left corner 5 times
-- Trailer (HD, public, **rev198**): https://youtu.be/-uYeI4u4TUc
-- AI Workflow Story (HD, public, **rev198**): https://youtu.be/l0BEaqWGHXU
-- Devpost: https://devpost.com/software/hype-call
-
-No install, no account, no download. Once loaded, the game plays
-offline from one self-contained HTML file plus a service worker.
-
-![Booth attract screen with 1-tap QUICK DUEL](docs/screenshots/booth-attract.webp)
-
-| ![CALL phase](docs/screenshots/call.webp) | ![BEAT phase](docs/screenshots/beat.webp) | ![Leaderboard board](docs/screenshots/board.webp) |
-|---|---|---|
-| CALL phase | BEAT phase | Second-monitor board |
-
-![Circle Drop beat style](docs/screenshots/circle.webp)
-
-Screenshots are real headless captures of rev198 (1280x720, booth
-mode), labelled rev198; rev199 only shrinks/moves panel, bubble
-and label elements. The board shot uses seeded local leaderboard
-data for display.
+Built solo by Ilham for **Cloud9 x JetBrains: Sky's The Limit 2026,
+Category 3: Event Mini Game**.
 
 ## How to play
 
-1. Tap PLAY and enter 3-letter arcade initials.
-2. **CALL (5 seconds):** a situation card and scout report appear.
-   Each coach secretly picks a call — **RUSH** beats **FAKE**,
-   **FAKE** beats **HOLD**, **HOLD** beats **RUSH**. Winning the call
-   earns hype, a wider timing window and golden notes.
-3. **BEAT:** tap the pads exactly on the yellow line. Three beat
-   styles — Classic Tap, Arrow Dance and Circle Drop (the last two
-   are PC / booth-monitor only; phones always play Classic Tap) — at
-   100 / 120 / 140 BPM, with a faster sudden death at 2–2.
-4. First to 3 rounds becomes Coach of the Booth and defends the
-   King of the Hill queue.
+1. **CALL.** Secretly pick one. RUSH beats FAKE, FAKE beats HOLD, HOLD beats RUSH.
+   Both picks stay locked through the countdown and open right before the BEAT.
+2. **BEAT.** Tap when the notes reach the yellow line.
+3. **Most hype wins the round.** First to 3 wins (first to 2 in QUICK DUEL).
 
-## Why it works at a booth
+Winning the CALL gives you a head start and easier timing. It does not win the
+round for you. From round 2, one TWIST changes each round.
 
-- **One screen, two players, zero setup.** Keyboard, touch and
-  gamepad input; a solo CPU mode keeps the attract screen alive.
-- **The line is the game.** An 8-player KOTH queue with champion
-  streaks, a second-monitor leaderboard board, and a QR coach card
-  each player can scan and keep.
-- **Operator-ready.** A hidden operator panel controls mode, Booth
-  Clean layout, beat style, theme, queue removal and champion
-  rotation limits; visitor
-  settings stay locked and session-only, and idle booths return to
-  attract without losing leaderboard data.
-- **Content that rotates:** 26 arena themes, 25 synthesized chiptune
-  songs, 56 situation cards, and FOXY, the mascot who coaches,
-  celebrates and motivates the loser to run it back.
-- **Accessible by default:** colorblind and reduce-motion options,
-  performance modes for weak phones, and readable portrait and
-  landscape layouts.
+| ![CALL](docs/screenshots/call.webp) | ![BEAT](docs/screenshots/beat.webp) |
+|---|---|
+| CALL: read your rival | BEAT: prove it |
 
-## Proof
+Screenshots above predate rev201; the live game has the rev201 crowd,
+notes and rules described below.
 
-One command runs the current checks in headless Chromium:
+## Why it is fun
+
+- **Simultaneous duel, not turns.** Both coaches play the same screen at the
+  same time, so every round is a face-to-face moment a queue can watch.
+- **You play the person, not only the screen.** CALL picks stay hidden until
+  REVEAL, so bluffing and reading your rival matter before a single note.
+- **A bad read is not the end.** Better rhythm in BEAT can still take the
+  round, which keeps both players in it until the last note.
+- **Spectators understand it in seconds.** Rock-paper-scissors, then hit the
+  line, with FOXY and a costumed mascot crowd reacting around the arena.
+- **The winner stays on.** King of the Hill turns the queue into challengers:
+  beat the champion, take the hill, defend it against the next person.
+- **Three ways to beat.** Classic Tap, Arrow Dance and Circle Drop at
+  100 / 120 / 140 BPM, 26 themes, and synthesized chiptune match music that
+  relays without repeating back to back.
+
+## What changed in rev201
+
+- **Simultaneous CALL + BEAT, rebalanced.** Both picks lock, countdown,
+  REVEAL, then BEAT. The CALL winner's bonus dropped from +400 to +200 hype
+  with a smaller timing edge and equal notes for both players, so rhythm
+  decides more. In simulation the CALL winner's round win rate fell from
+  about 94% to about 70-75% (simulation, not real players).
+- **Simple rules by default.** Round 1 is CALL + BEAT only, one TWIST per
+  round from round 2. Wild card, jackpot, mystery round and the FOXY
+  challenge moved to PARTY RULES, off by default.
+- **Mascot crowd.** Five full costumes per theme (130 total) and mascot
+  costumes worn by about half the crowd, dancing in the stands. Notes follow
+  the theme, hit notes shatter on the line, and floating background objects
+  fade during play so the lanes stay readable. Flags and logos are never
+  covered by panels, crowd or particles.
+- **FOXY.** The orange fox coach reacts through the match; her retired
+  "hear that roar" line was removed from the game on 26 December 2026 and
+  cannot trigger from any path.
+- **Booth operation.** One-tap QUICK DUEL (`?booth=1`), operator panel with
+  OPENING CHECK and VOLUME, abandoned matches warn then return to attract,
+  a frozen-screen guard reloads booth mode after 10 seconds without frames,
+  and the idle "STILL THERE?" countdown is booth-only so standard Game Over
+  stays readable for QR and leaderboard. The booth EVENT NAME defaults to
+  **Cloud9xJetbrains Event** when left blank; a custom name is respected and
+  never overwritten.
+- **Leaderboard and CSV.** Human winners, including PL1 and wins against the
+  CPU, enter the leaderboard; CPU and demo matches do not. Booth CSV export
+  uses one consistent event name, active match duration and `+07:00`
+  timestamps.
+- **Clean arena poster.** The Game Over poster shows the trophy, name, stats
+  and QR with no crowd inside the poster.
+- **6-tier coach card.** Rookie, Tactical, Clutch, Champion, Streak and
+  Legend cards in bronze, silver, copper, gold, bright gold and full holo
+  rainbow, with a still posed mascot crowd, FOXY, a big photo frame (take a
+  photo first, then print), big player stats, Cloud9 x JetBrains logos,
+  BOOTH EDITION and "Cloud9xJetbrains Event 2026". Pixel font only, no
+  particles. Print layout is checked at A4 and ISO A6 (close to ID-card
+  size) so stats and footer are not cut off.
+- **Smaller and offline after first load.** Synthesized chiptunes replaced
+  the MP3s (about 10 MB down to about 4.8 MB). First visit needs internet;
+  after that the game and card run offline from cache.
+
+## For the judges
+
+### Technological implementation
+
+- **Junie** built the early versions, v7.4 to rev13. Briefs and logs are in
+  [`.junie/`](.junie/). Its quota ended on 5 December 2026, and no later
+  revision is credited to Junie.
+- **WebStorm** is genuinely used for inspection, tests and debugging: the
+  rev201 CSV/leaderboard fix was verified in the WebStorm terminal, and a
+  breakpoint session stopped in `debug-probe.mjs` with Variables inspected
+  (rows, totalWins, event, leaderboard) before step-over and resume. A
+  mutation check on a throwaway copy proved the CSV probe catches the PL1
+  leaderboard bug (mutant 8/10, original 10/10). Run configurations are in
+  [`.run/`](.run/).
+- The game is one HTML file using Canvas 2D and WebAudio, with synthesized
+  match music and offline play after the first load.
+- Evidence: [JetBrains workflow](docs/JETBRAINS_WORKFLOW.md) ·
+  [full AI workflow](docs/WORKFLOW.md) · [Testing](docs/TESTING.md)
+
+### Design
+
+- One tap starts QUICK DUEL. No account, install or pairing.
+- Keyboard, touch and gamepad controls; phone, tablet and monitor layouts.
+  Phones play Classic Tap; Arrow Dance and Circle Drop are PC/booth modes.
+- Colorblind and reduced-motion options.
+- Reasons and trade-offs: [Design decisions](docs/DESIGN.md)
+
+### Potential impact
+
+- An 8-player King of the Hill queue keeps the line moving.
+- A [second-monitor leaderboard](https://ilhambuilds.github.io/hype-call/?board=1)
+  gives the crowd something to follow.
+- Winners take home a QR coach card they can photograph and print.
+- Staff get an operator panel, CSV export and self-resetting abandoned
+  matches.
+
+### Quality of the idea
+
+A mind game and a rhythm game that need each other. We measured the balance:
+with two equally skilled simulated players, the CALL winner used to take about
+94% of rounds. After the rev201 rebalance it is about 70-75%.
+
+### Presentation
+
+The trailer and workflow video show **rev198**. They predate the simpler rules
+and new CALL bonus in rev201.
+
+## Run and test
 
 ```sh
 npm install && npx playwright install chromium
-npm test            # 6 suites: console-clean, playtest-log, koth-end,
-                    # particles-removed, fox-burst-single-voice,
-                    # audit-overlap (1438 checks, 0 failures)
-npm run test:quick  # the same minus audit-overlap: 5 suites
+npm run serve    # local server on 127.0.0.1:8765
+npm test         # browser suites
 ```
 
-Verified on rev198: `npm run test:quick` = 5 passed, 0 failed
-(21 December 2026); the `audit-overlap` 1438-check run was on the
-rev197 basis (20 December 2026),
-0 failures. The CI workflow file (`.github/workflows/test.yml`)
-is prepared locally and would run the same `npm test` on push,
-but it has **not reached GitHub main yet** (the push token has no
-`workflow` scope), so GitHub Actions has not run it and the badge
-below is **not active yet**; it activates once the workflow file
-is pushed with a token that has workflow scope:
-![tests](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml/badge.svg)
-
-Human playtest proof: Ilham personally playtested HYPE CALL on his
-Infinix phone and at a PC cafe, and reported
-on 22 December 2026 that both felt safe and smooth enough in his own
-hands. No FPS figure or session duration is claimed from that report.
-
-The operator panel also keeps an anonymous playtest log (one row per
-match, no names, CSV export) so real booth sessions produce real
-numbers. Details: [docs/TESTING.md](docs/TESTING.md),
-[tests/README.md](tests/README.md), people-playtest template:
-[docs/playtest/PLAYTEST-PEOPLE.md](docs/playtest/PLAYTEST-PEOPLE.md).
-
-## Built with JetBrains
-
-No single tool built everything, and the split is kept honest:
-
-- **JetBrains Junie** built the early versions (v7.4 up to rev13)
-  from written briefs; its AI quota ran out on 5 December 2026 and
-  was never topped up, so **no Junie build is claimed after rev13**.
-  Briefs, logs and verification evidence live in `.junie/`.
-- **JetBrains WebStorm** has been used since rev129 for code
-  inspection, refactor fixes and verification, with shared run
-  configurations committed in `.run/` (Serve locally, All tests,
-  Overlap audit, Playtest log test); the WebStorm GUI has been
-  opened live and activated on the rev197 code for the workflow
-  proof footage. WebStorm is inspection/verification evidence, not
-  a claim that it authored the later revisions.
-- **The AI bot inside Bash.tv** polished Ilham's rev188 basis
-  through rev189b–rev189f (doodle crowd, splash FOXY, smooth
-  Classic notes).
-- **Claude** built the v1–v7.3 core loop and later reviewed and
-  polished specific layers from written briefs, verified before
-  merging.
-- **Muse** (Ilham's personal agent AI) directed the verification
-  loop, built the post-quota revisions directly with Ilham's
-  approval, and re-verifies everything in headless Chromium before
-  anything ships.
-- **Ilham** is the director and final playtester: design calls,
-  playtests on his Infinix phone and at a PC cafe, and the
-  ship/no-ship verdict are his.
-
-The honest full story: [docs/WORKFLOW.md](docs/WORKFLOW.md);
-checkable proof list and shared WebStorm run configs (`.run/`):
-[docs/JETBRAINS_WORKFLOW.md](docs/JETBRAINS_WORKFLOW.md). Design decisions:
-[docs/DESIGN.md](docs/DESIGN.md).
+Rev201 evidence (headless, labelled by basis in
+[docs/TESTING.md](docs/TESTING.md)): the Cerry rev201 suite passed 6 suites
+with 1,426 layout checks; the CSV-fix probe passed 10/10, the supplement
+35/35, the booth event-default probe 20/20, and the 6-tier card checks
+passed portrait and landscape with QR decode 12/12. GitHub Actions CI is
+being activated with this revision and is not claimed green until its first
+run is seen green.
 
 ## Honest limits
 
-- Playtesting so far is solo (headless checks plus Ilham's own
-  Infinix phone and PC cafe playtests); a session with other
-  people at a real booth has not happened yet.
-- A real QR camera scan, two phones on one hotspot, a real booth
-  monitor, a physical gamepad and a long booth soak are still
-  unproven.
-- The QR coach card is a souvenir, not a signed credential.
+- Only Ilham has playtested so far, on his phone and at a PC cafe. No session
+  with other people has been recorded.
+- The balance figures come from a simulation, not real players.
+- QR scanning with a real camera, physical gamepads, phone-versus-phone
+  play, a physical second monitor and a real booth soak are not verified yet.
+- Headless test evidence is not a physical-booth claim.
 
-## Originality, credits, license
+## Who did what
 
-All art, cards, themes, crowd and match music are original or
-synthesized in code. Two third-party assets ship with open licenses
-(a CC0 menu track and the Press Start 2P font): see
-[CREDITS.md](CREDITS.md). Licensed under the MIT License: see [LICENSE](LICENSE).
+Ilham directs the game, makes the design calls and decides what ships. AI tools
+wrote much of the code: Junie (v7.4 to rev13), Claude (the first core loop and
+later reviews), Muse (post-quota revisions) and the AI bot inside Bash.tv
+(rev189 polish and rev201). The full record is in [WORKFLOW.md](docs/WORKFLOW.md).
 
-## Repository map
+## More
 
-- `index.html`, `card.html`, `sw.js`, `manifest.webmanifest` — the game
-- `docs/` — testing, workflow, design, playtest, screenshots
-- `tests/` — current checks; historical probes in `tests/archive/`
-- `CHANGELOG.md` — every revision, newest first
-- `.junie/` — Junie briefs, logs and verification evidence
-- `docs/archive/` — retired checklist and the archived-screenshot index
-- `assets/`, `tools/` — original menu track and its embed tool
-
-Older screenshots were packed for a GitHub Release instead of
-bloating the repo; see
-[docs/archive/SHOTS_ARCHIVE.md](docs/archive/SHOTS_ARCHIVE.md).
+[Changelog](CHANGELOG.md) · [Testing](docs/TESTING.md) ·
+[Playtest template](docs/playtest/PLAYTEST-PEOPLE.md) ·
+[Credits](CREDITS.md) · [MIT License](LICENSE)

@@ -1,25 +1,27 @@
 # Workflow — AI and JetBrains
 
-One honest story, current live build **v9.4.16 rev199**
-(23 December 2026; rev199 = booth panel, FOXY bubble and
-HYPE BURST label overlap fixes, built
-directly by Muse directed by Ilham, no Junie). Junie built the early versions (v7.4–rev13)
-until its quota ran out on 5 December 2026, and no Junie build is
-claimed after rev13; later work used WebStorm inspection/
-verification (from rev129, GUI opened live and activated on the
-rev197 code for the workflow proof), the AI bot inside Bash.tv,
-Claude and Muse, all directed and playtested by Ilham, as
-recorded below. Ilham personally playtested on his Infinix phone
-and at a PC cafe and reported on
-22 December 2026 that both felt safe and smooth enough in his own
-hands; no FPS figure or session duration is claimed, and physical
-gamepad, real QR scan, two-phone and long booth soak proof remain
-unproven. The rev198 trailer (https://youtu.be/-uYeI4u4TUc) and workflow
-(https://youtu.be/l0BEaqWGHXU) are public on YouTube; links also live in
-[README](../README.md).
-Sections below that say "current build rev190" are the historical
-record as written on 19 December 2026 and are labelled archive
-where they appear.
+One honest story, current live build **v9.4.18 rev201**
+(26 December 2026). Junie built the early versions (v7.4-rev13) until
+its quota ran out on 5 December 2026; **no Junie work is claimed after
+rev13**. Rev201 came from Ilham's Cerry/Bash.tv package, then Muse
+merged and verified the final fixes directed by Ilham: CSV/leaderboard,
+booth event default (Cloud9xJetbrains Event), FOXY "hear that roar"
+removal, clean arena poster and the 6-tier coach card. WebStorm was
+genuinely used, not just displayed: editor inspection, tests in the
+WebStorm terminal (CSV probe 10/10), and a breakpoint session that
+stopped in `debug-probe.mjs` with Variables inspected before
+step-over/resume. A mutation check on a throwaway copy proved the CSV
+probe catches the PL1 bug (mutant 8/10, original 10/10); evidence was
+not faked or gamed. Patches were script-applied while WebStorm was
+open, so manual editor typing is not claimed. The trailer and workflow
+videos still honestly show rev198. Physical gamepad, QR camera scan,
+two phones, physical board sync and real-person play remain unproven.
+CI is added with rev201 and is not claimed green until its first
+GitHub Actions run is seen green.
+
+Sections below are the historical record as written at the time.
+
+---
 
 ## AI showcase (merged from AI_SHOWCASE.md)
 

@@ -1,5 +1,112 @@
 # Changelog
 
+## rev201 final — 26 December 2026 (v9.4.18-rev201), live
+
+- CSV and leaderboard: booth export uses one consistent event name
+  (including old rows), active match duration instead of wall-clock,
+  `+07:00` timestamps. Human winners including PL1 and wins against the
+  CPU enter the leaderboard; CPU/demo do not.
+- Booth EVENT NAME defaults to **Cloud9xJetbrains Event** when blank or
+  spaces, across operator panel, CSV header/rows/filename, second-monitor
+  board and QR payload. A custom event name is respected and storage is
+  not overwritten. Standard mode stays HYPE CALL.
+- FOXY's "hear that roar" line removed from the game entirely: taken out
+  of the round-win pool, text emptied and guarded in `foxSay`, so it
+  cannot trigger from any path. Other FOXY lines remain.
+- Idle countdown confirmed booth-only by design; standard Game Over has
+  no timer so QR and leaderboard stay readable.
+- Arena poster on Game Over is clean: trophy, name, stats and QR, with no
+  crowd inside the poster.
+- 6-tier coach card redesigned (rookie/tactical/clutch/champion/streak/
+  legend): full-surface bronze, silver, copper, gold, bright gold and
+  holo rainbow materials, still posed mascot crowd from the rev201 game
+  crowd code, FOXY with a small trophy beside the HYPE CALL title, big
+  photo frame for a participant photo before printing, big player stats,
+  Cloud9 x JetBrains logos, BOOTH EDITION beside the JetBrains logo and
+  "Cloud9xJetbrains Event 2026". Pixel font only, no particles. Print
+  layout checked at A4 and ISO A6 so stats/footer are not cut off.
+- Operator Preview Cards (6 tiers) opens the live `card.html` tiers.
+- Service-worker cache bumped to rev201; index and card are network-first
+  with offline fallback after first load.
+- Docs synced to rev201: README (Cerry rev201 package basis, updated with
+  final facts), this changelog, testing and workflow records. Trailer and
+  workflow videos still honestly show rev198.
+- CI workflow added in the same revision so it runs against the rev201
+  build; CI is not claimed green until the first GitHub Actions run is
+  seen green.
+
+## rev201 — 25 December 2026 (v9.4.18-rev201), deployed 26 December 2026
+
+- CALL flow: both players lock, then the 3-2-1 countdown, then REVEAL, then
+  BEAT. Picks, the +200 hype and the timing edge stay hidden until REVEAL. The
+  CPU's pick is hidden too.
+- Classic notes follow the theme: own colours, body and icon for each theme
+  (the two Cloud9 themes share one). Arrow notes follow the colours. Circle
+  Drop keeps its lane colours. Colorblind mode is unchanged.
+- Crowd costumes: five full outfits per theme, 130 in total. Sleeves keep the
+  team colour.
+- Boats only sail on water. On BEACH they used to cross the sand; the sea there
+  is now wider. The OCEAN shipwreck was redrawn, and SUNSET no longer has
+  umbrellas and surfboards floating on the sea.
+- Mascot costumes: four per theme, worn by about half the crowd. Aliens and
+  astronauts in GALAXY; donut, cake and cupcake in CANDY; and more.
+- Hit notes shatter on the yellow line. PERFECT breaks wider than GOOD. Off with
+  REDUCE MOTION.
+- Only one FOXY at a time after a round or match. The HYPE BURST FOXY stops at
+  the round result, and the poster card shows a trophy instead of a second FOXY.
+- End screen on phone, tablet and landscape: flags and the footer logo no longer
+  cover the title, card or QR code.
+- FOXY no longer blinks. Any pause over 200 ms used to replay her pop-in from
+  size zero, so she vanished for a moment. Poses are also cut once in memory.
+- HUD: dark plates behind CALL, REVEAL, READY and the round result; combo sits
+  at the top of the lane; MISS, crowd percentages and side panels no longer
+  collide; the arena name pill is gone during play.
+- New classic notes: neon rim, dark core, bright bar and arrow; gold has stars.
+- Backgrounds: 22 themes got matching ground. NEON NIGHT, DISCO, MONO, TOXIC,
+  STEEL, CORAL, ARCADE and GALAXY got new scenery. Cars were replaced by
+  vending machines (NEON NIGHT) and toy robots (BRICK).
+- Booth: operator panel gained OPENING CHECK with a sound test, and VOLUME.
+  In booth mode the page reloads itself if drawing stops for 10 seconds.
+- Simple rules by default: round 1 is CALL + BEAT only, one TWIST per round
+  from round 2. Wild card, jackpot, mystery round and FOXY challenge moved to
+  PARTY RULES (operator panel or `?rules=party`), off by default.
+- CALL rebalanced: +200 hype (was +400) and a smaller timing edge. No extra
+  gold notes for the winner, no filler notes for the loser.
+- Two-player CALL picks stay hidden until REVEAL.
+- Abandoned matches warn after one idle round and return to attract after two.
+- Shift, Ctrl and Alt no longer block the other player's keys.
+- Duplicate initials are rejected; solo asks for initials first.
+- CPU vs CPU demo is silent. AUTO performance stays light on touch devices.
+- FOXY hops across the splash screen. Flagpoles stop at the floor line.
+- Overlaps fixed on phone, tablet and the 1080p booth attract screen.
+- Crowd no longer flashes grey on every MISS (old behaviour, seen since at
+  least rev200). The page background is navy from the first frame.
+- Crowd dances: step-touch, jump, hands-up wave and running man, 8 beats each.
+  Hips, legs and upper body move separately, with a small delay per fan.
+- Arcade look: neon dance floor that scrolls with the beat, arcade cabinets on
+  the horizon and chasing bulbs on the stage edge.
+- The round Cloud9 logo in the centre is gone. One waving flag per side; the
+  still copy behind it is gone.
+- Tablet: FOXY's bubble no longer covers the CALL triangles.
+- Clean play: from the twist wheel to the end of BEAT, floating background
+  objects fade out and the floor dims. Clouds and horizon scenery stay. The
+  full show returns on a round win, on the end screen and in attract.
+- Arcade cabinets no longer overlap text, panels or edge props. They show in
+  attract and BEAT, in the free strip between the lanes, and hide during CALL,
+  REVEAL, round results, HYPE BURST and the leaderboard. Always solid.
+- Music: 25 new original chiptunes written in code (8 EASY, 8 NORMAL, 8 HARD,
+  1 sudden death), played live by a small synth. The 16 recorded MP3 match
+  songs are gone, so the HTML file went from about 10 MB to 4.8 MB.
+- Hit sounds: PERFECT, GOOD and miss sound different. Hit notes follow the
+  song's chord and climb with the combo; P1 is left, P2 is right. Every 10
+  combo gets a crowd HEY, HYPE BURST gets an air horn.
+- Smooth FULL on phones and tablets: background repaints 30 times per second,
+  canvas blur is off, and canvas sharpness steps down only while the device is
+  slow (never during BEAT). All other FULL effects stay on. Measured in a
+  desktop browser at phone size, not on a real Android phone yet.
+- Auto-MISS now uses the same timing window as a tap.
+- `card.html` has an inline icon, so it no longer logs a favicon 404.
+
 ## rev199 — live 23 December 2026 (v9.4.16-rev199)
 
 - Booth panel/bubble/label overlap fixes from Ilham's phone checks:

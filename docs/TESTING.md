@@ -12,7 +12,7 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
 - Rev201 package suite: 6 suites passed, 0 failed, 1,426 layout
   checks (25 December 2026). Balance is simulation only: CALL winner
   about 70-75% of rounds after the rebalance, previously about 94%.
-- CSV/leaderboard fix: probe 10/10, older CSV probe 5/5, supplement
+- CSV/leaderboard fix: probe 10/10, older CSV probe 5/5, extra rev201 checks
   35/35, particles test passed. A mutation check on a throwaway copy
   (PL1 renamed to PLX) failed exactly the 2 PL1 checks (mutant 8/10,
   exit 1) while the original passed 10/10, proving the probe catches
@@ -20,7 +20,7 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
 - Booth event default: probe 20/20 (blank/spaces become
   Cloud9xJetbrains Event in operator, CSV, filename, board and QR;
   custom names respected, storage not overwritten). CSV 10/10 and
-  supplement 35/35 re-passed on that basis.
+  extra rev201 checks 35/35 re-passed on that basis.
 - FOXY "hear that roar" removal: probe passed, line text empty, guarded
   in `foxSay`, other round-win lines still work, zero page errors.
 - Pre-push audit: 53 screenshots across portrait, landscape, booth

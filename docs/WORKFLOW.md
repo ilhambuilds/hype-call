@@ -3,7 +3,7 @@
 One honest story, current live build **v9.4.18 rev201**
 (26 December 2026). Junie built the early versions (v7.4-rev13) until
 its quota ran out on 5 December 2026; **no Junie work is claimed after
-rev13**. Rev201 came from Ilham's Cerry/Bash.tv package, then Muse
+rev13**. Rev201 came from Ilham's rev201 package, then Muse
 merged and verified the final fixes directed by Ilham: CSV/leaderboard,
 booth event default (Cloud9xJetbrains Event), FOXY "hear that roar"
 removal, clean arena poster and the 6-tier coach card. WebStorm was
@@ -286,7 +286,7 @@ against a commit, a file in this repo, or a screenshot are written here.
 | 7 Dec 2026 | This file written; rev28 live | Direct (Max) |
 | 12 Dec 2026 | rev128 shipped; WebStorm 2026.3.1 inspection pass over the rev128 code, valid findings fixed as rev129, `.idea/` committed | WebStorm (inspection/refactor/verification) + Direct |
 | 12–16 Dec 2026 | rev130–rev186 built directly, Junie quota still out; rev178–rev185 preview chain landed together in rev185, rev186 is glyph/title-spacing/favicon polish only, gameplay unchanged | Direct (Max/Muse), WebStorm inspection evidence from rev129 |
-| 17 Dec 2026 | rev187–rev207 crowd/mouth previews explored and abandoned, never live | Direct (Muse) + Cerry previews |
+| 17 Dec 2026 | rev187–rev207 crowd/mouth previews explored and abandoned, never live | Direct (Muse) + package previews |
 | 18 Dec 2026 | rev188 polished through rev189b–rev189f (doodle crowd, splash FOXY, smooth Classic notes); rev189g inspection/fixes shipped live | AI bot inside Bash.tv (rev189b–rev189f) + Direct (Muse, rev189g) |
 | 18–19 Dec 2026 | rev190: celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune EASY/NORMAL; index pushed `2e6e85c0`, live 19 Dec with docs/videos/Devpost synced then | Direct (Muse), headless verification |
 | 19–20 Dec 2026 | rev191–rev197 chain shipped live as rev197 (20 Dec): console-clean, Booth Clean, playtest log, `npm test`, KOTH/FOXY/leaderboard fixes, weak-phone perf, particle removal, single-voice FOXY burst, Cloud9 center emblem; rev197 videos preview-only, CI workflow not yet on GitHub main | Direct (Muse) directed/playtested by Ilham; WebStorm inspection from rev129 + GUI live/activated on rev197; no Junie (quota out) |

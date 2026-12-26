@@ -46,7 +46,7 @@ Facts that never change:
 ## What is already proven without WebStorm
 
 - Rev201 headless evidence is recorded in
-  [TESTING.md](TESTING.md): Cerry suite 6 passed with 1,426 layout
+  [TESTING.md](TESTING.md): rev201 package suite 6 passed with 1,426 layout
   checks, CSV probe 10/10, supplement 35/35, event-default probe
   20/20, card QR decode 12/12. Older rev197/rev198 figures below in
   the historical record keep their original basis labels.

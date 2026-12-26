@@ -1,4 +1,4 @@
-// One-command suite (Cerry task 3): current checks only.
+// One-command suite: current checks only.
 // Historical rev142/rev143 + archive probes are NOT run here (they assert
 // old build metas); they stay in tests/ + tests/archive/ as record.
 import {spawn} from 'node:child_process';

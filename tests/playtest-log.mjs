@@ -18,7 +18,7 @@ const sim=await p.evaluate(()=>{
   const out=[];
   for(const [w,rounds,sd] of [[[2,0],2,false],[[1,2],3,true],[[2,1],3,false]]){
     wins=w;round=rounds;champ=w[0]>w[1]?0:1;sdSaid=sd;cpu=false;quick=true;
-    matchStarted=now()-90000;ptAttractTap=now()-95000;ptFirstCall=now()-92000;
+    matchStarted=now()-90000;matchActiveMs=90000;matchLastTick=performance.now();ptAttractTap=now()-95000;ptFirstCall=now()-92000;
     __hcPlaytest.log();out.push(__hcPlaytest.rows().length);
   }
   __hcPlaytest.mark('rematch');

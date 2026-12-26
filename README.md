@@ -152,7 +152,7 @@ npm test         # browser suites
 ```
 
 Rev201 evidence (headless, labelled by basis in
-[docs/TESTING.md](docs/TESTING.md)): the Cerry rev201 suite passed 6 suites
+[docs/TESTING.md](docs/TESTING.md)): the rev201 package suite passed 6 suites
 with 1,426 layout checks; the CSV-fix probe passed 10/10, the supplement
 35/35, the booth event-default probe 20/20, and the 6-tier card checks
 passed portrait and landscape with QR decode 12/12. GitHub Actions CI is

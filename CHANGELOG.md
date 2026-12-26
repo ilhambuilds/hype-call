@@ -28,12 +28,16 @@
 - Operator Preview Cards (6 tiers) opens the live `card.html` tiers.
 - Service-worker cache bumped to rev201; index and card are network-first
   with offline fallback after first load.
-- Docs synced to rev201: README (Cerry rev201 package basis, updated with
+- Docs synced to rev201: README (rev201 package basis, updated with
   final facts), this changelog, testing and workflow records. Trailer and
   workflow videos still honestly show rev198.
 - CI workflow added in the same revision so it runs against the rev201
   build; CI is not claimed green until the first GitHub Actions run is
   seen green.
+- CI suite brought up to rev201: the particles check now asserts the
+  rev201 version meta, and the playtest-log simulation sets the active
+  match duration the rev201 CSV uses instead of wall-clock time. The
+  full one-command suite passes 6/6 locally on the rev201 build.
 
 ## rev201 — 25 December 2026 (v9.4.18-rev201), deployed 26 December 2026
 
@@ -281,7 +285,7 @@
   console-clean and the tidy docs layout). At the time this was a
   local candidate on top of live rev190; it shipped live inside
   rev197 on 20 December 2026.
-- Anonymous playtest log (Cerry task 5): one row per finished match
+- Anonymous playtest log: one row per finished match
   in `hc_playtest` localStorage (cap 1000, own key so booth reset /
   leaderboard clear never touches it): timestamp, mode 2P/CPU, booth,
   KOTH, quick, difficulty, beat style, duration, rounds, score,
@@ -292,7 +296,7 @@
   with EXPORT PLAYTEST CSV and CLEAR PLAYTEST LOG (in-page confirm).
   People-playtest template: `docs/playtest/PLAYTEST-PEOPLE.md`
   (not yet run; every value "not measured").
-- One-command tests (Cerry task 3): `package.json` (`npm test`,
+- One-command tests: `package.json` (`npm test`,
   `npm run test:quick`, `npm run serve`), `tests/run-all.mjs` runs
   console-clean + playtest-log + audit-overlap and prints
   "N passed, M failed, T s"; historical rev142/rev143 and archive
@@ -303,7 +307,7 @@
   scope), so Actions has not run it and the README badge is not
   active yet.
   Service-worker cache rev193; gameplay/BPM/scoring unchanged.
-- JetBrains proof (Cerry task 9): shared WebStorm run configurations
+- JetBrains proof: shared WebStorm run configurations
   in `.run/` (Serve locally, All tests, Overlap audit, Playtest log
   test) and an unchecked checklist for Ilham in
   `docs/JETBRAINS_WORKFLOW.md`. Junie history unchanged: early

@@ -11,7 +11,7 @@ rev142/rev143 checks below are the historical record.
 
 ## Current checks (rev201, live)
 
-One command (Cerry task 3):
+One command:
 
 ```sh
 npm install && npx playwright install chromium
@@ -34,7 +34,7 @@ interrupts on the single voice channel, repeat bursts skipped,
 queued burst duplicates dropped, no separate burst Audio),
 `audit-overlap.mjs` (rev192 Booth Clean +
 rev194 KOTH-live phones; **1438 checks, 0 failures** on the rev197 basis).
-Rev201 evidence: Cerry suite 6 passed with 1,426 layout checks, CSV
+Rev201 evidence: rev201 package suite 6 passed with 1,426 layout checks, CSV
 probe 10/10, supplement 35/35, event-default probe 20/20, card QR
 decode 12/12 (headless, see `docs/TESTING.md`). Older figures keep
 their basis: `npm run test:quick` 5 passed on rev198 (21 December

@@ -1,13 +1,13 @@
 // v8.9.9 docs batch — runs tests/run-tests.html over local HTTP and reports.
-// Serves v8910-work on 127.0.0.1:8941, launches headless Chromium (no proxy:
+// Serves the repo root on 127.0.0.1:8941, launches headless Chromium (no proxy:
 // localhost needs no egress), waits for window.__testResults, prints every
 // case and exits 0 only when all pass. Live files are never touched.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from '/home/hatch/.npm/_npx/360550e4913b8759/node_modules/playwright-core/index.mjs';
+import { chromium } from 'playwright';
 
-const ROOT = '/home/hatch/workspace/cloud9-jetbrains/v8910-work';
+const ROOT = path.resolve(import.meta.dirname, '..');
 const PORT = 8941;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.gif': 'image/gif', '.md': 'text/markdown', '.json': 'application/json' };
 
@@ -28,7 +28,6 @@ console.log('serving', ROOT, 'on http://127.0.0.1:' + PORT);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const browser = await chromium.launch({
-  executablePath: '/home/hatch/.cache/ms-playwright/chromium-1148/chrome-linux/chrome',
   headless: true,
   viewport: { width: 960, height: 540 },
   ignoreDefaultArgs: ['--enable-automation'],
@@ -50,7 +49,7 @@ for (let i = 0; i < 120; i++) {
 }
 if (!res || !res.done) {
   console.log('TEST RUN TIMED OUT — no __testResults after 240s');
-  await page.screenshot({ path: '/home/hatch/workspace/cloud9-jetbrains/v8910-work/v8910-tests-timeout.png' });
+  await page.screenshot({ path: path.join(ROOT, 'docs/screenshots', 'run-tests-timeout.png') });
   await browser.close(); server.close();
   process.exit(2);
 }
@@ -58,6 +57,6 @@ for (const t of res.tests) {
   console.log(`${t.pass ? 'PASS' : 'FAIL'} [${t.group}] ${t.name} — expected: ${t.expected} | actual: ${t.actual}`);
 }
 console.log(`\nTOTAL: ${res.passed}/${res.total} PASS, ${res.failed} FAIL, page errors: ${errors}`);
-await page.screenshot({ path: '/home/hatch/workspace/cloud9-jetbrains/v8910-work/v8910-tests-final.png' });
+await page.screenshot({ path: path.join(ROOT, 'docs/screenshots', 'run-tests-final.png') });
 await browser.close(); server.close();
 process.exit(res.failed === 0 && errors === 0 ? 0 : 1);

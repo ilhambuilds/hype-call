@@ -1,4 +1,4 @@
-let chromium;try{({chromium}=await import('playwright'))}catch{({chromium}=await import('/home/hatch/workspace/cloud9-jetbrains/v900-work/node_modules/playwright/index.mjs'))}
+import {chromium} from 'playwright';
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const types={'.html':'text/html','.js':'text/javascript','.md':'text/markdown'};

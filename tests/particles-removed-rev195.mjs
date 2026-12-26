@@ -1,8 +1,7 @@
 // rev195: decorative/UI particles removed everywhere; lamp objects,
 // stage beams, crowd bodies, flags and held lightsticks remain.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-let chromium; try { ({ chromium } = await import('playwright')); }
-catch { ({ chromium } = await import('/home/hatch/workspace/cloud9-jetbrains/v900-work/node_modules/playwright/index.mjs')); }
+import { chromium } from 'playwright';
 const root = path.resolve(import.meta.dirname, '..');
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p === '/') p = '/index.html'; const f = path.join(root, p); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': p.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
 await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port;

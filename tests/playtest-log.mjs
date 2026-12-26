@@ -2,7 +2,7 @@
 // rows, no names, CSV escaping, stats math, 1000-row cap, booth reset
 // (reload to attract) does not clear the log, operator panel shows stats.
 import http from 'node:http';import fs from 'node:fs';import path from 'node:path';
-let chromium;try{({chromium}=await import('playwright'))}catch{({chromium}=await import('/home/hatch/workspace/cloud9-jetbrains/v900-work/node_modules/playwright/index.mjs'))}
+import {chromium} from 'playwright';
 const root=path.resolve(import.meta.dirname,'..');
 const types={'.html':'text/html','.js':'text/javascript','.webmanifest':'application/manifest+json'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://x').pathname);if(p==='/')p='/index.html';const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);r.end('nf');return}r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))});
@@ -18,7 +18,7 @@ const sim=await p.evaluate(()=>{
   const out=[];
   for(const [w,rounds,sd] of [[[2,0],2,false],[[1,2],3,true],[[2,1],3,false]]){
     wins=w;round=rounds;champ=w[0]>w[1]?0:1;sdSaid=sd;cpu=false;quick=true;
-    matchStarted=now()-90000;matchActiveMs=90000;matchLastTick=performance.now();ptAttractTap=now()-95000;ptFirstCall=now()-92000;
+    matchStarted=now()-90000;matchActiveMs=90000;ptAttractTap=now()-95000;ptFirstCall=now()-92000;
     __hcPlaytest.log();out.push(__hcPlaytest.rows().length);
   }
   __hcPlaytest.mark('rematch');

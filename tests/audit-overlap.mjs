@@ -18,12 +18,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-let chromium;
-try { ({ chromium } = await import('playwright')); }
-catch {
-  // Local workspace fallback (same Playwright the other harnesses use).
-  ({ chromium } = await import('/home/hatch/workspace/cloud9-jetbrains/v900-work/node_modules/playwright/index.mjs'));
-}
+import { chromium } from 'playwright';
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => {
   const m = a.match(/^--([^=]+)=(.*)$/); return m ? [m[1], m[2]] : [a, '1'];

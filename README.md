@@ -18,7 +18,7 @@ each other. Then you have to prove it in rhythm, with a crowd watching.
 Current live build: **v9.4.18 rev201** (26 December 2026, version meta
 `9.4.18-rev201`, service-worker cache rev201).
 
-![Booth attract screen](docs/screenshots/booth-attract.webp)
+![Booth attract screen](docs/screenshots/booth-attract-rev201.svg)
 
 Built solo by Ilham for **Cloud9 x JetBrains: Sky's The Limit 2026,
 Category 3: Event Mini Game**.
@@ -33,12 +33,13 @@ Category 3: Event Mini Game**.
 Winning the CALL gives you a head start and easier timing. It does not win the
 round for you. From round 2, one TWIST changes each round.
 
-| ![CALL](docs/screenshots/call.webp) | ![BEAT](docs/screenshots/beat.webp) |
+| ![CALL](docs/screenshots/call-rev201.svg) | ![BEAT](docs/screenshots/beat-rev201.svg) |
 |---|---|
 | CALL: read your rival | BEAT: prove it |
 
-Screenshots above predate rev201; the live game has the rev201 crowd,
-notes and rules described below.
+Screenshots above are from the live rev201 build. More rev201 screens:
+[board](docs/screenshots/board-rev201.svg) and
+[circle](docs/screenshots/circle-rev201.svg).
 
 ## Why it is fun
 
@@ -110,7 +111,9 @@ notes and rules described below.
   breakpoint session stopped in [`tests/evidence/debug-probe.mjs`](tests/evidence/debug-probe.mjs) with Variables inspected
   (rows, totalWins, event, leaderboard) before step-over and resume. A
   mutation check on a throwaway copy proved the CSV probe catches the PL1
-  leaderboard bug (mutant 8/10, original 10/10). Run configurations are in
+  leaderboard bug (mutant 8/10, original 10/10). Screenshot:
+  [WebStorm breakpoint Variables](docs/jetbrains/webstorm-breakpoint-variables.svg).
+  Run configurations are in
   [`.run/`](.run/).
 - The game is one HTML file using Canvas 2D and WebAudio, with synthesized
   match music and offline play after the first load.

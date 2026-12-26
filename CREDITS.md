@@ -43,10 +43,13 @@ source and licence are not yet confirmed (see below).
 ### Win / lose sound effects — source not yet confirmed
 - `index.html` embeds two short recorded MP3s: `WIN_SFX` (about
   3.0 seconds) and `LOSE_SFX` (about 1.8 seconds).
-- Their origin and licence have **not** been confirmed yet. This is an
-  open risk: Ilham needs to confirm where they came from and that we
-  may ship them, or they should be replaced with synthesized sounds.
-  Until then this file does not claim they are ours or openly licensed.
+- Code check on 26 December 2026: both are mono 44.1 kHz MP3s at
+  128 kbps with no title, artist, album or licence metadata; the only
+  embedded tag is the Lavf encoder string. Their origin and licence
+  have **not** been confirmed yet. This is an open risk: Ilham needs
+  to confirm where they came from and that we may ship them, or they
+  should be replaced with synthesized sounds. Until then this file
+  does not claim they are ours or openly licensed.
 
 ## Made by us (no third-party source)
 

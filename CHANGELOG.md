@@ -1,5 +1,10 @@
 # Changelog
 
+## rev201 follow-up — workflow video
+
+- AI workflow video updated to the rev201 cut: https://youtu.be/9TYFr5G0Dgc
+  The trailer link is unchanged.
+
 ## rev201 follow-up — timing guide and docs
 
 - The timing guide on the CALL winner's lane was drawn at 120 ms (100 ms on

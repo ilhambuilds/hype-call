@@ -12,7 +12,7 @@ each other. Then you have to prove it in rhythm, with a crowd watching.
 [Second-monitor board](https://ilhambuilds.github.io/hype-call/?board=1) ·
 [Coach card](https://ilhambuilds.github.io/hype-call/card.html?demo=1&tier=legend) ·
 [Trailer](https://youtu.be/-uYeI4u4TUc) ·
-[AI workflow video](https://youtu.be/l0BEaqWGHXU) ·
+[AI workflow video](https://youtu.be/9TYFr5G0Dgc) ·
 [Devpost](https://devpost.com/software/hype-call)
 
 Current live build: **v9.4.18 rev201** (26 December 2026, version meta
@@ -145,8 +145,9 @@ with two equally skilled simulated players, the CALL winner used to take about
 
 ### Presentation
 
-The trailer and workflow video show **rev198**. They predate the simpler rules
-and new CALL bonus in rev201.
+The trailer shows **rev198** and predates the simpler rules and new CALL
+bonus in rev201. The [AI workflow video](https://youtu.be/9TYFr5G0Dgc) is the
+current rev201 workflow cut.
 
 ## Run and test
 

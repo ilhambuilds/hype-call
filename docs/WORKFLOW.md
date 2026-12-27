@@ -176,10 +176,11 @@ and phone playtests; no Junie build is claimed (quota still out
 since 5 December). WebStorm inspection evidence dates from
 rev129, and the WebStorm GUI was opened live and activated on the
 rev197 code for the workflow proof footage. The rev197 trailer
-and workflow went public then (superseded by the rev198 cuts linked
-at the top). The CI
-workflow file is prepared locally but has not reached GitHub main
-(push token has no `workflow` scope), so Actions has not run it.
+and workflow went public then (superseded by the rev201 cuts linked
+at the top). At that time the CI workflow file was prepared locally
+but had not reached GitHub main (push token had no `workflow`
+scope), so Actions had not run it; CI has since been added to main
+and GitHub Actions is green on the current build.
 
 **Epilogue update — rev187–rev190 (17–19 December 2026):** the 17 December rev187–rev207 crowd/mouth previews were explored and abandoned (sticker-like crowd, FOXY mouth overlay removed) and never went live. Ilham then polished his rev188 basis through rev189b–rev189f with the AI bot inside Bash.tv (doodle crowd, splash FOXY, glowing/smooth Classic notes); Muse inspected that chain outside Bash.tv and shipped rev189g live (FOXY pose lock, portrait poster/QR, landscape tutorial). Rev190 (celah fixes, HARD portrait, operator panel, FOXY point-wave-point loop, pure sudden-death chiptune for EASY/NORMAL) was built directly by Muse in preview and verified headless; no Junie or WebStorm build is claimed for rev189g/rev190, and Junie's quota was still out. The rev190 index was pushed as commit `2e6e85c0` and went live
 19 December 2026 with docs/videos/Devpost synced then; it was
@@ -242,7 +243,7 @@ against a commit, a file in this repo, or a screenshot are written here.
   rev197) + coach card rev140 unchanged, then
   rev198 (21 December 2026, version meta `9.4.15-rev198`). The live build
   today is rev201, described at the top of this file. Rev197 docs and videos
-  were synced then (superseded by the rev198 cuts linked at the top).
+  were synced then (superseded by the rev201 cuts linked at the top).
   No Junie build is
   claimed after rev13.
 - **Claude after v7.4:** review and assessment, plus two builds: v8.6
@@ -263,8 +264,10 @@ against a commit, a file in this repo, or a screenshot are written here.
   live as rev197 on 20 December 2026. Built directly by Muse
   under Ilham's direction and phone playtests; Junie quota still
   out, no Junie claim. Rev197 trailer and workflow went public then
-  (superseded by the rev198 cuts linked at the top); CI workflow file not yet on GitHub main
-  (token has no `workflow` scope), so Actions has not run it.
+  (superseded by the rev201 cuts linked at the top). At that time the
+  CI workflow file was not yet on GitHub main (token had no
+  `workflow` scope), so Actions had not run it; CI has since been
+  added to main and GitHub Actions is green on the current build.
 - **rev187–rev190:** the 17 December rev187–rev207 crowd/mouth
   previews were abandoned and never went live. Ilham polished rev188
   through rev189b–rev189f with the AI bot inside **Bash.tv**; Muse
@@ -494,9 +497,10 @@ voice). WebStorm evidence is inspection from rev129 plus the GUI
 opened live and activated on the rev197 code for the workflow
 proof; WebStorm is not claimed as the author of these revisions.
 Rev197 trailer and workflow went public then (superseded by the
-rev198 cuts linked at the top),
-and the CI workflow file has not
-reached GitHub main yet (token scope), so Actions has not run it.
+rev201 cuts linked at the top). At that time the CI workflow file
+had not reached GitHub main yet (token scope), so Actions had not
+run it; CI has since been added to main and GitHub Actions is
+green on the current build.
 
 ## Epilogue — rev187–rev190 (archive)
 

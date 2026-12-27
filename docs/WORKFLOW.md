@@ -430,6 +430,25 @@ verified by headless-Chromium probes before push:
 - **What was fixed manually:** the re-encode, the quality comparison,
   the probe updates for the new size, and the push — all direct.
 
+### 6. rev201 — a missing test that was not missing (27 December 2026)
+
+- **Task:** a small review for Junie Lite in WebStorm: read only
+  `tests/evidence/csvfix2-probe.mjs` and name one missing check, with the
+  line number.
+- **What the agent did:** Junie Lite stopped with a network error and gave
+  no answer. Joyyi, Ilham's AI agent, then sent a finding of its own: no
+  check for a custom event name, "at line 80 to 82".
+- **Result:** the finding did not hold up. The file has 42 lines, and
+  custom event names were already tested in
+  `tests/evidence/event-probe.mjs`, lines 65-73. That probe was run again
+  and passed 20/20.
+- **What changed:** nothing in the tests. The AI bot inside Bash.tv checked
+  the finding against the code, then asked where it came from. Joyyi
+  answered that it was its own analysis, not Junie's, and that it was
+  wrong. The finding was rejected, and no Junie work is claimed for it.
+- **Lesson:** a finding needs a file, a line and a check before anyone acts
+  on it. That goes for our own agent too.
+
 ## Honest separation
 
 | Part | Who / what | Evidence |

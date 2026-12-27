@@ -7,6 +7,9 @@
 Two people, one screen, about a minute and a half. First you try to outsmart
 each other. Then you have to prove it in rhythm, with a crowd watching.
 
+The full game runs in the browser. No install, no account, no IDE needed.
+After one visit, it also plays with no internet.
+
 [**Play now**](https://ilhambuilds.github.io/hype-call/) ·
 [Booth mode](https://ilhambuilds.github.io/hype-call/?booth=1) ·
 [Second-monitor board](https://ilhambuilds.github.io/hype-call/?board=1) ·

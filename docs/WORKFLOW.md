@@ -18,7 +18,7 @@ stopped in [`tests/evidence/debug-probe.mjs`](../tests/evidence/debug-probe.mjs)
 step-over/resume. A mutation check on a throwaway copy proved the CSV
 probe catches the PL1 bug (mutant 8/10, original 10/10); evidence was
 not faked or gamed. Patches were script-applied while WebStorm was
-open, so manual editor typing is not claimed. The trailer still honestly shows rev198. The current [AI workflow
+open, so manual editor typing is not claimed. The [trailer](https://youtu.be/NYo9Ks-aLLQ) shows rev201 (scripted demo). The current [AI workflow
 video](https://youtu.be/9TYFr5G0Dgc) is the rev201 workflow cut. Physical gamepad, QR camera scan,
 two phones, physical board sync and real-person play remain unproven.
 CI is green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` on commit `f37f9fe`.

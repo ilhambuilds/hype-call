@@ -1,5 +1,10 @@
 # Changelog
 
+## rev201 follow-up — trailer
+
+- Trailer updated to the rev201 cut: https://youtu.be/NYo9Ks-aLLQ
+  (scripted demo, not real players).
+
 ## rev201 follow-up — workflow video
 
 - AI workflow video updated to the rev201 cut: https://youtu.be/9TYFr5G0Dgc

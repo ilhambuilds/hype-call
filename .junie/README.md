@@ -14,7 +14,8 @@ Three AIs, three roles — no human team. **Junie** (JetBrains' coding
 agent) built from written briefs. **Claude** (Anthropic) wrote the early
 builds (v1–v7.3) and reviewed and polished afterwards. **Muse** is
 Ilham's agent AI; during this workflow it ran under the persona name
-"Max", so "Max" in the briefs and logs below is that same agent — the
+"Max" (since renamed "Joyyi", still on Muse Spark 1.3), so "Max" in the
+briefs and logs below is that same AI agent — the
 independent verifier and, after Junie's quota ran out, the builder — not
 a teammate.
 

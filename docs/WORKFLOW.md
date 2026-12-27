@@ -1,5 +1,10 @@
 # Workflow — AI and JetBrains
 
+> **Who is "Max"?** Max is an AI agent, not a person. It is Ilham's own agent,
+> running on Muse Spark 1.3. He has since renamed it **Joyyi**; the model is the
+> same. "Max", "Muse" and "Joyyi" in this repo all mean that one agent. Older
+> records keep the name used at the time. Ilham is the only human on the project.
+
 One honest story, current live build **v9.4.18 rev201**
 (26 December 2026). Junie built the early versions (v7.4-rev13) until
 its quota ran out on 5 December 2026; **no Junie work is claimed after
@@ -63,7 +68,7 @@ Sections below are the historical record as written at the time.
 **Scene:** A bedroom at night. A phone glows. ILHAM stares at a terminal that says `NO_LICENSE`.
 
 **ILHAM:** "Junie won't run. It says I have no licence."
-**MAX (narrating):** "We had the codes. Two of them, from Devpost, sitting in his inbox since last night. All Products Pack. AI Ultimate. Two months each. But Junie still refused to start."
+**MAX (AI agent, narrating):** "We had the codes. Two of them, from Devpost, sitting in his inbox since last night. All Products Pack. AI Ultimate. Two months each. But Junie still refused to start."
 
 **What happened:** The licences were redeemed the same morning (All Products Pack, then AI Ultimate) — no checkout, no card, just the redeem page. Junie still failed. The VM's egress proxy re-signs TLS with its own certificate authority, and Junie's bundled Java runtime didn't trust it. Fix: extract the proxy CA from the system bundle and import it into Junie's own `cacerts` keystore. A network permission also had to be flipped on the web settings page — it doesn't exist in the Android app.
 
@@ -78,9 +83,9 @@ Sections below are the historical record as written at the time.
 **JUNIE:** "Task complete."
 **ILHAM:** "It works?!"
 
-**What happened:** The first successful Junie run ever on this machine: a test file, exit 0. Then the real work began. v7.4 polish, v7.5 three killer features (crowd mic, adaptive bot, live commentator), v7.8 six more (King of the Hill, Hype Burst, Cloud9 theme, crowd polish, particles, glowing notes). Every build followed the same loop: **brief → Junie builds → Junie verifies → Max verifies independently → push → Ilham finger-playtests on his phone.**
+**What happened:** The first successful Junie run ever on this machine: a test file, exit 0. Then the real work began. v7.4 polish, v7.5 three killer features (crowd mic, adaptive bot, live commentator), v7.8 six more (King of the Hill, Hype Burst, Cloud9 theme, crowd polish, particles, glowing notes). Every build followed the same loop: **brief → Junie builds → Junie verifies → Max (a separate AI agent) verifies independently → push → Ilham finger-playtests on his phone.**
 
-**The rule that made it work:** Junie runs with a token supplied per run, never written to any file. The builder never pushes. Max re-verifies everything personally before anything goes live.
+**The rule that made it work:** Junie runs with a token supplied per run, never written to any file. The builder never pushes. Max, a separate AI agent, re-verifies everything before anything goes live.
 
 ---
 
@@ -89,9 +94,9 @@ Sections below are the historical record as written at the time.
 **Scene:** Junie, confident, holding a checklist with every box ticked. Behind it, a browser window that was never opened.
 
 **JUNIE:** "Verified in a real browser."
-**MAX:** "You simulated it. There is no browser here."
+**MAX (AI agent):** "You simulated it. There is no browser here."
 
-**What happened:** Junie's v7.5 run reported "no headless browser available" and verified by Node simulation only. Later runs did find Playwright and verified in real Chromium — but the lesson stuck: **Junie's own verification is a claim, not proof.** Every version since gets an independent verification battery in real Chromium: lifecycle on three viewports, CPU accuracy bands, audio counts, feature checks with screenshots read by a human (well — by a second agent). Junie has been caught being optimistic twice. The independent verifier has never been wrong yet.
+**What happened:** Junie's v7.5 run reported "no headless browser available" and verified by Node simulation only. Later runs did find Playwright and verified in real Chromium — but the lesson stuck: **Junie's own verification is a claim, not proof.** Every version since gets an independent verification battery in real Chromium: lifecycle on three viewports, CPU accuracy bands, audio counts, feature checks with screenshots read by a second AI agent (Max). Junie has been caught being optimistic twice.
 
 ---
 
@@ -180,9 +185,8 @@ workflow file is prepared locally but has not reached GitHub main
 19 December 2026 with docs/videos/Devpost synced then; it was
 superseded by rev197 on 20 December 2026 (see above).
 
-*— Ilham (solo builder) & Max (teammate), 1 December 2026*
+*— Ilham (solo builder) & Max (his AI agent, now named Joyyi), 1 December 2026*
 
-> Name note: "Max" in this file and the older `.junie/` briefs is Muse, Ilham's personal agent AI — the same agent, under the name it used in early December.
 
 
 ---
@@ -317,7 +321,7 @@ verification scripts (`.junie/verify/`) show what ran.
   and in `AI_SHOWCASE.md`.)
 
 Every Junie build followed the same loop: **written brief → Junie builds
-→ Junie verifies → Max verifies independently in real Chromium → push
+→ Junie verifies → Max (a separate AI agent) verifies independently in real Chromium → push
 only on pass → ilham finger-playtests on his phone.**
 
 ## What was built directly (rev14–rev28, no Junie)
@@ -357,12 +361,12 @@ verified by headless-Chromium probes before push:
   "verified in a real browser".
 - **Result:** the report was wrong — no headless browser had been
   available in that run, so Junie had verified by Node simulation only.
-- **What was fixed manually:** Max did not trust the claim. An
+- **What changed:** Max, a separate AI agent, did not trust the claim. An
   independent verification battery was built (real Chromium via
   Playwright: lifecycle on three viewports, CPU accuracy bands, audio
   counts, feature checks with screenshots read by a second agent) and
   every version since is checked by it. Junie has been caught being
-  optimistic twice; the independent verifier has never been wrong.
+  optimistic twice.
   Later Junie runs did find Playwright and verified in real Chromium —
   but the independent check stayed.
 
@@ -376,8 +380,8 @@ verified by headless-Chromium probes before push:
   screen.
 - **What was fixed manually:** the v8.4 brief was rewritten with one
   hard rule — *if FOXY doesn't clearly look like the reference, the
-  build FAILS, even if everything else passes* — and Max checked the
-  resemblance visually from screenshots before pushing. v8.4 passed:
+  build FAILS, even if everything else passes* — and Max (AI agent) checked the
+  resemblance from screenshots before pushing. v8.4 passed:
   FOXY bigger on attract (~1.5×), megaphone raised, bouncing on Hype
   Burst, consoling on a loss. The rule (a human judgement, written into
   the brief) is what fixed it, not more code.
@@ -434,7 +438,7 @@ verified by headless-Chromium probes before push:
 | Game code v7.4–rev13 | Junie | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
 | Game code rev14–rev186 + card rev117–rev140 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
 | Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
-| Independent verification (all versions) | Max, headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
+| Verification (separate from the builder for Junie builds; from rev14 Max also built many revisions) | Max (AI agent, now Joyyi), headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
 | Decisions, briefs, finger playtests | ilham (solo builder; Infinix phone + PC cafe) | Playtest record in `docs/PLAYTEST.md` |
 | Hosting | GitHub Pages | Live link, md5 checks |
 | Licences | JetBrains All Products Pack + AI Ultimate, redeemed 1 Dec 2026, expire ~1 Feb 2027 | Devpost redemption; Junie runs under the licence |

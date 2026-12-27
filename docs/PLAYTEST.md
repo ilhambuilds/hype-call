@@ -140,7 +140,7 @@ open the link, play once, confirm the hint screen + new song names appear).
    booth time (or estimate: 3600 / (avg session + ~30 s turnover)).
 3. Top 3 confusions (the ones that came up most).
 4. Best 2–3 quotes (with permission to use them).
-5. Send the numbers + quotes to Max — they go into the Devpost write-up
+5. Send the numbers + quotes to Joyyi (Ilham's AI agent) — they go into the Devpost write-up
    (Impact section, replacing the design targets) and the trailer.
 
 ## Targets (design targets, not results yet)

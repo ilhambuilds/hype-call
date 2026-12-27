@@ -111,7 +111,7 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   breakpoint session stopped in [`tests/evidence/debug-probe.mjs`](tests/evidence/debug-probe.mjs) with Variables inspected
   (rows, totalWins, event, leaderboard) before step-over and resume. A
   mutation check on a throwaway copy proved the CSV probe catches the PL1
-  leaderboard bug (mutant 8/10, original 10/10). Screenshot:
+  leaderboard bug (mutant 8/10, original 10/10). Reproduce it with `npm run test:mutation`. Screenshot:
   [WebStorm breakpoint Variables](docs/jetbrains/webstorm-breakpoint-variables.svg).
   Run configurations are in
   [`.run/`](.run/).
@@ -178,7 +178,8 @@ green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/5
 
 Ilham directs the game, makes the design calls and decides what ships. AI tools
 wrote much of the code: Junie (v7.4 to rev13), Claude (the first core loop and
-later reviews), Muse (post-quota revisions) and the AI bot inside Bash.tv
+later reviews), Muse (post-quota revisions; Ilham's own AI agent, called "Max"
+in older records and now "Joyyi") and the AI bot inside Bash.tv
 (rev189 polish and rev201). The full record is in [WORKFLOW.md](docs/WORKFLOW.md).
 
 ## More

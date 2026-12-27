@@ -1,4 +1,4 @@
-// HYPE CALL service worker — rev201.
+// HYPE CALL service worker — rev201-sw2 (slow-Wi-Fi timeout).
 // index.html AND card.html are network-first so a new deploy lands
 // immediately while online (card.html was cache-first with a cache name
 // pinned to rev28, so it kept serving a stale card — with the old crowned
@@ -9,7 +9,7 @@
 // card.html is cached under its stripped URL (ignoreSearch) because the
 // end-screen QR encodes an absolute URL with query params (?n=...&w=...),
 // so card.html?n=... matches the cached copy.
-const CACHE_VERSION = 'rev201';
+const CACHE_VERSION = 'rev201-sw2';
 const cachePrefix = `hype-call:${self.registration.scope}:`;
 const cacheName = cachePrefix + CACHE_VERSION + '-offline-game';
 const assets = ['index.html', 'card.html', 'manifest.webmanifest'];
@@ -47,16 +47,17 @@ self.addEventListener('fetch', event => {
       // so updates land on the next navigation; fall back to the cache when
       // offline. card.html is cached under its stripped URL key, so the
       // ?n=...&w=... query params from the QR still match the cached copy.
-      try {
-        const fresh = await fetch(event.request, { cache: 'no-cache' });
-        if (fresh && fresh.ok) {
-          cache.put(key, fresh.clone());
-          return fresh;
-        }
-        return (await cache.match(key, { ignoreSearch: true })) || fresh;
-      } catch (e) {
-        return await cache.match(key, { ignoreSearch: true });
-      }
+      // Booth Wi-Fi can be "connected but crawling": never wait on it for
+      // more than 2.5 s when a cached copy exists.
+      const cached = await cache.match(key, { ignoreSearch: true });
+      const network = fetch(event.request, { cache: 'no-cache' }).then(async fresh => {
+        if (fresh.ok) await cache.put(key, fresh.clone());
+        return fresh;
+      });
+      if (!cached) return network;
+      event.waitUntil(network.catch(() => {}));
+      const timeout = new Promise(resolve => setTimeout(() => resolve(cached), 2500));
+      return Promise.race([network.then(r => (r.ok ? r : cached), () => cached), timeout]);
     }
     // manifest: cache-first (rarely changes).
     return (await cache.match(key, { ignoreSearch: true })) || fetch(event.request);

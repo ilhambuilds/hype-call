@@ -16,7 +16,7 @@ each other. Then you have to prove it in rhythm, with a crowd watching.
 [Devpost](https://devpost.com/software/hype-call)
 
 Current live build: **v9.4.18 rev201** (26 December 2026, version meta
-`9.4.18-rev201`, service-worker cache rev201).
+`9.4.18-rev201`, service-worker cache rev201-sw2).
 
 ![Booth attract screen](docs/screenshots/booth-attract-rev201.svg)
 
@@ -95,9 +95,14 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   BOOTH EDITION and "Cloud9xJetbrains Event 2026". Pixel font only, no
   particles. Print layout is checked at A4 and ISO A6 (close to ID-card
   size) so stats and footer are not cut off.
-- **Smaller and offline after first load.** Synthesized chiptunes replaced
-  the MP3s (about 10 MB down to about 4.8 MB). First visit needs internet;
-  after that the game and card run offline from cache.
+- **Smaller, and booth-offline after one visit.** Synthesized chiptunes
+  replaced the MP3s (about 10 MB down to about 4.8 MB). After one visit, the
+  booth PC can reopen and play Hype Call with no internet. If the Wi-Fi is
+  connected but stalled, the saved copy opens in a few seconds instead of
+  waiting on the network. Both cases are covered by a test in this repo
+  (`tests/offline-slow-network.mjs`, run by `npm test`). Boundary: the first
+  visit needs internet, and a visitor phone scanning the coach-card QR still
+  needs internet for its own first load.
 
 ## For the judges
 
@@ -116,7 +121,9 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   Run configurations are in
   [`.run/`](.run/).
 - The game is one HTML file using Canvas 2D and WebAudio, with synthesized
-  match music and offline play after the first load.
+  match music. After one visit, the booth PC can reopen and play with no
+  internet, and a stalled Wi-Fi connection falls back to the saved copy in
+  a few seconds; both cases are covered by `tests/offline-slow-network.mjs`.
 - Evidence: [JetBrains workflow](docs/JETBRAINS_WORKFLOW.md) ·
   [full AI workflow](docs/WORKFLOW.md) · [Testing](docs/TESTING.md)
 

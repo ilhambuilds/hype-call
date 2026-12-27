@@ -9,6 +9,7 @@ const suite=[
   ['koth-end (rev194, champion dubbing + leaderboard + FOXY + bg cache)',['tests/koth-end-rev194.mjs']],
   ['particles-removed (rev195, UI particles off, lamps/crowd remain)',['tests/particles-removed-rev195.mjs']],
   ['fox-burst-single-voice (rev196, no double FOXY at hype burst)',['tests/fox-burst-single-voice-rev196.mjs']],
+  ['offline-slow-network (booth reopen offline + stalled Wi-Fi fallback)',['tests/offline-slow-network.mjs']],
   ...(quick?[]:[['audit-overlap (rev192 Booth Clean + rev194 KOTH phones)',['tests/audit-overlap.mjs','--shots=none']]]),
 ];
 const t0=Date.now();let passed=0,failed=0;

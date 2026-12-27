@@ -5,12 +5,18 @@ Current build and test evidence. Video links live only in [README](../README.md)
 ## Current verification — rev201 live (26 December 2026)
 
 Current live build: **v9.4.18 rev201** (version meta `9.4.18-rev201`,
-service-worker cache rev201, 6-tier coach card redesigned). All evidence
+service-worker cache rev201-sw2, 6-tier coach card redesigned). All evidence
 below is headless unless stated, labelled by revision basis; headless
 passes are not a physical booth, gamepad, QR-camera or two-phone claim.
 
 - Rev201 package suite: 6 suites passed, 0 failed, 1,426 layout
-  checks (25 December 2026). Balance is simulation only: CALL winner
+  checks (25 December 2026).
+- Offline booth claim (27 December 2026): `tests/offline-slow-network.mjs`
+  loads booth mode once online, then reloads with the browser offline and
+  again while the local server stalls HTML for 12 seconds. The saved copy
+  must reopen booth attract in both cases (stalled reload under 6 seconds,
+  service-worker timeout 2.5 seconds). First visit still needs internet;
+  a visitor phone scanning the QR still needs internet for its first load. Balance is simulation only: CALL winner
   about 70-75% of rounds after the rebalance, previously about 94%.
 - CSV/leaderboard fix: probe 10/10, older CSV probe 5/5, extra rev201 checks
   35/35, particles test passed. A mutation check on a throwaway copy

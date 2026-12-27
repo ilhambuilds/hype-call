@@ -103,7 +103,7 @@ Screenshots above are from the live rev201 build. More rev201 screens:
 
 ### Technological implementation
 
-- **Junie** built the early versions, v7.4 to rev13. Briefs and logs are in
+- **Junie** built the early versions, v7.4 to rev13 (v8.6 was built by Claude). Briefs and logs are in
   [`.junie/`](.junie/). Its quota ended on 5 December 2026, and no later
   revision is credited to Junie.
 - **WebStorm** is genuinely used for inspection, tests and debugging: the
@@ -163,7 +163,8 @@ with 1,426 layout checks; the [CSV/leaderboard probe](tests/evidence/csvfix2-pro
 [event-default probe](tests/evidence/event-probe.mjs) 20/20, and the 6-tier card checks
 passed portrait and landscape with QR decode 12/12. GitHub Actions CI is
 green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` (6 suites) on commit
-`f37f9fe` (26 December 2026).
+`f37f9fe` (26 December 2026). Newer runs are on the
+[Actions page](https://github.com/ilhambuilds/hype-call/actions/workflows/test.yml).
 
 ## Honest limits
 
@@ -177,8 +178,8 @@ green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/5
 ## Who did what
 
 Ilham directs the game, makes the design calls and decides what ships. AI tools
-wrote much of the code: Junie (v7.4 to rev13), Claude (the first core loop and
-later reviews), Muse (post-quota revisions; Ilham's own AI agent, called "Max"
+wrote much of the code: Junie (v7.4 to rev13), Claude (the first core loop,
+v8.6, the rev113-rev114 arena effects and later reviews), Muse (post-quota revisions; Ilham's own AI agent, called "Max"
 in older records and now "Joyyi") and the AI bot inside Bash.tv
 (rev189 polish and rev201). The full record is in [WORKFLOW.md](docs/WORKFLOW.md).
 

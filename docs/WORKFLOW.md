@@ -226,7 +226,7 @@ against a commit, a file in this repo, or a screenshot are written here.
 ## Short version
 
 - **v1–v7.3:** built with Claude (Anthropic) from the author's design spec.
-- **v7.4–rev13:** built with **JetBrains Junie** (AI coding agent), under
+- **v7.4–rev13 (except v8.6, built by Claude):** built with **JetBrains Junie** (AI coding agent), under
   the All Products Pack + AI Ultimate licences redeemed 1 December 2026.
   Evidence is preserved in `.junie/` (17 task briefs + 3 build reports, run logs,
   verification scripts, screenshots).
@@ -236,18 +236,19 @@ against a commit, a file in this repo, or a screenshot are written here.
   spent."), and the owner approved direct work while the quota is out.
   These revisions were verified the same way, in real headless Chromium,
   and the live files are md5-verified. Live build at that stage
-  (19 December 2026) was game rev190; the current live build is
+  (19 December 2026) was game rev190; it was followed by
   rev197 (20 December 2026, version meta `9.4.14-rev197`, index
   md5 `13b01b7aa35874f01f243b7f7bc7a46c`, service-worker cache
-  rev197) + coach card rev140 unchanged; current live build is
-  rev198 (21 December 2026, version meta `9.4.15-rev198`). Rev197 docs and videos
+  rev197) + coach card rev140 unchanged, then
+  rev198 (21 December 2026, version meta `9.4.15-rev198`). The live build
+  today is rev201, described at the top of this file. Rev197 docs and videos
   were synced then (superseded by the rev198 cuts linked at the top).
   No Junie build is
   claimed after rev13.
-- **Claude after v7.4:** review and assessment, plus the arena spectacle
-  layer (rev113–rev114) built from a written brief and verified
-  independently before merging. Claude never edits game code outside a
-  briefed, verified merge.
+- **Claude after v7.4:** review and assessment, plus two builds: v8.6
+  (light esports branding) and the arena spectacle layer (rev113–rev114),
+  which was built from a written brief and verified independently before
+  merging.
 - **JetBrains WebStorm (from rev129):** used for inspection, refactor
   fixes and verification of the rev128 codebase; the committed `.idea/`
   project files and shared `.run/` configurations are the IDE
@@ -276,9 +277,14 @@ against a commit, a file in this repo, or a screenshot are written here.
 
 ## Timeline
 
+Note on dates: Junie's first test run is dated 30 November in this table and
+1 December in the comic above. Both records are kept as written. The first
+Junie build in the public Git history is v7.4, commit `fe22424`,
+1 December 2026, 11:05 WIB.
+
 | When | What | Tool |
 |---|---|---|
-| 22–29 Nov 2026 | First builds (v1–v7.3): mechanics, synth tracks, situation cards, neon esports look | Claude |
+| 22–30 Nov 2026 | First builds (v1–v7.3): mechanics, synth tracks, situation cards, neon esports look | Claude |
 | 30 Nov 2026 | Junie first run on this machine (probe file, exit 0) after fixing the TLS trust problem (see below) | Junie |
 | 30 Nov–1 Dec 2026 | v7.4 polish pass; v7.5 crowd mic, adaptive bot, live commentator; v7.8 King of the Hill, Hype Burst, Cloud9 theme, crowd polish, particles, glowing notes | Junie |
 | 1 Dec 2026 | Licences redeemed: All Products Pack + AI Ultimate (2 months, expire ~1 Feb 2027). AI Workflow Story comic written (`AI_SHOWCASE.md`) | Junie |
@@ -454,9 +460,9 @@ verified by headless-Chromium probes before push:
 | Part | Who / what | Evidence |
 |---|---|---|
 | Game code v1–v7.3 | Claude, from the author's design spec | Early commits |
-| Game code v7.4–rev13 | Junie | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
+| Game code v7.4–rev13 | Junie, except v8.6 (Claude) | `.junie/briefs/`, `.junie/*.log`, `.junie/verify/` |
 | Game code rev14–rev186 + card rev117–rev140 | Built directly (Max/Muse), quota out; Claude spectacle rev113–rev114 briefed + verified before merge | Commits on `main`, probe files in `tests/` |
-| Review / assessment after v7.4 | Claude (never edits game code) | Review docs in the workspace; the fix plan that drove rev28 |
+| Review / assessment after v7.4 | Claude (also built v8.6 and the rev113–rev114 arena effects) | Review docs in the workspace; the fix plan that drove rev28 |
 | Verification (separate from the builder for Junie builds; from rev14 Max also built many revisions) | Max (AI agent, now Joyyi), headless Chromium + Playwright | `tests/probe-*.mjs`, `TESTING.md` |
 | Decisions, briefs, finger playtests | ilham (solo builder; Infinix phone + PC cafe) | Playtest record in `docs/PLAYTEST.md` |
 | Hosting | GitHub Pages | Live link, md5 checks |

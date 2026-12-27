@@ -1,5 +1,13 @@
 # Changelog
 
+## rev201 follow-up — timing guide and docs
+
+- The timing guide on the CALL winner's lane was drawn at 120 ms (100 ms on
+  HARD), but taps count up to 100 ms (85 ms on HARD). The guide now matches.
+  Scoring and balance are unchanged.
+- DESIGN.md brought up to rev201. Claude's builds, dates and old "current
+  live build" wording corrected in README and WORKFLOW.
+
 ## rev201 final — 26 December 2026 (v9.4.18-rev201), live
 
 - CSV and leaderboard: booth export uses one consistent event name

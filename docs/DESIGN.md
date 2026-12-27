@@ -1,31 +1,30 @@
-# Design Decisions — HYPE CALL (v9.3.0)
+# Design Decisions — HYPE CALL (v9.4.18 rev201)
 
 Five decisions the author made and kept. Each one lists the alternative that
 was rejected and the trade-off that was accepted. These are the author's
-calls — AI tools (Junie, Claude) implemented them, they did not choose them.
+calls — AI tools implemented them, they did not choose them. Where a decision
+changed later, the current rule comes first and the older one is kept as history.
 
-## 1. One tempo: 120 BPM for every track
+## 1. One tempo per difficulty
 
-- **Decision:** All 10 tracks run at 120 BPM. Tracks differ in synth
-  arrangement — melody, bass, drums — not in tempo.
-- **Reason:** A booth player walks up with no practice. One tempo means the
-  beat is learned once, in the first round, and never re-learned. The game
-  is about the duel, not about sight-reading a new tempo every round.
-- **Alternative rejected:** A different BPM per track, or a tempo that ramps
-  up across rounds. It would make the soundtrack more varied, but every new
-  tempo is a new learning curve for a player who has 60 seconds.
-- **Trade-off:** The 10 tracks can feel similar to a listener who plays for
-  ten minutes straight. Mitigation: distinct synth arrangements per track,
-  and sudden death runs a faster beat grid so the final round feels faster.
-- **Update (v9.3.0):** the tracks stay at 120 BPM, but a match can still
-  speed up — the SPEED UP wild card runs a whole match at 130 BPM, and
-  sudden death keeps its faster 160 BPM beat grid. The tempo rule is
-  about the soundtrack, not the match.
+- **Decision:** The tempo follows the difficulty: EASY 100 BPM, NORMAL
+  120 BPM, HARD 140 BPM. There are 25 synthesized songs: 8 per difficulty
+  and one for sudden death, which runs at 160 BPM.
+- **Reason:** Every song in a difficulty shares one tempo, so a player who
+  has learned the beat does not have to learn it again when the song changes.
+- **Alternative rejected:** A different BPM for every song. Every new tempo
+  is a new learning curve for a player who has about a minute.
+- **Trade-off:** Songs in the same difficulty can feel similar. Mitigation:
+  each song has its own arrangement.
+- **Exceptions:** the DOUBLE TIME twist runs a round 10 BPM faster. With
+  PARTY RULES on, a wild card can also change the tempo.
+- **History:** up to rev18 every song ran at 120 BPM. Tempo per difficulty
+  came in rev19, and the current 25 songs in rev201.
 
 ## 2. First to 3 rounds wins the match
 
-- **Decision:** A match is first to 3 round wins (first to 2 in booth mode).
-  At 2-2 the final round is sudden death.
+- **Decision:** A match is first to 3 round wins (first to 2 in QUICK DUEL).
+  At 2-2, or 1-1 in QUICK DUEL, the final round is sudden death.
 - **Reason:** A match lasts 60–100 seconds — short enough that the queue at
   a booth keeps moving, long enough for a comeback. First to 3 gives a
   player who loses the opening round two more chances to answer.
@@ -40,8 +39,9 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
 
 - **Decision:** Winning the CALL phase (RUSH beats FAKE, FAKE beats HOLD,
   HOLD beats RUSH) gives +200 hype and a wider beat timing window
-  (Perfect 45 ms → 60 ms, Good 90 ms → 120 ms). It never awards a round
-  point directly.
+  (Perfect 45 ms → 50 ms, Good 90 ms → 100 ms; on HARD 40 → 45 and
+  75 → 85). Both players get the same notes. It never awards a round point
+  directly.
 - **Reason:** The tactic has to matter — otherwise the CALL phase is
   decoration — but it must not kill rhythm skill. A coach who loses the
   call can still win the round by playing the beat better.
@@ -52,16 +52,17 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
   notice their Perfect window feels bigger. Mitigation: the reveal screen
   states the edge out loud ("RUSH smashes through FAKE…") and the wider
   window is documented in How to Play.
-- **Update (v8.9.12):** the call edge grew teeth — the winner also gets +2
-  guaranteed golden notes in the next beat and the loser gets a ~25%
-  denser note pattern (never on a drawn call or in sudden death, and
-  never stacking across two call wins in a row). The call still never
-  awards a round point directly.
+- **History:** in v8.9.12 the edge was larger: extra golden notes for the
+  winner, a denser pattern for the loser, and later +400 hype. In simulation
+  the CALL winner took about 94% of rounds, so rev201 removed the extra
+  notes, cut the bonus to +200 and narrowed the timing edge. It is now about
+  70-75% (simulation, not real players).
 
-## 4. Two players, one screen — no online play, no second phone
+## 4. Two players, one screen — no online play
 
 - **Decision:** Both coaches play on the same screen, each with their own
-  lane and beat button. There is no online mode and no phone-pairing.
+  lane and beat button. There is no online mode, and the public
+  game needs no phone pairing.
 - **Reason:** The game is built for the event floor: a crowd, shouting,
   a queue. Two people shoulder to shoulder on one screen is the whole
   point — zero setup, zero pairing, zero waiting for a connection.
@@ -71,24 +72,23 @@ calls — AI tools (Junie, Claude) implemented them, they did not choose them.
 - **Trade-off:** Nobody can play against a remote friend, and the game
   cannot build an online community on its own. Mitigation: the coach card
   (QR → `card.html`) lets a winner take their result home and share it.
+- **Update:** the code also has an optional PHONE VS PHONE mode. It appears
+  only when a local booth server answers, so it is not part of the public
+  site, and it has not been tested with two real phones.
 
-## 5. One self-contained offline HTML file — no PWA, no backend
+## 5. One self-contained HTML file — offline after first load, no backend
 
 - **Decision:** The entire game is a single `index.html` (Canvas 2D +
-  WebAudio, no frameworks, no external assets). It opens in Chrome and
-  runs with no install and no internet.
+  WebAudio, no frameworks, no external assets). It opens in Chrome with no
+  install, and a service worker keeps it running offline after the first load.
 - **Reason:** Event Wi-Fi is unreliable and a booth machine cannot depend
   on it. A file that opens and plays — on a warnet PC, on a phone, on a
   borrowed laptop — is the most robust thing that exists for this setting.
-- **Alternative rejected:** A PWA with a service worker and manifest
-  (stronger offline guarantees, but install friction and one more thing
-  that can fail on a stranger's device) and any backend (leaderboard sync,
-  accounts — cost, latency and a point of failure for a 60-second game).
+- **Alternative rejected:** Any backend (leaderboard sync, accounts — cost,
+  latency and a point of failure for a 60-second game).
 - **Trade-off:** No cross-device leaderboard sync — the Top 10 lives on the
   booth machine only. That is accepted deliberately: one screen, one
   leaderboard, one queue.
-- **Update (v9.3.0):** a service worker (`sw.js`) + manifest were added so
-  the game caches itself after the first load and runs with no internet
-  at all. The game is still one HTML file making zero network requests
-  while playing — the worker only caches, it never installs anything,
-  and there is still no account and no backend.
+- **History:** a PWA was first rejected because of install friction. In
+  v9.3.0 a service worker (`sw.js`) and manifest were added after all. They
+  cache the game, and nobody has to install anything to play.

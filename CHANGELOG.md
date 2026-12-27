@@ -1,5 +1,22 @@
 # Changelog
 
+## rev201 follow-up — booth menu, readability and Wi-Fi
+
+- QUICK DUEL label no longer runs past the edge of its button on phones.
+- SOLO VS CPU is on the booth start menu, and hidden while a KOTH queue is live.
+- Wider note lanes, shorter scout reports and a dimmed background during BEAT.
+- Stalled booth Wi-Fi: the saved copy opens after about 2.5 seconds.
+- Sharper rendering on PC and phones, with softer top lights. On AUTO, a phone
+  that stays slow steps down to a lighter resolution, never in the middle of BEAT.
+- FOXY dances on the spot, a tap is a light hop, and FOXY no longer covers
+  NEEDS INTERNET. On the leaderboard, end screen and CPU modes FOXY points and waves.
+- Shorter start-menu buttons in landscape.
+- Calmer stage: sweeping disco lights, background fireworks, balloons and mirror balls
+  are gone, and only a third of the other rising and falling objects remain.
+- Mascot fans wear a Cloud9-blue scarf and a small cloud badge. In landscape and on PC,
+  some stage objects carry the same cloud.
+- Rules, scoring and timing are unchanged.
+
 ## rev201 follow-up — trailer
 
 - Trailer updated to the rev201 cut: https://youtu.be/NYo9Ks-aLLQ

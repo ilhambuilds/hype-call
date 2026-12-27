@@ -181,6 +181,9 @@ green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/5
 
 - Only Ilham has playtested so far, on his phone and at a PC cafe. No session
   with other people has been recorded.
+- Builder test, 27 December 2026: the game runs smoothly on PC. On one Android
+  phone in airplane mode, a full match played to a winner, with some lag while
+  the phone was low on memory.
 - The balance figures come from a simulation, not real players.
 - QR scanning with a real camera, physical gamepads, phone-versus-phone
   play, a physical second monitor and a real booth soak are not verified yet.

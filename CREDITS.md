@@ -1,11 +1,10 @@
 # CREDITS — HYPE CALL
 
-Everything in HYPE CALL is either made by us or openly licensed, with
-one open question flagged below. Third-party items shipped in the game:
+Everything in HYPE CALL is either made by us or openly licensed. Third-party items shipped in the game:
 the recorded menu track "Chip Tune Beat" (CC0), the Press Start 2P font
 (SIL Open Font License 1.1), and the qrcode-generator library (MIT).
-Two short recorded win/lose sound effects are also embedded; their
-source and licence are not yet confirmed (see below).
+The two short win/lose sound effects are our own synthesized sounds,
+embedded as MP3s (see "Made by us").
 
 ## Third-party assets
 
@@ -40,17 +39,6 @@ source and licence are not yet confirmed (see below).
   for offline QR`) so the coach-card QR works offline. Minified with
   Terser via jsDelivr, as noted in the embedded comment.
 
-### Win / lose sound effects — source not yet confirmed
-- `index.html` embeds two short recorded MP3s: `WIN_SFX` (about
-  3.0 seconds) and `LOSE_SFX` (about 1.8 seconds).
-- Code check on 26 December 2026: both are mono 44.1 kHz MP3s at
-  128 kbps with no title, artist, album or licence metadata; the only
-  embedded tag is the Lavf encoder string. Their origin and licence
-  have **not** been confirmed yet. This is an open risk: Ilham needs
-  to confirm where they came from and that we may ship them, or they
-  should be replaced with synthesized sounds. Until then this file
-  does not claim they are ours or openly licensed.
-
 ## Made by us (no third-party source)
 
 - **Match music:** all 25 chiptune songs are synthesized live by code
@@ -64,6 +52,17 @@ source and licence are not yet confirmed (see below).
     Quarter
   - Sudden death (1): One More Coin
   No recorded track is used as match music.
+- **Win / lose sound effects:** `WIN_SFX` (3.0 s) and `LOSE_SFX` (1.8 s)
+  are original synthesized sounds, made on 4 December 2026 by Ilham's AI
+  agent (now named Joyyi) with Python and numpy, then encoded to MP3 with
+  ffmpeg. No outside recording was used. The working notes list every note
+  and time: [win](docs/audio/win-sfx-new-NOTES.md) and
+  [lose, variant v4](docs/audio/lose-sfx-v3v4v5v6-NOTES.md). The notes were
+  written while the sounds were still previews. The original scripts were
+  temporary files and no longer exist. On 27 December 2026 the audio inside
+  `index.html` was measured against the notes: all 14 lead and 4 bass
+  notes of the win sound and all 6 notes of the lose sound match in pitch
+  and time.
 - **FOXY mascot:** sprite drawn in-house (WebP, 386×480, embedded in
   `index.html`). FOXY's voice lines (28 lines, 3 pitch variants each) are
   generated voice clips, embedded as base64 blobs — no third-party
@@ -79,5 +78,5 @@ source and licence are not yet confirmed (see below).
 - The per-difficulty recorded tracks added in rev22 and the five rotating
   recorded tracks added in rev23 were deleted in rev24 / rev26 when match
   music moved to synthesized chiptunes. They are not shipped and need no
-  credit. Recorded audio left in the game: the CC0 menu track above,
-  plus the two win/lose effects whose source is still unconfirmed.
+  credit. The only third-party recording left in the game is the
+  CC0 menu track above.

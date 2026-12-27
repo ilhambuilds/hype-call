@@ -7,6 +7,8 @@
   Scoring and balance are unchanged.
 - DESIGN.md brought up to rev201. Claude's builds, dates and old "current
   live build" wording corrected in README and WORKFLOW.
+- CREDITS.md: the win/lose sounds are confirmed as our own synthesized
+  sounds, with the original working notes added in `docs/audio/`.
 
 ## rev201 final — 26 December 2026 (v9.4.18-rev201), live
 

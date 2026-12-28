@@ -39,6 +39,8 @@
 - FOXY has five new four-frame moves (dance, watch, laugh, spin, trophy). One scene, one act: megaphone and one move in
   the menu, one spin on HYPE BURST, dance or laugh on a round win, and the trophy stays up on the end screen.
   Reduced motion keeps them slower and without the spin.
+- The crowd is calmer: each side sways together and holds one gesture at a time, instead of every fan moving on their
+  own. Jumps are saved for HYPE BURST, MATCH and the first moments of a win.
 - A hit note now stops for a blink, then bursts into square pixels that drop and shrink away. PERFECT adds a ring
   and light up the lane, GOOD is smaller. Slow phones get a lighter version, reduced motion gets none. Visual only: timing and
   scoring are unchanged.

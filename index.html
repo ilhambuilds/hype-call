@@ -2862,19 +2862,21 @@ function spr(i,fr,st,t,bl){const key=i+'|'+fr+'|'+st+'|'+t+'|'+bl+'|'+COL[t]+'|'
   if(pk0&&n-pk0.t<1500)return out(pk0.k,Math.floor((n-pk0.t)/190)&1);
   if(koOn()&&!q||burst)return -1;
   const sign=!q&&!(W<900&&!LS)&&[1,4,6,10,14].includes(i);if(sign)return -1; /* they keep both hands on the sign */
-  const seg=Math.floor(n/3600+((i*5)%16)/16),r=(((i*7+seg*5+(i>>2)*3)%8)+8)%8;
-  if(q)return out([6,5,4][(i*2+(i>>2))%3],slow);
-  if(S=='reveal'){if(n-st<CLASH_HIT||cw<0)return -1;return t==cw?out([1,6,10][pk[cw]],hit):out([4,5][(i>>1)&1],slow)}
-  if(S=='call')return[out(7,0),out(9,slow),-1,out(2,hit),out(7,0),-1,out(0,hit),out(9,slow)][r];
-  if(S=='beat'||S=='ready'){if(S=='beat'&&gestMiss[t]&&i%3!=1)return out(i%3?4:5,slow);if(m>=2)return[out(1,hit),-1,out(8,hit),-1][r&3];return[out(0,hit),out(0,hit),-1,out(1,hit),out(0,hit),out(2,hit),-1,out(9,hit)][r]}
-  if(S=='resolve'||S=='end')return[out(1,hit),out(3,hit),-1,out(8,hit),out(0,hit),out(10,hit),-1,out(1,hit)][r];
-  return[out(10,hit),out(3,hit),-1,out(0,hit),out(8,hit),out(2,hit),-1,out(9,hit)][r]
+  /* one side, one gesture: the same pose at the same time, held long enough to read. The others only sway. */
+  const some=i%3==0,half=i%4<2;
+  if(q)return half?out(4,0):-1;
+  if(S=='reveal'){if(n-st<CLASH_HIT||cw<0)return -1;return t==cw?out(1,hit):half?out(4,0):-1}
+  if(S=='call')return some?out(7,0):-1;
+  if(S=='beat'||S=='ready'){if(S=='beat'&&gestMiss[t])return some?out(5,0):-1;return half?out(m>=2?1:0,hit):-1}
+  if(S=='resolve'||S=='end')return n-st<2600?out(1,hit):half?out(3,0):-1;
+  const k=Math.floor(bp/16)%3;return k==1&&half?out(0,hit):k==2&&some?out(10,hit):-1
  }
+ const st0=()=>st;
  function fig(x,gy,i,bp,q,m,s,P,tr,t,wk){const n=now(),burst=n<burstUntil,p=P,nameDepth=!q&&typeof S!='undefined'&&S=='name', /* rev171 crowd hidup normal semua mode, efek berat tetap dipangkas LOW di bawah */ /* rev138 crowd initials maju-mundur DEPTH: mendekat=lebih besar+turun, menjauh=lebih kecil+naik; BUKAN goyang samping */
   /* rev201 DANCE: four moves, 8 beats each. Hips, legs and upper body move separately (see DANCE DRAW), with a small delay per fan.
      0 step-touch, 1 jump, 2 hands-up wave, 3 running man. A PERFECT or HYPE BURST switches to the jump. */
-  sync=koOn()||c9Theme()&&S=='resolve'&&!drawR,jv=sync?.5:((i*7)%15)/15,db=sync?n/430:(burst?n/420:bp)-x/W*.22-jv*.14, /* MATCH and Cloud9 round wins: the winning side jumps together */mv=burst||m>=2?1:[0,1,2,3][(Math.floor(db/8)%4+4)%4],dsn=q?0:Math.sin(Math.PI*db),jp=((db%1)+1)%1,
-  ja=Math.max(0,Math.min(1,(jp-.2)/.62)),jair=q||mv!=1?0:4*ja*(1-ja),amp=.85+.3*jv,
+  sync=koOn()||c9Theme()&&S=='resolve'&&!drawR,jv=.5,db=sync?n/430:burst?n/420:S=='beat'||S=='name'?bp:bp/2, /* MATCH and Cloud9 round wins: the winning side jumps together *//* ONE CROWD, ONE MOVE: everybody sways together. The jump is saved for HYPE BURST, MATCH and the first moments of a win. */ mv=burst||sync||!q&&(S=='resolve'||S=='end')&&m>=2&&n-st0()<2600?1:0,dsn=q?0:Math.sin(Math.PI*db),jp=((db%1)+1)%1,
+  ja=Math.max(0,Math.min(1,(jp-.2)/.62)),jair=q||mv!=1?0:4*ja*(1-ja),amp=S=='name'?1:.8,
   we=wk?1-wk.e:1,fr=q?4:wk&&wk.e>.5?(wk.uR>wk.uL?6:wk.uL>.05?5:3):mv==1?(jp<.14||jp>.9?3:jp<.26||jp>.78?0:1):mv==2?1:mv==0?(dsn>.4?6:dsn<-.4?5:3):(dsn>.3?2:dsn<-.3?0:3),st=q?'q':m>=2?'w':'n',GP=crowdGest(i,t,q,m,bp,jp,burst,wk),
   lift=(jair*(burst?21:nameDepth?8:m>=2?19:14)*amp+(mv==3?Math.abs(dsn)*3:0))*s*we,jsq=q||mv!=1?0:jp<.2?Math.sin(Math.PI*jp/.2):jp>.82?.75*Math.sin(Math.PI*(jp-.82)/.18):0,
   dhx=((mv==0?2.3:mv==2?1.7:mv==3?.8:0)*dsn*amp*we+(wk?1.6*(wk.uR-wk.uL)*wk.e:0))*p,dhy=(q?0:mv==1?jsq*2.2:(1-Math.abs(dsn))*1.7)*p,

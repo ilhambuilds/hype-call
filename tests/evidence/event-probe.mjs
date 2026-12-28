@@ -1,4 +1,4 @@
-// Event default probe: booth kosong/spasi -> Cloud9xJetbrains Event,
+// Event default probe: booth kosong/spasi -> Cloud9xJetbrains,
 // custom lama dihormati, standard tetap HYPE CALL.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..'), FILE = 'index.html';
@@ -10,7 +10,7 @@ const PORT = server.address().port;
 const browser = await chromium.launch({ args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
 let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { console.log((ok ? 'PASS' : 'FAIL') + ' [event] ' + name + (detail ? ' — ' + detail : '')); ok ? pass++ : fail++; };
-const DEF = 'Cloud9xJetbrains Event';
+const DEF = 'Cloud9xJetbrains';
 async function open(q, preset) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, timezoneId: 'Asia/Jakarta', acceptDownloads: true });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -37,7 +37,7 @@ async function open(q, preset) {
   check('booth kosong input operator tampil default', out.inputVal === DEF && out.placeholder === DEF, out.inputVal);
   check('booth kosong csv header default', out.csvHead === `"event","${DEF}"`, out.csvHead);
   check('booth kosong board snapshot default', out.snap === DEF, out.snap);
-  check('booth kosong filename slug default', !!dl && dl.suggestedFilename() === 'hypecall-booth-cloud9xjetbrains-event.csv', dl && dl.suggestedFilename());
+  check('booth kosong filename slug default', !!dl && dl.suggestedFilename() === 'hypecall-booth-cloud9xjetbrains.csv', dl && dl.suggestedFilename());
   check('booth kosong storage tidak ditimpa', out.stored === null, String(out.stored));
   check('idle timer booth tetap finite', Number.isFinite(out.boothLim), String(out.boothLim));
   check('hear that roar tetap hilang', out.roar === false);

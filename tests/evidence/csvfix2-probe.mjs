@@ -26,7 +26,7 @@ async function run(q, expectEv) {
     const csv = csvExportText();
     return { csv, lb: lb().map(e => e.n + ':' + e.w) };
   });
-  const evs = out.csv.split('\r\n').filter(l => /^"(Cloud9xJetbrains Event|HYPE CALL)","(AAA|PL1|ZZZ|2026)/.test(l)).map(l => l.split('","')[0].slice(1));
+  const evs = out.csv.split('\r\n').filter(l => /^"(Cloud9xJetbrains|HYPE CALL)","(AAA|PL1|ZZZ|2026)/.test(l)).map(l => l.split('","')[0].slice(1));
   const headerEv = out.csv.split('\r\n')[0];
   check(`export ${q || 'non-booth'} header event=${expectEv}`, headerEv === `"event","${expectEv}"`, headerEv);
   check(`export ${q || 'non-booth'} semua row event=${expectEv} tidak campur`, evs.length >= 3 && evs.every(e => e === expectEv), evs.join(','));
@@ -36,7 +36,7 @@ async function run(q, expectEv) {
   fs.writeFileSync(path.join((await import('node:os')).tmpdir(), `csv-sample-${expectEv === 'HYPE CALL' ? 'nonbooth' : 'booth'}.txt`), out.csv);
   await ctx.close();
 }
-await run('?booth=1', 'Cloud9xJetbrains Event');
+await run('?booth=1', 'Cloud9xJetbrains');
 await run('', 'HYPE CALL');
 console.log(`CSVFIX2 TOTAL: ${pass}/${pass + fail} PASS`);
 await browser.close(); server.close(); process.exit(fail ? 1 : 0);

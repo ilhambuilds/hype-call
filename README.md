@@ -83,7 +83,7 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   a frozen-screen guard reloads booth mode after 10 seconds without frames,
   and the idle "STILL THERE?" countdown is booth-only so standard Game Over
   stays readable for QR and leaderboard. The booth EVENT NAME defaults to
-  **Cloud9xJetbrains Event** when left blank; a custom name is respected and
+  **Cloud9xJetbrains** when left blank; a custom name is respected and
   never overwritten.
 - **Leaderboard and CSV.** Human winners, including PL1 and wins against the
   CPU, enter the leaderboard; CPU and demo matches do not. Booth CSV export
@@ -95,7 +95,7 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   Legend cards in bronze, silver, copper, gold, bright gold and full holo
   rainbow, with a still posed mascot crowd, FOXY, a big photo frame (take a
   photo first, then print), big player stats, Cloud9 x JetBrains logos,
-  BOOTH EDITION and "Cloud9xJetbrains Event 2026". Pixel font only, no
+  BOOTH EDITION and "Cloud9xJetbrains 2026". Pixel font only, no
   particles. Print layout is checked at A4 and ISO A6 (close to ID-card
   size) so stats and footer are not cut off.
 - **Smaller, and booth-offline after one visit.** Synthesized chiptunes
@@ -134,7 +134,8 @@ Screenshots above are from the live rev201 build. More rev201 screens:
 
 - One tap starts QUICK DUEL. No account, install or pairing.
 - Keyboard, touch and gamepad controls; phone, tablet and monitor layouts.
-  Phones play Classic Tap; Arrow Dance and Circle Drop are PC/booth modes.
+  On phones, Arrow Dance and Circle Drop are for one player vs CPU, with a wide
+  player lane. Two players on one phone play Classic Tap; use a PC for the others.
 - Colorblind and reduced-motion options.
 - Reasons and trade-offs: [Design decisions](docs/DESIGN.md)
 

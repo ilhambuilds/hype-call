@@ -13,9 +13,77 @@
 - Shorter start-menu buttons in landscape.
 - Calmer stage: sweeping disco lights, background fireworks, balloons and mirror balls
   are gone, and only a third of the other rising and falling objects remain.
-- Mascot fans wear a Cloud9-blue scarf and a small cloud badge. In landscape and on PC,
-  some stage objects carry the same cloud.
-- Rules, scoring and timing are unchanged.
+- The default booth event name is now **Cloud9xJetbrains**, also on the printed card.
+- CALL CLASH: the two calls collide on screen before the result panel. RUSH breaks
+  FAKE, HOLD bounces RUSH, FAKE slips past HOLD, then READ! appears in the winner's colour.
+- The crowd takes sides: fans switch to the colour of the player who leads.
+- LAST ROUND: before a tied final round the arena goes quiet for two heartbeats.
+- MATCH!: the winning round ends with the loser's hype bar breaking and the crowd jumping.
+- LEAD CHANGE! appears inside the hype bar during BEAT, so it never covers a note.
+- New synthesized sounds for each CALL result, LAST ROUND, MATCH! and lead changes.
+- Every theme keeps one kind of moving object. The Cloud9 themes keep a few more.
+- BRICK theme redrawn as a toy-brick kingdom.
+- CLOUD9 ARENA redrawn as an esports stadium: two tiers of fans, LED ribbons, team booths, camera
+  drones and a live score screen between the lanes in landscape and on PC.
+- MATCH POINT replaces the round number when one player is one round from winning.
+- Every stage object redrawn as a larger, more detailed pixel sprite with shading and texture.
+- Every theme now has its own landmark: a sunken temple, a tree house, a dragon skull, an ice
+  castle, a sphinx, a haunted mansion, a ringed planet, a robot dock, a sky city and more.
+- In landscape and on PC the landmark stands between the two lanes, where small cabinets used to be.
+- Weaker props replaced by new ones: submarine, biplane, comet, airship, meteor, helicopter,
+  flying carpet, ghost ship, diving bell, winged letter, UFO, brazier, totem, moon rover, fountain,
+  DJ decks and film camera. No animals among the moving objects. The small cloud tags are gone.
+- Arrow Dance and Circle Drop timing is easier to read: a note that touches its target counts as
+  GOOD, on the yellow line is PERFECT. The target lights up as soon as a note can be hit. Notes in these two modes travel faster on screen; the song and note pattern are unchanged.
+  A tap just before a note arrives shows TOO EARLY and costs nothing.
+- FOXY has five new four-frame moves (dance, watch, laugh, spin, trophy). One scene, one act: megaphone and one move in
+  the menu, one spin on HYPE BURST, dance or laugh on a round win, and the trophy stays up on the end screen.
+  Reduced motion keeps them slower and without the spin.
+- A hit note now stops for a blink, then bursts into square pixels that drop and shrink away. PERFECT adds a ring
+  and light up the lane, GOOD is smaller. Slow phones get a lighter version, reduced motion gets none. Visual only: timing and
+  scoring are unchanged.
+- FOXY's speech bubble is smaller and sits next to FOXY. If FOXY is not on screen, only the voice plays.
+- The menu track keeps playing through the CPU vs CPU demo. Match sounds stay muted there.
+- Fullscreen is on by default from the first tap or key press, because browsers do not allow it earlier. Esc or
+  SETTINGS turns it off.
+- Fixed: on a phone low on memory the browser could drop the canvas, and the whole arena shrank into the top-left
+  corner. The game now notices this on the next frame, restores its scale, rebuilds lost sprites and switches a touch
+  device to a lighter picture. Tested by wiping every canvas on purpose in the menu and during BEAT.
+- The QR Coach Card is now a collectible card in real card proportions (63:88): photo and name on top, an arena
+  picture with 15 posed fans and FOXY, a star rank, two skill rows (accuracy and combo), wins, streak and a card
+  number from 001/006 to 006/006. The top three tiers have a holo shine. DOWNLOAD PNG and PRINT match the screen.
+  The back is a plain patterned field with HYPE CALL and Cloud9 x JetBrains 2026 (its QR code was removed).
+- The crowd now has 11 real arm poses: clap, fist pump, point, heart, hands on head, facepalm, crossed arms,
+  think, flex, shout and wave. They follow the match: fans think during CALL, the winning side shows its call
+  after the clash, fans clap in BEAT and the losing side covers its face. Tap a fan on the menu or end screen
+  for a pose. Visual only.
+- First-match arrows teach new players what to press: START HERE on the menu, PICK ONE in the first CALL and
+  WAIT, READY, TAP! in the first BEAT. They leave after three hits and never show in later rounds. Outside
+  booth mode they stop after the first finished match.
+- CARD DEX redrawn: six mystery cards in their real colours with a question mark, all visible at once on a
+  booth screen. Winning and scanning the QR reveals the card.
+- Coach Card: the Cloud9 x JetBrains row no longer runs past the card edge on phones.
+- Booth: the end screen stays about 35 seconds while a coach card QR is shown (25 with a KOTH queue), so
+  there is time to scan. CONTINUE and NEXT DUEL still skip it.
+- Booth: if both players walk away after a round, the game returns to the start screen one round sooner.
+- Long sessions use less memory: crowd costumes that left the stage are cleared between rounds.
+- Circle Drop notes now carry each theme's pattern and icon. Lane colours and key letters are unchanged.
+- Arrow Dance notes carry the same theme patterns.
+- Arrow Dance and Circle Drop now work on phones vs CPU: the player lane takes most of the screen,
+  with four large touch pads across the full width.
+- Two players can use Arrow Dance and Circle Drop on smaller booth screens and tablets
+  (from 800x480, at least 560 px wide). Phones still use Classic Tap for two players.
+- Fixed the crowd on the initials screen snapping back after each walk. Steps are now one
+  continuous movement and the fans no longer shimmer while they change size.
+- PERFORMANCE FULL on touch devices now follows the measured speed. If the phone falls behind it
+  drops the glow sticks first, then sharpness and effects, one step at a time. PC is unchanged.
+- MIND READER: the end screen shows who won the most CALL duels, for example "ILH WON 4 OF 5 CALLS". Two players on one phone play Classic Tap.
+- A visible BEAT IN 3, 2, 1 countdown after every CALL result, and the seconds left shown as a
+  number during CALL and BEAT.
+- On the initials screen fans now walk between rows: right foot first going forward, left foot
+  first going back.
+- Rules, scoring and note timing are unchanged. The reveal is about 2.6 s
+  longer, a tied final round opens 2.6 s later, and the last result stays 1 s longer.
 
 ## rev201 follow-up — trailer
 

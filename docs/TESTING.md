@@ -24,7 +24,7 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
   exit 1) while the original passed 10/10, proving the probe catches
   the bug. The original file was not changed by the mutation check.
 - Booth event default: probe 20/20 (blank/spaces become
-  Cloud9xJetbrains Event in operator, CSV, filename, board and QR;
+  Cloud9xJetbrains in operator, CSV, filename, board and QR;
   custom names respected, storage not overwritten). CSV 10/10 and
   extra rev201 checks 35/35 re-passed on that basis.
 - FOXY "hear that roar" removal: probe passed, line text empty, guarded
@@ -47,7 +47,7 @@ passes are not a physical booth, gamepad, QR-camera or two-phone claim.
   phone are not verified yet.
 - Arena poster: Game Over probe portrait and landscape confirms no
   crowd inside the poster, trophy/name/stats intact, zero page errors,
-  QR payload decodes with the Cloud9xJetbrains Event name.
+  QR payload decodes with the Cloud9xJetbrains name.
 - WebStorm: licence active for Ilham Only (valid to 31 January 2027),
   CSV tests run in the WebStorm terminal (10/10), and a breakpoint
   session stopped in [`tests/evidence/debug-probe.mjs`](../tests/evidence/debug-probe.mjs) with Variables inspected
@@ -312,6 +312,11 @@ where a report states ALL PASS without a count, no count is invented.
   Arrow/Circle PC ONLY and stay locked. Phone Arrow/Circle pads from
   earlier revisions are superseded by rev180 and are not a current
   feature.
+  **Superseded on 28 December 2026:** phones can play Arrow Dance and Circle
+  Drop vs CPU. Two players on one phone still get Classic Tap. Checked with
+  emulated touch at 360x740 and 740x360, not yet on a physical phone.
+  Two-player Arrow/Circle also checked with emulated two-finger touch at
+  1024x768, 1024x600, 910x512, 853x480, 800x1280 and 600x960.
 - **rev181 (FOXY voice):** FOXY's KOTH voice line is no longer cut off;
   the beat waits for her voice to finish.
 - **rev182 (CSV and layout):** CSV rounds are always exported

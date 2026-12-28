@@ -64,7 +64,9 @@ embedded as MP3s (see "Made by us").
   notes of the win sound and all 6 notes of the lose sound match in pitch
   and time.
 - **FOXY mascot:** sprite drawn in-house (WebP, 386×480, embedded in
-  `index.html`). FOXY's voice lines (28 lines, 3 pitch variants each) are
+  `index.html`). A second sheet with 20 frames (dance, watch, laugh, spin,
+  trophy) was added on 28 December 2026. It was made by Ilham's AI agent from
+  the existing FOXY under his direction, then cleaned and aligned. FOXY's voice lines (28 lines, 3 pitch variants each) are
   generated voice clips, embedded as base64 blobs — no third-party
   recording.
 - **Situation cards (56), arena themes (26), crowd, sound effects:**

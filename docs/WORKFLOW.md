@@ -23,6 +23,22 @@ video](https://youtu.be/9TYFr5G0Dgc) is the rev201 workflow cut. Physical gamepa
 two phones, physical board sync and real-person play remain unproven.
 CI is green: [run 51923733944](https://github.com/ilhambuilds/hype-call/actions/runs/51923733944) passed `npm test` on commit `f37f9fe`.
 
+## Final updates, 28 December 2026
+
+The last two game updates, `fc38052` and `37c7a35`, followed a different path:
+
+1. Ilham played the build on his own Android phone and reported what felt wrong: FOXY changing pose too often after a
+   win, hit notes that did not feel satisfying, a crowd that moved too much.
+2. The AI bot inside Bash.tv wrote the changes and ran `npm test` (7 suites passed, 0 failed).
+3. Ilham applied the patches, checked the file hashes and pushed both commits himself from Termux on Android.
+
+These two updates were not made in WebStorm or with Junie.
+
+"The builder never pushes" below describes the Junie builds of 1 December 2026. "Builder" there means the AI agent that
+wrote the code, not Ilham. That agent did not publish its own work.
+
+---
+
 Sections below are the historical record as written at the time.
 
 ---

@@ -18,7 +18,7 @@ After one visit, it also plays with no internet.
 [AI workflow video](https://youtu.be/9TYFr5G0Dgc) ·
 [Devpost](https://devpost.com/software/hype-call)
 
-Current live build: **v9.4.18 rev201** (26 December 2026, version meta
+Current live build: **v9.4.18 rev201** (last updated 28 December 2026, version meta
 `9.4.18-rev201`, service-worker cache rev201-sw2).
 
 ![Booth attract screen](docs/screenshots/booth-attract-rev201.svg)
@@ -72,7 +72,7 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   challenge moved to PARTY RULES, off by default.
 - **Mascot crowd.** Five full costumes per theme (130 total) and mascot
   costumes worn by about half the crowd, dancing in the stands. Notes follow
-  the theme, hit notes shatter on the line, and floating background objects
+  the theme, hit notes burst into square pixels on the line, and floating background objects
   fade during play so the lanes stay readable. Flags and logos are never
   covered by panels, crowd or particles.
 - **FOXY.** The orange fox coach reacts through the match; her retired
@@ -127,6 +127,8 @@ Screenshots above are from the live rev201 build. More rev201 screens:
   match music. After one visit, the booth PC can reopen and play with no
   internet, and a stalled Wi-Fi connection falls back to the saved copy in
   a few seconds; both cases are covered by `tests/offline-slow-network.mjs`.
+- The final updates of 28 December 2026 were directed and playtested by Ilham on an Android phone, written and tested
+  by an AI bot, then applied and pushed by Ilham from Termux.
 - Evidence: [JetBrains workflow](docs/JETBRAINS_WORKFLOW.md) ·
   [full AI workflow](docs/WORKFLOW.md) · [Testing](docs/TESTING.md)
 

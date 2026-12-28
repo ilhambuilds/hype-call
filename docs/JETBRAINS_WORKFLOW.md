@@ -20,6 +20,10 @@ Facts that never change:
   (from rev129), and the WebStorm GUI was opened live and
   activated on the rev197 code for the workflow proof. Ilham is
   the director and final playtester throughout.
+- The final game updates of 28 December 2026 (`fc38052`, `37c7a35`)
+  were written and tested by the AI bot inside Bash.tv, then applied
+  and pushed by Ilham from Termux on Android. They are not WebStorm
+  or Junie work.
 - Shared run configurations are committed in `.run/`:
   **Serve locally**, **All tests** (`npm test` equivalent),
   **Overlap audit**, **Playtest log test**.

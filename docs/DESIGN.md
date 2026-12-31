@@ -5,21 +5,24 @@ was rejected and the trade-off that was accepted. These are the author's
 calls — AI tools implemented them, they did not choose them. Where a decision
 changed later, the current rule comes first and the older one is kept as history.
 
-## 1. One tempo per difficulty
+## 1. One tempo per difficulty, a new song each round
 
 - **Decision:** The tempo follows the difficulty: EASY 100 BPM, NORMAL
-  120 BPM, HARD 140 BPM. There are 25 synthesized songs: 8 per difficulty
-  and one for sudden death, which runs at 160 BPM.
-- **Reason:** Every song in a difficulty shares one tempo, so a player who
-  has learned the beat does not have to learn it again when the song changes.
+  120 BPM, HARD 140 BPM. PERSONAL BEST opens
+  every match, and each later round changes song without repeats.
+  The deciding round still speeds up to 160 BPM.
+- **Reason:** Rounds in a difficulty share one base tempo, so a player who
+  learns the beat keeps it. The same opening song gives the game a
+  melody people remember, and new songs keep later rounds fresh.
 - **Alternative rejected:** A different BPM for every song. Every new tempo
   is a new learning curve for a player who has about a minute.
-- **Trade-off:** Songs in the same difficulty can feel similar. Mitigation:
-  each song has its own arrangement.
+- **Trade-off:** A player hears only a few of the 25 songs in one match.
 - **Exceptions:** the DOUBLE TIME twist runs a round 10 BPM faster. With
   PARTY RULES on, a wild card can also change the tempo.
 - **History:** up to rev18 every song ran at 120 BPM. Tempo per difficulty
-  came in rev19, and the current 25 songs in rev201.
+  came in rev19, 25 songs grouped by difficulty in rev201, and songs were
+  matched to themes. One update played a single song for the whole match;
+  the current rule replaced it.
 
 ## 2. First to 3 rounds wins the match
 

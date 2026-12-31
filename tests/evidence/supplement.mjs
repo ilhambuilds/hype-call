@@ -27,11 +27,10 @@ async function openPage(vp, q, dsf = 1) {
     r.hooks = { estafet: typeof window.__hcEstafet, chipTema: typeof window.__hcChipTema, howLayout: typeof window.__hcHowLayout, hintLayout: typeof window.__hcHintLayout, revealWhy: typeof window.__hcRevealWhy, hudInfo: typeof window.__hcHudInfo };
     r.chipLen = CHIP.length; r.chipNames = CHIP.map((c, i) => i + ':' + c.n);
     r.pick = {};
-    for (const lv of [0, 1, 2]) {
-      songDecks[lv].length = 0; lastSong = -1;
-      const seq = []; for (let i = 0; i < 40; i++) seq.push(pickSong(lv));
-      r.pick[lv] = { seq, adj: seq.some((x, i) => i && x === seq[i - 1]), cycles: [0, 1, 2, 3, 4].map(c => new Set(seq.slice(c * 8, c * 8 + 8)).size), range: [Math.min(...seq), Math.max(...seq)] };
-    }
+    r.themes = TH.length; r.themeSongs = [...THEME_SONG];
+    lastSong = -1; r.first = TH.map((_, t) => { round = 1; return pickSong(t); });
+    lastSong = -1; r.match = TH.map((_, t) => [1, 2, 3, 4, 5].map(n => { round = n; return pickSong(t); }));
+    lastSong = -1; r.walk = []; for (let i = 0; i < 400; i++) { round = i + 1; r.walk.push(pickSong(i * 7 % TH.length)); } round = 0;
     r.partyDefault = partyRules; r.callHype = CALL_HYPE;
     setPartyRules(true); r.partyOn = partyRules && localStorage.getItem('hc_rules') === 'party';
     setPartyRules(false); r.partyOff = !partyRules && localStorage.getItem('hc_rules') === 'simple';
@@ -50,11 +49,13 @@ async function openPage(vp, q, dsf = 1) {
   });
   console.log('HOOKS ' + JSON.stringify(f.hooks));
   console.log('CHIP ' + f.chipLen + ' ' + f.chipNames.join(' | '));
-  check('chiptune 25 lagu (8/8/8/1)', f.chipLen === 25, 'len=' + f.chipLen);
-  for (const lv of [0, 1, 2]) {
-    check(`pickSong lv${lv} 40 pick tidak sama berurutan`, !f.pick[lv].adj, f.pick[lv].seq.join(','));
-    check(`pickSong lv${lv} tiap siklus 8 distinct + range slot benar`, f.pick[lv].cycles.every(c => c === 8) && f.pick[lv].range[0] === lv * 8 && f.pick[lv].range[1] === lv * 8 + 7, 'cycles=' + f.pick[lv].cycles.join('/') + ' range=' + f.pick[lv].range);
-  }
+  const noRepeat = q => !q.some((x, i) => i && x === q[i - 1]);
+  check('25 chiptune songs', f.chipLen === 25, 'len=' + f.chipLen);
+  check('PERSONAL BEST opens round 1 in every theme', f.first.length === f.themes && f.first.every(x => x === 14), f.first.join(','));
+  check('theme song list covers 24 songs', new Set([...f.themeSongs, 15]).size === 24 && !f.themeSongs.includes(24), f.themeSongs.join(','));
+  check('five rounds play five different songs, opening with PERSONAL BEST', f.match.every(q => q[0] === 14 && new Set(q).size === 5), JSON.stringify(f.match.slice(0, 3)));
+  check('every theme still has a valid own song in the list', f.themeSongs.length === f.themes && f.themeSongs.every(x => x >= 0 && x < f.chipLen));
+  check('400 rounds never repeat a song back to back and use all 25', noRepeat(f.walk) && f.walk.every(x => x >= 0 && x < f.chipLen) && new Set(f.walk).size === 25, 'used=' + new Set(f.walk).size);
   check('party rules default mati', f.partyDefault === false);
   check('party rules on/off operator', f.partyOn && f.partyOff);
   check('call hype +200', f.callHype === 200, 'CALL_HYPE=' + f.callHype);

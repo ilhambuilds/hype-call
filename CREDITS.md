@@ -43,15 +43,17 @@ embedded as MP3s (see "Made by us").
 
 - **Match music:** all 25 chiptune songs are synthesized live by code
   in `index.html` (WebAudio oscillators, no audio files):
-  - EASY (8): Cloud Hopper, Lemonade Stand, Puddle Jump, Paper Plane,
-    Gummy Parade, Moonlight Arcade, Biscuit Boogie, Sleepy Comet
-  - NORMAL (8): Crowd Surf, Neon Handshake, Rooftop Race, Quarter
-    Queen, Sticker Bomb, Double Dare, Pixel Highway, Victory Club
-  - HARD (8): Red Alert Rally, Boss Elevator, Hyperdrive Cola, Knife
-    Edge Disco, Glitch Cavalry, Thunder Thumb, Overclock Samba, Last
-    Quarter
-  - Sudden death (1): One More Coin
+  - Each theme has its own song: Neon Handshake, Sunset Samba, Bubble Jump
+    (Ocean and Coral), Cloud Hopper, Forest Boogie, Moonlight Arcade, Magma
+    Drive, Snow Globe, Gummy Parade (Candy and Comic), Vine Swing, Sand
+    Serpent, Coin Rush, Petal Steps, Haunted Hallway, Lemonade Waves, Sleepy
+    Comet, Mirror Floor, Eruption, Noir Chase, Acid Drip, Rose Queen, Steel
+    Works
+  - Every match opens with Personal Best, then rotates
+  - Cloud9 themes use: Personal Best, Victory Club, Coin Rush, Neon Handshake
+  - Deciding round: One More Coin
   No recorded track is used as match music.
+- **Theme ambience and game sounds:** the 26 backgrounds and the hit, crowd and result sounds are synthesized in code too.
 - **Win / lose sound effects:** `WIN_SFX` (3.0 s) and `LOSE_SFX` (1.8 s)
   are original synthesized sounds, made on 4 December 2026 by Ilham's AI
   agent (now named Joyyi) with Python and numpy, then encoded to MP3 with
@@ -66,7 +68,8 @@ embedded as MP3s (see "Made by us").
 - **FOXY mascot:** sprite drawn in-house (WebP, 386×480, embedded in
   `index.html`). A second sheet with 20 frames (dance, watch, laugh, spin,
   trophy) was added on 28 December 2026. It was made by Ilham's AI agent from
-  the existing FOXY under his direction, then cleaned and aligned. FOXY's voice lines (28 lines, 3 pitch variants each) are
+  the existing FOXY under his direction, then cleaned and aligned. The four-frame run on the loading screen
+  was made the same way on 29 December 2026. FOXY's voice lines (27 in use, 3 pitch variants each; 26 re-recorded on 29 December 2026) are
   generated voice clips, embedded as base64 blobs — no third-party
   recording.
 - **Situation cards (56), arena themes (26), crowd, sound effects:**
@@ -82,3 +85,13 @@ embedded as MP3s (see "Made by us").
   music moved to synthesized chiptunes. They are not shipped and need no
   credit. The only third-party recording left in the game is the
   CC0 menu track above.
+
+## Trademarks and disclaimer
+
+Hype Call is an independent entry for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026. It is not an official Cloud9 or JetBrains game, and neither company endorses it.
+
+The Cloud9 name and logo are trademarks of Cloud9.
+
+Copyright © 2026 JetBrains s.r.o. JetBrains and the JetBrains logo are trademarks of JetBrains s.r.o. https://www.jetbrains.com
+
+WebStorm and Junie are named only to identify the tools used.

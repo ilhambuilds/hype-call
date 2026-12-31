@@ -70,9 +70,8 @@ at a real booth / gathering, one player at a time, and fill one row per
 player. The results go into the Devpost write-up (Impact section) and the
 trailer.
 
-**Game version to test:** v9.3.0 rev28 (live at
-https://ilhambuilds.github.io/hype-call/ — check the file is the live one:
-open the link, play once, confirm the hint screen + new song names appear).
+**Game version to test:** the current live version (at
+https://ilhambuilds.github.io/hype-call/).
 
 ## Setup (5 minutes)
 

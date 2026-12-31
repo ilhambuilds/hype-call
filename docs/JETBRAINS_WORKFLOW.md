@@ -13,7 +13,7 @@ Junie worked from written briefs. Each brief says what to build, what not to tou
 **Started with Junie, still in the game today:** King of the Hill, Hype Burst, instant rematch, the light mode for slow
 phones, and FOXY talking with a moving mouth. All of them were changed further after Junie.
 
-**No longer in the game:** Junie's code-drawn FOXY (v8.3 and v8.4). Ilham replaced it with new artwork in v8.9.3.
+**No longer in the game:** Junie's code-drawn FOXY (v8.3 and v8.4). Ilham replaced it in v8.9.3 with new artwork made by his AI agent, Joyyi.
 
 v8.6 was built by Claude. Junie's quota ended on 5 December 2026, and nothing later is credited to it.
 
@@ -47,6 +47,6 @@ log test.
 
 - These WebStorm sessions ran on the machine of Ilham's AI agent, with Ilham's licence.
 - Code changes were applied by script. Typing in the editor is not claimed.
-- The final updates of 28-30 December were not made in WebStorm or with Junie.
+- The final updates of 28 December to 1 January were not made in WebStorm or with Junie.
 
 Full history: [workflow archive](archive/WORKFLOW-HISTORY.md).

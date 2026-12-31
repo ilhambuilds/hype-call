@@ -1,5 +1,15 @@
 # Changelog
 
+## Closing scenes and spacing (1 January 2027)
+
+- In the winning team photo and the crowd taunt, fans now carry the same team items as during the match. Before, they
+  held the older, smaller ones.
+- On upright tablets, the BUILT WITH strip no longer covers the MORE button on the menu.
+- On wide menus, the FOXY statue in CLOUD9 stands clear of the 1UP panel. In CLOUD9 ARENA the statue is hidden on the
+  wide menu, where it met the arena screen. It still stands there during a match.
+- On the end screen, the ROUNDS, LEADERBOARD and DEBRIEF titles keep clear of the panel edges.
+- Notes on who made the FOXY artwork are corrected: it was made with AI tools under Ilham's direction.
+
 ## Final polish (31 December 2026)
 
 This section describes the current game. Where an older entry below says something else, this one is right.

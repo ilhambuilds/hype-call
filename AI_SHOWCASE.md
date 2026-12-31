@@ -25,7 +25,7 @@ brief had one hard rule:
 Junie redrew FOXY the same evening, and [v8.4](https://github.com/ilhambuilds/hype-call/commit/6153bae) passed. The full brief is in
 [.junie/briefs/v8.4.md](.junie/briefs/v8.4.md).
 
-That was not the final FOXY. The next day I replaced the code-drawn fox with new artwork in
+That was not the final FOXY. The next day I replaced the code-drawn fox with new artwork, made by my AI agent Joyyi under my direction, in
 [v8.9.3](https://github.com/ilhambuilds/hype-call/commit/5190191), because I wanted FOXY to feel more alive, with stronger art. That is
 my taste. Even when I draw by hand, it has to really match the reference. Junie's drawing is gone from today's game, but its work on
 making FOXY talk, with a moving mouth, carried on.
@@ -79,7 +79,7 @@ Try it: `npm run test:mutation`. More in [JetBrains workflow](docs/JETBRAINS_WOR
 | A robot voice at every combo ([v7.5](https://github.com/ilhambuilds/hype-call/commit/1074289)) | Replaced with chiptune sounds ([v8.0](https://github.com/ilhambuilds/hype-call/commit/4329737)) | It was noisy on my phone |
 | The first FOXY ([v8.3](https://github.com/ilhambuilds/hype-call/commit/ef89cd0)) | Redrawn ([v8.4](https://github.com/ilhambuilds/hype-call/commit/6153bae)), then replaced with new artwork ([v8.9.3](https://github.com/ilhambuilds/hype-call/commit/5190191)) | It did not match the reference, and later I wanted stronger, livelier art |
 | An animal crowd, as an experiment | Went back to the original fans | The animals looked like stickers |
-| A full redraw of the crowd | Kept the original fans, polished only the costumes | The crowd is part of the game's identity |
+| A full redraw of the crowd | Kept the original fans, then polished their clothes, movement and props | The crowd is part of the game's identity |
 
 I tried many crowds because I get restless when something is not right yet. I keep experimenting until it fits my
 taste. In the end, the original fans were the ones worth keeping.

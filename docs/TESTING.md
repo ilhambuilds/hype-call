@@ -6,7 +6,7 @@ npm test                # all 7 suites
 npm run test:mutation   # proves the leaderboard check catches a real bug
 ```
 
-## Latest result: 31 December 2026
+## Latest result: 1 January 2027
 
 Run on the final build in headless Chromium.
 

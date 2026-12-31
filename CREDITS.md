@@ -1,10 +1,10 @@
 # CREDITS — HYPE CALL
 
-Everything in HYPE CALL is either made by us or openly licensed. Third-party items shipped in the game:
+Everything in HYPE CALL is either made for this game, much of it with AI tools under Ilham's direction, or openly licensed. Third-party items shipped in the game:
 the recorded menu track "Chip Tune Beat" (CC0), the Press Start 2P font
 (SIL Open Font License 1.1), and the qrcode-generator library (MIT).
 The two short win/lose sound effects are our own synthesized sounds,
-embedded as MP3s (see "Made by us").
+embedded as MP3s (see "Made for this game").
 
 ## Third-party assets
 
@@ -39,7 +39,7 @@ embedded as MP3s (see "Made by us").
   for offline QR`) so the coach-card QR works offline. Minified with
   Terser via jsDelivr, as noted in the embedded comment.
 
-## Made by us (no third-party source)
+## Made for this game, with AI tools (no third-party asset files)
 
 - **Match music:** all 25 chiptune songs are synthesized live by code
   in `index.html` (WebAudio oscillators, no audio files):
@@ -65,11 +65,11 @@ embedded as MP3s (see "Made by us").
   `index.html` was measured against the notes: all 14 lead and 4 bass
   notes of the win sound and all 6 notes of the lose sound match in pitch
   and time.
-- **FOXY mascot:** sprite drawn in-house (WebP, 386×480, embedded in
+- **FOXY mascot:** AI-made artwork, created by Ilham's AI agent Joyyi under his direction (WebP, 386×480, embedded in
   `index.html`). A second sheet with 20 frames (dance, watch, laugh, spin,
   trophy) was added on 28 December 2026. It was made by Ilham's AI agent from
   the existing FOXY under his direction, then cleaned and aligned. The four-frame run on the loading screen
-  was made the same way on 29 December 2026. FOXY's voice lines (27 in use, 3 pitch variants each; 26 re-recorded on 29 December 2026) are
+  was made the same way on 29 December 2026. FOXY's voice lines (27 in use; 26 re-recorded on 29 December 2026) are
   generated voice clips, embedded as base64 blobs — no third-party
   recording.
 - **Situation cards (56), arena themes (26), crowd, sound effects:**
